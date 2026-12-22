@@ -10,7 +10,7 @@ frameworks:
   - Identity baseline
   - Mail and file migration
   - Rollback planning
-order: 6
+order: 8
 related:
   - migration-forecast-is-not-mailbox-size
   - mandatory-mfa-and-the-migration-account

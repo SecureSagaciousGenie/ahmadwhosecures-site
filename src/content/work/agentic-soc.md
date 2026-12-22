@@ -10,7 +10,7 @@ frameworks:
   - Agent permissions
   - Approval gates
   - Audit logging
-order: 1
+order: 3
 fresh: true
 related:
   - single-node-siem-decisions

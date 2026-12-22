@@ -34,11 +34,13 @@ const creds = [
 ];
 
 const craft = [
-  ['Compliance', 'CMMC, NIST SP 800-171 Rev 2 and Rev 3, DFARS 252.204-7012, ISO/IEC 27001:2022, ISO 19011 internal audit'],
+  ['Compliance', 'CMMC, NIST SP 800-171 Rev 2 and Rev 3, DFARS 252.204-7012, ISO/IEC 27001:2022, ISO 19011 internal audit. Controls mapped to SOC 1, SOC 2 and PCI DSS'],
+  ['AI security', 'Prompt and data controls for AI assistants, agent permissions, usage policy, mapped to ISO/IEC 42001, the NIST AI RMF and the OWASP list'],
+  ['Email security', 'Sender authentication, impersonation rules, automatic encryption, limits on forwarding'],
   ['Identity', 'Access policy design, phishing-resistant sign-in, single sign-on, privileged access, device compliance'],
   ['Detection', 'Log platforms, custom rules mapped to MITRE ATT&CK, case management, AI agents with approval gates'],
   ['Forensics', 'Triage collection, timeline analysis, signature scanning, evidence handling'],
-  ['Cloud and AI', 'Account separation, federated access, release approval, document pipelines, AI usage policy'],
+  ['Cloud', 'Account separation, federated access, release approval, document pipelines'],
   ['Endpoint and network', 'Remote management, application control, infrastructure as code, firewalls in validated mode, carrier routing'],
 ];
 ---
@@ -62,7 +64,7 @@ const craft = [
         <p>I start from the evidence an assessor or an incident responder will ask for, then work back to the control that produces it. A control that cannot show its own evidence is a gap, whatever the policy says.</p>
         <p>I prefer changes that can be undone. Hardening that breaks a business process gets rolled back in a hurry and rarely reapplied. Rollback plans, saved before-states and report-only phases are part of the build.</p>
         <p>I write decisions down with their trade-offs. Most security choices in a small business balance cost, friction and risk. The record of why a choice was made is often worth more than the choice.</p>
-        <p>I also do independent security research as {site.handle} and maintain <a href="/tools/">an open-source hardening tool</a>. From 2027 I plan to offer part-time advisory work to small defense suppliers.</p>
+        <p>I also do independent security research as {site.handle} and maintain <a href="/tools/">an open-source hardening tool</a>. From 2027 I plan to offer part-time advisory work to small businesses that have an audit to pass.</p>
       </div>
     </section>
 

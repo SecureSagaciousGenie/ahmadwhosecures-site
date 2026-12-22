@@ -12,7 +12,7 @@ frameworks:
   - Rollback
   - Compromise triage
   - MIT licence
-order: 9
+order: 11
 related:
   - building-a-reversible-windows-hardening-tool
 ---

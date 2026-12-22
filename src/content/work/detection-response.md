@@ -10,7 +10,7 @@ frameworks:
   - Digital forensics
   - MITRE ATT&CK
   - NIST SP 800-171 families 3.3 and 3.6
-order: 7
+order: 9
 related:
   - single-node-siem-decisions
   - two-tool-triage-workflow

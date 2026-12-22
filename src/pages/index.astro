@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import NameMorph from '../components/NameMorph.astro';
 import EvidenceTrail from '../components/EvidenceTrail.astro';
 import CaseList from '../components/CaseList.astro';
+import Crosswalk from '../components/Crosswalk.astro';
 import AccessGrid from '../components/AccessGrid.astro';
 import SignInSim from '../components/SignInSim.astro';
 import ChangeRecord from '../components/ChangeRecord.astro';
@@ -38,8 +39,8 @@ const writing = (await getCollection('writing', ({ data }) => !data.draft)).sort
       </p>
       <div>
         <p>
-          The work runs from compliance and identity to detection, forensics, cloud and AI. Before this I worked in
-          security operations, DevOps and carrier networks.
+          The same controls answer ISO/IEC 27001, SOC 1, SOC 2, PCI DSS, CMMC and the new AI standards. Before this I worked
+          in security operations, DevOps and carrier networks.
         </p>
         <p><a href={site.linkedin} rel="me noopener">LinkedIn</a> <a href={site.github} rel="me noopener">GitHub</a> <a href="/about/">About me</a></p>
       </div>
@@ -50,6 +51,17 @@ const writing = (await getCollection('writing', ({ data }) => !data.draft)).sort
     <h2 class="sec-t" id="fresh-title">Latest work</h2>
     <CaseList items={fresh.slice(0, 1)} layout="lead" />
     <CaseList items={fresh.slice(1)} layout="row" />
+  </section>
+
+  <section class="sec container" aria-labelledby="cw-title">
+    <div class="band-head">
+      <h2 class="sec-t" id="cw-title">One control, many audits</h2>
+      <div>
+        <p>Pick the audit you are facing. The controls stay the same. The reference and the small print change. Four of the eight are here.</p>
+        <p class="go"><a href="/frameworks/">Read the full crosswalk</a></p>
+      </div>
+    </div>
+    <Crosswalk limit={4} />
   </section>
 
   <section class="sec container" aria-labelledby="iam-title">

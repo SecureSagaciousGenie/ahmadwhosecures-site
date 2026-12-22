@@ -10,7 +10,7 @@ frameworks:
   - Scripted remediation
   - Device compliance
   - Access policy
-order: 8
+order: 10
 related:
   - mandatory-mfa-and-the-migration-account
 ---

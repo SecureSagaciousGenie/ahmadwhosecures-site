@@ -1,0 +1,37 @@
+---
+// Author: Ahmad Shaukat
+// Pick an audit and read the same eight controls through it. Radio buttons and CSS only.
+import { audits, controls } from '../lib/crosswalk';
+interface Props { level?: 'h3' | 'h4'; limit?: number }
+const { level: H = 'h3', limit = controls.length } = Astro.props;
+---
+
+<div class="cw">
+  <fieldset>
+    <legend class="sr-only">Choose an audit</legend>
+    <div class="seg">
+      {audits.map(([k, n]) => (
+        <label><input type="radio" name="cw" value={k} checked={k === 'pci'} /><span>{n}</span></label>
+      ))}
+    </div>
+  </fieldset>
+  <ul class="cw-list">
+    {controls.slice(0, limit).map((c) => (
+      <li>
+        <div>
+          <H>{c.name}</H>
+          <p>{c.does}</p>
+        </div>
+        <div>
+          {audits.map(([k]) => (
+            <div class="cw-p" data-a={k}>
+              <p class="cw-ref">{c.refs[k]}</p>
+              {c.extra[k] && <p class="cw-x">{c.extra[k]}</p>}
+            </div>
+          ))}
+        </div>
+        <p class="cw-f">{c.file}</p>
+      </li>
+    ))}
+  </ul>
+</div>

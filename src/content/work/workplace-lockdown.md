@@ -10,8 +10,7 @@ frameworks:
   - Access tiers
   - Data loss prevention
   - AI governance
-order: 3
-fresh: true
+order: 5
 related:
   - mandatory-mfa-and-the-migration-account
 ---

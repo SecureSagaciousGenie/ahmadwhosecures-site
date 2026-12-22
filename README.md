@@ -14,6 +14,7 @@ Source for [ahmadwhosecures.is-a.dev](https://ahmadwhosecures.is-a.dev): vendor-
 | `src/pages/` | Page templates |
 | `src/components/` | Header, footer, case list, evidence trail, sign-in panel, search and the rest |
 | `src/lib/signin.ts` | The example sign-in policy set and its evaluation |
+| `src/lib/crosswalk.ts` | The control crosswalk; `npm run crosswalk` rebuilds its CSV |
 | `src/lib/access.ts` | The sample identity model behind the access grid |
 | `public/samples/identity/` | Sample evidence pack. Invented data; rebuild the zip after editing a file |
 | `src/scripts/app.ts` | The client script: progressive enhancement, see below |

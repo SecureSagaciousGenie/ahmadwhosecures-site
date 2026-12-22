@@ -8,7 +8,7 @@ export const site = {
   location: 'Remote, US clients',
   url: 'https://ahmadwhosecures.is-a.dev',
   description:
-    'Ahmad Shaukat builds security programs that hold up to an assessor: compliance, identity, detection and response, cloud and AI.',
+    'Ahmad Shaukat builds security programs that hold up to an assessor: ISO 27001, SOC 1 and 2, PCI DSS, CMMC and AI security.',
   linkedin: 'https://www.linkedin.com/in/ahmadshkt/',
   github: 'https://github.com/SecureSagaciousGenie',
   source: 'https://github.com/SecureSagaciousGenie/ahmadwhosecures-site',
@@ -19,6 +19,7 @@ export const site = {
 export const nav = [
   { href: '/work/', label: 'Work' },
   { href: '/writing/', label: 'Writing' },
+  { href: '/frameworks/', label: 'Audits' },
   { href: '/tools/', label: 'Tools' },
   { href: '/about/', label: 'About' },
   { href: '/contact/', label: 'Contact' },

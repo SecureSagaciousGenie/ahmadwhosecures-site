@@ -10,8 +10,7 @@ frameworks:
   - Approval workflow
   - Retention
   - Offboarding
-order: 4
-fresh: true
+order: 6
 related: []
 ---
 

@@ -1,0 +1,45 @@
+---
+// Author: Ahmad Shaukat
+import Base from '../layouts/Base.astro';
+import Crosswalk from '../components/Crosswalk.astro';
+import { audits } from '../lib/crosswalk';
+---
+
+<Base
+  title="One control, many audits"
+  description="Eight security controls mapped to ISO/IEC 27001, SOC 1, SOC 2, PCI DSS, NIST SP 800-171, ISO/IEC 42001, the NIST AI RMF and the OWASP list for LLM applications."
+>
+  <div class="container">
+    <header class="phead phead-case">
+      <div>
+        <h1>Do the work once. Show it to every auditor.</h1>
+        <p class="lede">
+          ISO/IEC 27001, SOC 1, SOC 2, PCI DSS, NIST SP 800-171 and the AI standards ask many of the same questions. These
+          eight controls give you a head start on all of them.
+        </p>
+        <p class="go"><a href="/samples/crosswalk/control-crosswalk.csv" download>Download the crosswalk</a></p>
+      </div>
+      <img src="/art/keyring.svg" alt="Linocut of a large old key on a ring with paper tags, one of them red" width="400" height="400" />
+    </header>
+
+    <section aria-labelledby="cw-t">
+      <h2 class="sec-t" id="cw-t">Which audit do you have?</h2>
+      <Crosswalk level="h3" />
+    </section>
+
+    <section class="split split-top">
+      <h2 class="sec-t">What each one gives you</h2>
+      <ul class="rows">{audits.map(([, n, t]) => <li><h3>{n}</h3><p>{t}</p></li>)}</ul>
+    </section>
+
+    <section class="split split-top">
+      <h2 class="sec-t">What a map cannot do</h2>
+      <div class="prose">
+        <p>A crosswalk shows overlap, not equivalence. The same control can pass one audit and fail another on frequency, scope or the length of the evidence. Those are the lines marked under each control.</p>
+        <p>My hands-on program work is in CMMC, NIST SP 800-171 and ISO/IEC 27001. The SOC, PCI DSS and AI columns show how that work carries over. Only a CPA firm can issue a SOC report, and only an accredited body can certify you to an ISO standard.</p>
+        <p>The references are my reading of published documents. Check them against the current text and with your own assessor before you rely on them.</p>
+        <p>More detail: <a href="/work/ai-assistant-data-controls/">AI assistant data controls</a>, <a href="/work/email-security/">email security</a> and <a href="/writing/ai-security-standards-sorted/">AI security standards, sorted</a>.</p>
+      </div>
+    </section>
+  </div>
+</Base>

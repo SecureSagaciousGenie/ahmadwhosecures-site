@@ -10,7 +10,7 @@ frameworks:
   - NIST SP 800-171
   - DFARS 252.204-7012
   - ISO/IEC 27001:2022
-order: 5
+order: 7
 related:
   - mandatory-mfa-and-the-migration-account
   - single-node-siem-decisions
