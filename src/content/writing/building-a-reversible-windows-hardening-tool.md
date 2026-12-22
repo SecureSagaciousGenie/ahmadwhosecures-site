@@ -1,16 +1,16 @@
 ---
 title: Building a Windows hardening tool that can always be undone
-description: "Design notes from Win11-Security-Optimizer: read-only scans, before-state backups, a rollback script that standard users cannot tamper with, risk tiers and opt-in DFIR tools checked against pinned hashes."
+description: "Design notes from Win11-Security-Optimizer: read-only scans, before-state backups, a rollback script that standard users cannot tamper with, risk tiers and opt-in forensic tools checked against pinned hashes."
 date: 2026-10-12
+updated: 2026-12-22
 order: 5
 topics:
-  - PowerShell
-  - Windows 11
   - Hardening
+  - Windows
   - Open source
 ---
 
-Most Windows hardening scripts are written for administrators who can read them. They change dozens of settings in one run, keep no record of what was there before and run elevated. When something breaks, nobody can tell which change caused it, so the usual fix is to undo all of it. [Win11-Security-Optimizer](https://github.com/SecureSagaciousGenie/Win11-Security-Optimizer) is my attempt at the opposite: a tool a non-expert can run safely, where every change can be traced and reversed.
+Most hardening scripts are written for administrators who can read them. They change dozens of settings in one run, keep no record of what was there before and run elevated. When something breaks, nobody can tell which change caused it, so the usual fix is to undo all of it. [Win11-Security-Optimizer](https://github.com/SecureSagaciousGenie/Win11-Security-Optimizer) is my attempt at the opposite: a tool a non-expert can run safely, where every change can be traced and reversed.
 
 ## Read-only by default
 
@@ -44,10 +44,10 @@ Every fix carries a risk tier, so the user sees the impact before applying it.
 
 | Tier: | Examples: | Behaviour: |
 |---|---|---|
-| Safe | Firewall, Defender toggles, SmartScreen, UAC, AutoRun, Guest account | Applied by Apply Recommended Fixes |
-| Elevated | Disable SMBv1, disable LLMNR, ASR rules, RDP NLA | Applied by Apply Recommended Fixes, listed separately in the confirmation |
-| High-risk | Memory Integrity, disabling RDP | Hidden unless the user opts in |
-| Audit-only | Secure Boot, TPM, BitLocker, Tamper Protection | Reported, never changed by the tool |
+| Safe | Firewall, built-in antivirus, download reputation checks, guest account | Applied by Apply Recommended Fixes |
+| Elevated | Old file-sharing and name-resolution protocols, attack surface rules | Applied by Apply Recommended Fixes, listed separately in the confirmation |
+| High-risk | Kernel memory protection, disabling remote desktop | Hidden unless the user opts in |
+| Audit-only | Secure Boot, TPM, disk encryption | Reported, never changed by the tool |
 
 *The tiers turn "apply all" into a choice the user can understand, and keep firmware-level settings out of the tool's reach entirely.*
 
@@ -55,13 +55,13 @@ The confirmation for Apply Recommended Fixes groups every pending change by tier
 
 ## Do not ship what you cannot vouch for
 
-The tool starts from `Start.bat` on the PowerShell 5.1 that ships with Windows. An unsigned `.exe` downloaded from the internet gets flagged by SmartScreen and often quarantined. A batch file that launches readable PowerShell does not, and the user can read every line.
+The tool starts from `Start.bat` on the PowerShell 5.1 that ships with Windows. An unsigned `.exe` downloaded from the internet gets flagged and often quarantined. A batch file that launches readable PowerShell does not, and the user can read every line.
 
-KAPE and THOR are proprietary, so they cannot be redistributed. Hayabusa and Chainsaw are GPL-3.0. Bundling them would not relicense the tool's own MIT code, but it would attach GPL obligations to every release, and the bundled copies would go stale. So the Investigate tab's Deep Scan is native code, and the external tools are an opt-in Pro Tools feature:
+Some forensic tools are proprietary and cannot be redistributed. Others carry a copyleft licence. Bundling those would not relicense my own MIT code, but it would attach obligations to every release, and the bundled copies would go stale. So Deep Scan is native code, and the external tools are an opt-in feature:
 
 1. A consent screen shows the tool, its author, its licence, the official source and the download size.
-2. On acceptance, the tool downloads the architecture-matched build from the project's official GitHub release.
-3. The archive is checked against a trusted SHA-256: a pinned, reviewed hash for known versions, or GitHub's published digest for a newer release. If no trusted hash is available, the download is refused.
+2. On acceptance, the tool downloads the architecture-matched build from the project's official release.
+3. The archive is checked against a trusted SHA-256: a pinned, reviewed hash for known versions, or the published digest for a newer release. If no trusted hash is available, the download is refused.
 4. The binary is extracted to an admin-locked folder, smoke-tested and run read-only against the event logs.
 
 ## Plain English for non-experts
@@ -76,4 +76,4 @@ A headless self-test builds and renders the window, runs every read-only engine,
 powershell -NoProfile -ExecutionPolicy Bypass -STA -File .\src\Optimizer.ps1 -SelfTest
 ```
 
-Contributions are welcome on [GitHub](https://github.com/SecureSagaciousGenie/Win11-Security-Optimizer), particularly debloat catalog entries, extra DFIR checks and further hardening items. The rules for any contribution are the ones above: read-only by default; every change backed up and reversible; plain-English explanations.
+Contributions are welcome on [GitHub](https://github.com/SecureSagaciousGenie/Win11-Security-Optimizer), particularly debloat catalog entries, extra forensic checks and further hardening items. The rules for any contribution are the ones above: read-only by default; every change backed up and reversible; plain-English explanations.

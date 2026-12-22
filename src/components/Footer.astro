@@ -1,64 +1,36 @@
 ---
 // Author: Ahmad Shaukat
-// Footer with a document-control block, the way a controlled document carries its own metadata.
+import BrandMark from './BrandMark.astro';
 import { site, nav } from '../site.config';
 
 interface Props {
   built: Date;
 }
-
 const { built } = Astro.props;
 ---
 
 <footer class="ftr">
-  <div class="container">
-    <div class="ftr-grid">
-      <div>
-        <p class="ftr-name">{site.name}</p>
-        <p class="ftr-role">{site.role}. {site.location}.</p>
-      </div>
-
-      <nav class="ftr-nav" aria-label="Footer">
-        <ul>
-          <li><a href="/">Home</a></li>
-          {
-            nav.map((item) => (
-              <li>
-                <a href={item.href}>{item.label}</a>
-              </li>
-            ))
-          }
-        </ul>
-      </nav>
-
-      <div class="ftr-doc">
-        <p class="ftr-doc-title">Document control</p>
-        <dl>
-          <div><dt>Owner</dt><dd>{site.name}</dd></div>
-          <div><dt>Classification</dt><dd>Public</dd></div>
-          <div>
-            <dt>Source</dt>
-            <dd><a href={site.source} rel="noopener">ahmadwhosecures-site</a></dd>
-          </div>
-        </dl>
-      </div>
-    </div>
-
-    <div class="ftr-base">
-      <p>&copy; {built.getUTCFullYear()} {site.name}</p>
-      <ul>
-        <li><a href={site.linkedin} rel="me noopener">LinkedIn</a></li>
-        <li><a href={site.github} rel="me noopener">GitHub</a></li>
-        {
-          site.email && (
-            <li>
-              <a href={`mailto:${site.email}`}>Email</a>
-            </li>
-          )
-        }
-        <li><a href="/rss.xml">RSS</a></li>
-        <li><a href="/.well-known/security.txt">security.txt</a></li>
-      </ul>
-    </div>
+  <BrandMark class="ftr-mark" />
+  <div class="ftr-who">
+    <p><b>{site.name}</b></p>
+    <p>{site.role}</p>
+    <p>{site.location}</p>
   </div>
+  <ul>
+    {
+      nav.map((item) => (
+        <li>
+          <a href={item.href}>{item.label}</a>
+        </li>
+      ))
+    }
+  </ul>
+  <ul>
+    <li><a href={site.linkedin} rel="me noopener">LinkedIn</a></li>
+    <li><a href={site.github} rel="me noopener">GitHub</a></li>
+    {site.email && <li><a href={`mailto:${site.email}`}>Email</a></li>}
+    <li><a href="/rss.xml">RSS</a></li>
+    <li><a href="/.well-known/security.txt">security.txt</a></li>
+  </ul>
+  <p class="ftr-c">&copy; {built.getUTCFullYear()} {site.name}. No trackers, no cookies, no third-party scripts.</p>
 </footer>

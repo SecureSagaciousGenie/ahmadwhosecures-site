@@ -1,6 +1,6 @@
 ---
 // Author: Ahmad Shaukat
-// Interactive Conditional Access example. The first result is rendered at build time,
+// Interactive sign-in policy example. The first result is rendered at build time,
 // so the panel reads correctly before, or without, any JavaScript.
 import { evaluate, defaultScenario, options, type Scenario } from '../lib/signin';
 import { renderResult, summarise } from '../lib/signin-render';
@@ -61,7 +61,6 @@ const first = evaluate(defaultScenario);
   <p class="sr-only" aria-live="polite" data-sim-live>{summarise(first)}</p>
 </div>
 <p class="sim-foot">
-  The policies follow Microsoft's published common Conditional Access policies; they are not any organisation's
-  configuration. Entra ID evaluates every policy that applies to a sign-in; a block from any one of them wins, and the
-  grant controls of the rest add up.
+  Textbook policies, not any organisation's configuration. Every policy that applies is evaluated: one block wins, and the
+  requirements of the rest add up.
 </p>

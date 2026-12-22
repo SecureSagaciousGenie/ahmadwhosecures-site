@@ -1,8 +1,8 @@
 // Author: Ahmad Shaukat
 // Example Conditional Access evaluation behind the sign-in panel on the home page.
-// It follows how Entra ID combines policies: every policy that applies is evaluated,
+// It follows how a typical cloud identity provider combines policies: every policy that applies is evaluated,
 // a block from any of them wins, and the grant controls of the rest add up.
-// The policies are textbook ones, modelled on Microsoft's published common policy templates.
+// The policies are textbook ones, modelled on common published templates.
 // They do not describe any organisation's configuration.
 
 export type Person = 'staff' | 'admin' | 'guest';
@@ -183,7 +183,7 @@ export function evaluate(s: Scenario): Result {
         'rollout',
         'grant',
         'device',
-        'A company laptop enrolled in Intune and passing its compliance checks.',
+        'A company laptop enrolled in device management and passing its compliance checks.',
         ['Compliant device'],
       );
     } else {

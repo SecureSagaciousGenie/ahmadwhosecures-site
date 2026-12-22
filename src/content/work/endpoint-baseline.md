@@ -1,44 +1,44 @@
 ---
-title: Endpoint baseline and tiered access
-claim: Bringing unmanaged Windows laptops under control through RMM scripting, then tying access to role, location and device.
-evidence: Read-only audits before any change, versioned remediation scripts through Action1, Windows 11 readiness and Autopilot data collected through the RMM, and Conditional Access tiers that run in report-only before they enforce.
+title: From unmanaged laptops to a known baseline
+claim: Bringing a fleet of self-managed laptops under control with audited, repeatable scripts, then tying access to role, location and device.
+evidence: Read-only audits before any change, versioned remediation scripts, upgrade readiness sorted into ready, pending and blocked, and access tiers that report before they enforce.
 kind: Endpoint and identity
+art: endpoint
+artAlt: Linocut of an open laptop with a large old key hanging on a red ribbon
 frameworks:
-  - Action1 RMM
-  - PowerShell
-  - Windows Autopilot
-  - Entra ID Conditional Access
-  - Intune
-setting: Defense sector
-order: 4
+  - Remote management
+  - Scripted remediation
+  - Device compliance
+  - Access policy
+order: 8
 related:
-  - aadsts50079-security-defaults-to-conditional-access
+  - mandatory-mfa-and-the-migration-account
 ---
 
 ## The problem
 
-A common small-business starting point: Windows laptops in a workgroup, local admin rights for users, software installed by whoever needs it, and access to mail and files that does not depend on who you are, where you are or what device you use.
+A common starting point: laptops nobody manages centrally, admin rights for every user, software installed by whoever needs it, and access to mail and files that does not depend on who you are, where you are or what you are using.
 
 ## Audit before change
 
-Every remediation starts as a read-only script. The audit pass collects local administrators, installed software, remote-access tools, Windows edition, TPM and Secure Boot state, and Windows 11 readiness. Only after the numbers are reviewed do the remediation scripts run.
+Every remediation starts as a read-only script. It collects local administrators, installed software, remote-access tools, the operating system edition, hardware security state and upgrade readiness. Only after I have read the numbers does anything change.
 
-A local admin audit usually shows the root cause of privilege drift. On workgroup machines there is no central authority to take admin rights back, so every fix decays. That is the argument for moving devices into Entra ID and Intune rather than cleaning by script indefinitely.
+An admin audit usually shows why privilege drift comes back. With no central authority, nothing takes admin rights away again, so every fix decays. That is the argument for enrolling devices properly over cleaning by script for ever.
 
-## Remediation through RMM
+## Remediation
 
-The remediation scripts are versioned, log every action and are safe to re-run. They:
+The scripts are versioned, log every action and are safe to run twice. They:
 
-- remove unapproved remote-access tools, consumer VPNs and unapproved browsers
-- rename devices to a standard convention through WMI, which avoids domain-join complications on workgroup machines
-- triage Windows 11 readiness into ready, pending and blocked, recording the blocking reason: Home edition, unsupported CPU, missing TPM or Secure Boot off
-- collect Autopilot hardware hashes and package them into chunked import files
-- run a LAPS-equivalent for workgroup devices, built around a password manager's service account API, so no local admin password is shared or reused
+- remove unapproved remote-access tools, consumer VPNs and browsers
+- rename devices to one convention
+- sort upgrade readiness into ready, pending and blocked, with the reason
+- collect the hardware identifiers needed for automatic enrollment
+- set a unique local admin password for each device and keep it in the vault
 
 ## Tiered access
 
-Access becomes a function of role, location and device. The more sensitive the role, the tighter the device and location rules, and mobile access is granted by role rather than to everyone. Consumer webmail and consumer MS accounts can be blocked at the tenant.
+Access becomes a function of role, location and device. The more sensitive the role, the tighter the rules.
 
-Location rules fit people who stay put. For staff who travel, a country list causes lockouts at the worst moment, so their access rests on a compliant device, MFA and sign-in risk instead.
+Location rules fit people who stay put. For people who travel, a country list locks them out at the worst moment, so their access rests on a compliant device, MFA and sign-in risk.
 
-New location rules run in report-only first, so the sign-in logs show who a rule would block before it blocks anyone. The [sign-in panel on the home page](/#sim-title) shows how a set of policies combines on a single sign-in.
+New rules report first, so the log shows who a rule would block before it blocks anyone. The [sign-in panel on the home page](/#signin) shows how the policies combine.

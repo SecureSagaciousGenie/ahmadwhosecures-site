@@ -4,7 +4,6 @@
 // evidence trail all work without it.
 import { evaluate, type Scenario } from '../lib/signin';
 import { renderResult, summarise } from '../lib/signin-render';
-import { mountArt } from './art';
 
 const qs = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) => root.querySelector<T>(sel);
 const qsa = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) =>
@@ -32,36 +31,6 @@ function initHeader() {
   window.addEventListener('scroll', update, { passive: true });
 }
 
-function initTheme() {
-  const btn = qs<HTMLButtonElement>('[data-theme-toggle]');
-  if (!btn) return;
-  const root = document.documentElement;
-  const meta = qs<HTMLMetaElement>('meta[name="theme-color"]');
-  const sync = () => {
-    const light = root.dataset.theme === 'light';
-    btn.setAttribute('aria-pressed', String(light));
-    btn.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
-    meta?.setAttribute('content', light ? '#f3f5f8' : '#0a0f17');
-  };
-  btn.hidden = false;
-  sync();
-  btn.addEventListener('click', () => {
-    const next = root.dataset.theme === 'light' ? 'dark' : 'light';
-    const apply = () => {
-      if (next === 'light') root.dataset.theme = 'light';
-      else root.removeAttribute('data-theme');
-      try {
-        localStorage.setItem('aw-theme', next);
-      } catch {
-        /* storage blocked: the choice lasts for this page only */
-      }
-      sync();
-    };
-    const doc = document as Document & { startViewTransition?: (cb: () => void) => unknown };
-    if (doc.startViewTransition && !reducedMotion()) doc.startViewTransition(apply);
-    else apply();
-  });
-}
 
 function initMorph() {
   const hn = qs('[data-morph]');
@@ -119,109 +88,8 @@ function initMorph() {
   else start();
 }
 
-function initTrail() {
-  const trail = qs('[data-trail]');
-  if (!trail || reducedMotion()) return;
-  const radios = qsa<HTMLInputElement>('input[name="trail-req"]', trail);
-  if (radios.length < 2) return;
 
-  // A timer owns the timing; the progress bar in CSS only shows it. Both pause together
-  // through data-paused, so the bar never runs ahead of the switch or behind it.
-  const DWELL = 7000;
-  let remaining = DWELL;
-  let startedAt = 0;
-  let timer = 0;
-  const holds = { hover: false, focus: false, offscreen: false, hidden: document.hidden };
 
-  const advance = () => {
-    const i = radios.findIndex((r) => r.checked);
-    radios[(i + 1) % radios.length].checked = true;
-    remaining = DWELL;
-    run();
-  };
-  const run = () => {
-    window.clearTimeout(timer);
-    startedAt = performance.now();
-    timer = window.setTimeout(advance, remaining);
-  };
-  const sync = () => {
-    if (trail.dataset.autoplay !== 'on') return;
-    const paused = Object.values(holds).some(Boolean);
-    const was = trail.hasAttribute('data-paused');
-    trail.toggleAttribute('data-paused', paused);
-    if (paused && !was) {
-      window.clearTimeout(timer);
-      remaining = Math.max(0, remaining - (performance.now() - startedAt));
-    } else if (!paused && was) run();
-  };
-
-  trail.style.setProperty('--dwell', `${DWELL}ms`);
-  trail.dataset.autoplay = 'on';
-  run();
-  sync();
-
-  // A choice made by the visitor ends autoplay; programmatic changes fire no event.
-  for (const r of radios) {
-    r.addEventListener('change', () => {
-      trail.dataset.autoplay = 'off';
-      trail.removeAttribute('data-paused');
-      window.clearTimeout(timer);
-    });
-  }
-  const hold = (key: keyof typeof holds, on: boolean) => {
-    holds[key] = on;
-    sync();
-  };
-  trail.addEventListener('pointerenter', () => hold('hover', true));
-  trail.addEventListener('pointerleave', () => hold('hover', false));
-  trail.addEventListener('focusin', () => hold('focus', true));
-  trail.addEventListener('focusout', (e) => {
-    if (!trail.contains(e.relatedTarget as Node | null)) hold('focus', false);
-  });
-  new IntersectionObserver(([entry]) => hold('offscreen', !entry.isIntersecting)).observe(trail);
-  document.addEventListener('visibilitychange', () => hold('hidden', document.hidden));
-}
-
-function initArt() {
-  for (const host of qsa('[data-art]')) mountArt(host);
-}
-
-function initLab() {
-  const visual = qs('[data-lab]');
-  const lab = visual && qs('.lab', visual);
-  const ticker = qs('.ticker');
-  // Animations stop while their part of the page is off screen.
-  const watch = (el: Element | null) => {
-    if (!el) return;
-    new IntersectionObserver(([entry]) => el.toggleAttribute('data-paused', !entry.isIntersecting)).observe(el);
-  };
-  watch(lab);
-  watch(ticker);
-
-  const hero = qs('.hero');
-  if (!visual || !hero || reducedMotion() || !window.matchMedia('(pointer: fine)').matches) return;
-  let lx = 0;
-  let ly = 0;
-  const apply = perFrame(() => {
-    visual.style.setProperty('--lx', lx.toFixed(3));
-    visual.style.setProperty('--ly', ly.toFixed(3));
-  });
-  hero.addEventListener(
-    'pointermove',
-    (e) => {
-      const r = hero.getBoundingClientRect();
-      lx = ((e.clientX - r.left) / r.width) * 2 - 1;
-      ly = ((e.clientY - r.top) / r.height) * 2 - 1;
-      apply();
-    },
-    { passive: true },
-  );
-  hero.addEventListener('pointerleave', () => {
-    lx = 0;
-    ly = 0;
-    apply();
-  });
-}
 
 function initSim() {
   const sim = qs('[data-sim]');
@@ -342,19 +210,6 @@ function initPalette() {
   });
 }
 
-function initGlow() {
-  document.addEventListener(
-    'pointermove',
-    (e) => {
-      const el = (e.target as Element | null)?.closest?.<HTMLElement>('[data-glow]');
-      if (!el) return;
-      const r = el.getBoundingClientRect();
-      el.style.setProperty('--mx', `${e.clientX - r.left}px`);
-      el.style.setProperty('--my', `${e.clientY - r.top}px`);
-    },
-    { passive: true },
-  );
-}
 
 function initReading() {
   const bar = qs('[data-read-progress]');
@@ -425,14 +280,9 @@ function initCopy() {
   }
 }
 
-initArt();
 initHeader();
-initTheme();
 initMorph();
-initTrail();
-initLab();
 initSim();
 initPalette();
-initGlow();
 initReading();
 initCopy();

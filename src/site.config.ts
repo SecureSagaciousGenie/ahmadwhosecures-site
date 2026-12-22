@@ -8,7 +8,7 @@ export const site = {
   location: 'Remote, US clients',
   url: 'https://ahmadwhosecures.is-a.dev',
   description:
-    'Ahmad Shaukat builds security and compliance programs for US defense contractors: CMMC, NIST SP 800-171 and ISO 27001, plus detection and response and the migrations underneath them.',
+    'Ahmad Shaukat builds security programs that hold up to an assessor: compliance, identity, detection and response, cloud and AI.',
   linkedin: 'https://www.linkedin.com/in/ahmadshkt/',
   github: 'https://github.com/SecureSagaciousGenie',
   source: 'https://github.com/SecureSagaciousGenie/ahmadwhosecures-site',

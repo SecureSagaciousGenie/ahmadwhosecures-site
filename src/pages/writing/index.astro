@@ -8,25 +8,12 @@ import { byNewest } from '../../lib/sort';
 const writing = (await getCollection('writing', ({ data }) => !data.draft)).sort(byNewest);
 ---
 
-<Base
-  title="Field notes"
-  description="Field notes on MS 365 migration, Conditional Access, Wazuh, DFIR triage and building reversible Windows hardening tools."
->
+<Base title="Field notes" description="Field notes on migration, identity, logging, forensic triage and reversible hardening.">
   <div class="container">
     <header class="phead">
-      <div class="art" data-art="page" aria-hidden="true"></div>
-      <ol class="crumbs">
-        <li><a href="/">Home</a></li>
-        <li aria-current="page">Field notes</li>
-      </ol>
       <h1>Field notes</h1>
-      <p class="lede">
-        Write-ups from production work, rewritten so the lesson travels and the client detail does not. Commands and
-        configuration are from lab builds unless stated.
-      </p>
+      <p class="lede">What the work taught me, written so the lesson travels and the client detail does not.</p>
     </header>
-    <div class="doc-after">
-      <EntryList items={writing} />
-    </div>
+    <EntryList items={writing} />
   </div>
 </Base>

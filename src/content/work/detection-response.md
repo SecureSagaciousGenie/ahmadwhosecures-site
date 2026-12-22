@@ -1,47 +1,48 @@
 ---
-title: A SIEM and DFIR stack a small team can run
-claim: Designing an on-prem SIEM and DFIR stack that one engineer can operate, on hardware the business already owns.
-evidence: Wazuh with Sysmon on Windows endpoints, the core event channels, MITRE-mapped custom rules and file integrity monitoring. TheHive, Cortex and MISP for case handling; KAPE and THOR Lite for triage. Everything is written down in a build manual before it is built.
+title: Detection and forensics one person can run
+claim: Designing a log platform and forensic toolkit that a single engineer can operate, on hardware the business already owns.
+evidence: Endpoint telemetry and core event logs in one place, custom rules mapped to MITRE ATT&CK, case management, and a rehearsed triage kit. Written down in a build manual before it is built.
 kind: Detection and response
+art: detection
+artAlt: Linocut of an owl on a branch holding a magnifying glass with a red lens
 frameworks:
-  - Wazuh
-  - Sysmon
-  - TheHive, Cortex, MISP
-  - KAPE, THOR Lite
+  - SIEM
+  - Digital forensics
+  - MITRE ATT&CK
   - NIST SP 800-171 families 3.3 and 3.6
-setting: Defense sector
-order: 3
+order: 7
 related:
-  - wazuh-all-in-one-on-ubuntu-24-04
-  - kape-and-thor-lite-triage
+  - single-node-siem-decisions
+  - two-tool-triage-workflow
 ---
 
 ## The problem
 
-The audit and accountability family (3.3) and the incident response family (3.6) of NIST SP 800-171 both need a log source, a review process and a way to handle an incident from first alert to closed case. A small business that starts without central logging needs all three without a SOC budget.
+The audit family (3.3) and the incident response family (3.6) of NIST SP 800-171 both need a log source, a review process and a way to take an incident from first alert to closed case. A small business that starts with no central logging needs all three without a SOC budget.
 
 ## Design
 
-The budget answer is open-source tooling on owned hardware. The design question is how to split it across hosts.
+The budget answer is open-source tooling on owned hardware. The design question is how to split it.
 
-The Wazuh indexer is a JVM process that wants a large heap and a large page cache, all the time. The DFIR stack is bursty: heavy during an investigation, close to idle otherwise. So the SIEM goes on the host with more memory, and the case management and analysis tools go on another, paired with a dedicated laptop as the hands-on triage workstation.
+A log index wants a large share of memory all the time. Forensic tools are bursty: heavy during an investigation and close to idle otherwise. So the log platform goes on the host with more memory, the case tools go on another, and a dedicated laptop is the hands-on triage workstation.
 
-| Host: | Role: | Load profile: |
+| Host: | Role: | Load: |
 |---|---|---|
-| Host with more memory | Wazuh manager, indexer and dashboard | Sustained memory pressure |
-| Second host | TheHive, Cortex, MISP, SIFT | Bursty, investigation-driven |
-| Triage laptop | KAPE collection, THOR Lite, parsing | Hands-on, offline-capable |
+| More memory | Log collection, index and dashboard | Constant |
+| Second host | Case management and analysis | Bursty |
+| Triage laptop | Collection, scanning and parsing | Hands-on, works offline |
 
-*The split follows load shape, not tool count.*
+*The split follows the shape of the load, not the number of tools.*
 
 ## Detection content
 
-- Sysmon deployed through the RMM, starting from the SwiftOnSecurity configuration for a lower-noise start.
-- Five Windows channels collected: Sysmon, Security, System, PowerShell Operational and Defender.
-- PowerShell script block logging enabled, since it is off by default.
-- Custom rules in the local range for unapproved remote-access tools, unlicensed software indicators, credential dumping, encoded PowerShell, new service installation and hosts-file changes, each mapped to MITRE ATT&CK.
-- File integrity monitoring on critical paths and registry Run keys.
+- Process, security, system, script and antivirus logs from every endpoint.
+- Script logging switched on, because it is often off by default.
+- Custom rules for unapproved remote-access tools, unlicensed software, credential dumping, encoded commands, new services and name-resolution tampering, each mapped to MITRE ATT&CK.
+- File integrity monitoring on critical paths and startup locations.
 
 ## Build discipline
 
-Everything is written down before it is built. The manual covers media preparation, OS install and hardening, the assisted Wazuh install, agent rollout through the RMM, rules, retention, backups, daily checks and troubleshooting, with a separate OS companion for the server build. The [condensed version is here](/writing/wazuh-all-in-one-on-ubuntu-24-04/), and the DFIR workflow, practised on lab data, is in the [KAPE and THOR Lite write-up](/writing/kape-and-thor-lite-triage/).
+The manual covers installation, hardening, agent rollout, rules, retention, backups, daily checks and troubleshooting. The [decisions behind it are here](/writing/single-node-siem-decisions/), and the forensic side, practised on lab data, is in the [triage write-up](/writing/two-tool-triage-workflow/).
+
+When a managed service later makes more sense than a server in a rack, the rules, the retention decision and the response process move with you. The tool was always the replaceable part.

@@ -2,24 +2,25 @@
 
 Author: Ahmad Shaukat
 
-Source for [ahmadwhosecures.is-a.dev](https://ahmadwhosecures.is-a.dev): case studies and field notes on defense-sector security work. Built with Astro as a fully static site. Fonts are self-hosted, no third-party origin is contacted and every page works with JavaScript blocked.
+Source for [ahmadwhosecures.is-a.dev](https://ahmadwhosecures.is-a.dev): vendor-neutral case studies and field notes on security engineering. Built with Astro as a fully static site. Fonts are self-hosted, no third-party origin is contacted and every page works with JavaScript blocked.
 
 ## Structure
 
 | Path: | Holds: |
 |---|---|
 | `src/site.config.ts` | Name, role, links and the optional public email |
-| `src/content/work/` | Case studies; each one is a row in the case-file ledger |
+| `src/content/work/` | Case studies; `fresh: true` puts one under Latest work; `art` names its illustration |
 | `src/content/writing/` | Articles |
 | `src/pages/` | Page templates |
-| `src/components/` | Header, footer, ledger, evidence trail, lab backdrop and ticker, sign-in panel, search and the rest |
-| `src/lib/signin.ts` | The example Conditional Access policy set and its evaluation |
+| `src/components/` | Header, footer, case list, evidence trail, sign-in panel, search and the rest |
+| `src/lib/signin.ts` | The example sign-in policy set and its evaluation |
 | `src/scripts/app.ts` | The client script: progressive enhancement, see below |
-| `src/scripts/art.ts` | Generated background art: the home hero, every page head and a faint layer in the screen margins |
-| `src/styles/global.css` | All styling and design tokens, dark and light |
+| `src/styles/global.css` | All styling and design tokens |
 | `public/_headers` | Security headers for Cloudflare Pages |
 | `public/.well-known/security.txt` | Security contact (RFC 9116); renew `Expires` before April 2027 |
+| `public/art/` | Two-ink illustrations and the mark, as SVG. `hero-beam` is separate so it can animate |
 | `public/diagrams/` | Article diagrams |
+| `public/_redirects` | Old article addresses |
 | `public/og.png` | Link preview image, 1200 by 630 |
 | `tests/` | Scenario tests for the sign-in panel |
 
@@ -30,12 +31,8 @@ The pages are complete as static HTML. `src/scripts/app.ts` adds the following, 
 | Feature: | Without JavaScript: |
 |---|---|
 | Hero name flips between "Ahmad who Secures" and "Ahmad Shaukat" | Shows "Ahmad who Secures"; screen readers always get the name |
-| Evidence trail autoplay, paused on hover, focus or when off screen | The requirement picker is a radio group and works in CSS alone |
-| Lab windows behind the evidence trail move slightly with the pointer | The windows, event stream and ticker still animate in CSS |
-| Background art: shield mesh, network field, circuit traces, signal pulses | A soft glow in the same place |
 | Sign-in panel re-evaluates on every change | Shows one rendered example and the policy trace |
 | Search: Ctrl+K, Cmd+K or / | Navigation links only |
-| Light and dark theme switch, remembered per browser | Dark theme |
 | Copy buttons on code blocks, reading progress, section highlighting | Plain code blocks and section list |
 
 Animation and autoplay stop when the visitor's system asks for reduced motion. Page changes use cross-document view transitions in browsers that support them, so there is no client-side router.
@@ -44,12 +41,10 @@ Animation and autoplay stop when the visitor's system asks for reduced motion. P
 
 | Element: | Choice: |
 |---|---|
-| Colour | Navy ink and signal amber; green marks shipped or granted, red marks blocked |
-| Type | Hubot Sans (display, expanded width), IBM Plex Sans (text), JetBrains Mono (labels and code) |
-| Theme | Dark by default; a full light theme behind the switch |
-| Code | Shiki with `github-light` and `github-dark-default`, chosen by the page theme |
-| Hero backdrop | A DFIR lab session behind the evidence trail: event stream, timeline, process tree and a KAPE terminal, all lab data from LAB-WS01 |
-| Background art | Original and generated in the browser from a fixed seed: no image file, no licence, and it follows the theme |
+| Colour | Two inks on newsprint: black and vermilion. One theme |
+| Type | Hepta Slab (headlines), Libre Franklin (text), JetBrains Mono (code and file names) |
+| Illustration | Linocut style, generated from my prompts with an image model, then traced to vector |
+| Copy | No client names, no employer name and no product names, apart from Windows where the tool or article is about it |
 
 ## Local build
 

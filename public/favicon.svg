@@ -1,16 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <!-- Author: Ahmad Shaukat. A shield with an electric-blue rim and an amber keyhole. -->
-  <defs>
-    <linearGradient id="f" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#1d3d6b"/>
-      <stop offset="1" stop-color="#0b1627"/>
-    </linearGradient>
-    <linearGradient id="r" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#9ad0ff"/>
-      <stop offset="1" stop-color="#3d8bff"/>
-    </linearGradient>
-  </defs>
-  <path d="M16 1.8 L28 6.1 V14.6 C28 21.6 23.1 27 16 30.4 C8.9 27 4 21.6 4 14.6 V6.1 Z" fill="url(#f)" stroke="url(#r)" stroke-width="2.2" stroke-linejoin="round"/>
-  <circle cx="16" cy="13.1" r="3.6" fill="#f2b33d"/>
-  <path d="M14.3 15.4 H17.7 L18.8 22 H13.2 Z" fill="#f2b33d"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" fill="#f3f1ea"/><g transform="translate(-1.5 6)" fill="#16150f"><path d="M83.8 21.3H119.5L148.8 89.7H119L101.7 49H72Z"/><path d="M39.7 123H69L50.4 166.6H21Z"/><path d="M67 59.8H96.6L85.6 85.5C84.2 89 85.8 93.3 89.6 94.8L119 106.3C122.5 107.8 125.6 109.5 128.2 111L124 100.8H153.7L182 166.6H152.4L138.4 134.5C138.4 153 126 166.6 108.5 166.6H62.3L72.6 142.3H105C111.5 142.3 113.6 132.5 106.5 129L77 117.5C59.5 110.5 52.5 95 59.5 77.5Z"/><circle cx="101.6" cy="83.4" r="8.5" fill="#e2391b"/></g></svg>

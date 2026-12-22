@@ -2,7 +2,6 @@
 // Author: Ahmad Shaukat
 import Base from '../../layouts/Base.astro';
 import { getCollection, render } from 'astro:content';
-import { site } from '../../site.config';
 
 export async function getStaticPaths() {
   const writing = await getCollection('writing', ({ data }) => !data.draft);
@@ -21,39 +20,21 @@ const minutes = Math.max(1, Math.round(words / 220));
 <Base title={entry.data.title} description={entry.data.description} type="article" published={entry.data.date}>
   <div class="read-progress" aria-hidden="true" data-read-progress></div>
   <div class="container">
-    <header class="phead phead-doc">
-      <div class="art" data-art="page" aria-hidden="true"></div>
-      <ol class="crumbs">
-        <li><a href="/">Home</a></li>
-        <li><a href="/writing/">Field notes</a></li>
-        <li aria-current="page">{iso(entry.data.date)}</li>
-      </ol>
+    <header class="phead">
+      <p class="back"><a href="/writing/">Field notes</a></p>
       <h1>{entry.data.title}</h1>
       <p class="lede">{entry.data.description}</p>
-      <div class="meta-row">
-        <span>{site.name}</span>
-        <time datetime={iso(entry.data.date)}>{label(entry.data.date)}</time>
-        {entry.data.updated && <span>Updated {label(entry.data.updated)}</span>}
-        <span>{minutes} min read</span>
-      </div>
+      <p class="meta">
+        <time datetime={iso(entry.data.date)}>{label(entry.data.date)}</time>{entry.data.updated && <>, updated {label(entry.data.updated)}</>}. {minutes} minute read. {entry.data.topics.join(', ')}.
+      </p>
     </header>
 
     <div class="doc">
-      <aside class="doc-rail" aria-label="Article details">
-        <section class="rail-card">
-          <h2>Topics</h2>
-          <ul class="chips">
-            {
-              entry.data.topics.map((t) => (
-                <li class="chip">{t}</li>
-              ))
-            }
-          </ul>
-        </section>
+      <aside class="doc-rail">
         {
           sections.length > 1 && (
-            <nav class="rail-card toc toc-card" aria-label="Sections" data-toc>
-              <h2>Sections</h2>
+            <nav class="toc" aria-label="On this page" data-toc>
+              <p>On this page</p>
               <ol>
                 {sections.map((h) => (
                   <li>
@@ -62,20 +43,6 @@ const minutes = Math.max(1, Math.round(words / 220));
                 ))}
               </ol>
             </nav>
-          )
-        }
-        {
-          sections.length > 1 && (
-            <details class="toc-mobile toc">
-              <summary>Sections ({sections.length})</summary>
-              <ol>
-                {sections.map((h) => (
-                  <li>
-                    <a href={`#${h.slug}`}>{h.text}</a>
-                  </li>
-                ))}
-              </ol>
-            </details>
           )
         }
       </aside>
