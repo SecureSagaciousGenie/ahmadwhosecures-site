@@ -181,6 +181,35 @@ kbd { font: 500 0.75em var(--mono); }
 .sim-skip summary { cursor: pointer; font-weight: 700; padding-block: 0.4rem; }
 .sim-skip em { font-style: normal; color: var(--soft); }
 
+/* Access grid */
+.ag-intro { margin-top: 1rem; font-size: 1.15rem; }
+.ag { margin-top: 2rem; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 21rem); column-gap: clamp(1.5rem, 4vw, 4rem); align-items: start; }
+.ag-acts { grid-column: 1 / -1; margin-bottom: 1.8rem; }
+.ag-acts legend { font-weight: 700; margin-bottom: 0.6rem; }
+.ag-t { display: none; width: 100%; table-layout: fixed; border-collapse: collapse; border-top: var(--rule); }
+.ag:has([value='read']:checked) [data-act='read'], .ag:has([value='write']:checked) [data-act='write'], .ag:has([value='deploy']:checked) [data-act='deploy'], .ag:has([value='perms']:checked) [data-act='perms'], .ag:has([value='audit']:checked) [data-act='audit'] { display: table; }
+.ag-t thead th { text-align: left; font-weight: 700; padding: 0.7rem 0.6rem; }
+.ag-t thead td { width: 31%; }
+.ag-t tbody th { text-align: left; font: 800 1.15rem/1.2 var(--slab); letter-spacing: -0.02em; padding: 0.6rem 1rem 0.6rem 0; }
+.ag-t tbody th span { display: block; font: 400 0.95rem/1.35 var(--text); letter-spacing: 0; color: var(--soft); margin-top: 0.2rem; }
+.ag-t tbody td { padding: 3px 0 0 3px; height: 4.6rem; }
+.ag-t tbody tr { border-top: 1px solid var(--ink); }
+.ag button { width: 100%; height: 100%; min-height: 4.2rem; border: 3px solid transparent; font: 700 1.05rem var(--text); color: var(--ink); background: var(--shade); text-align: left; padding: 0.4rem 0.8rem; cursor: pointer; }
+.ag button[data-v='Allowed'] { background: var(--ink); color: var(--paper); }
+.ag button[data-v='Denied'] { background: var(--red-wash); }
+.ag button[data-v='Approval'] { border: 3px solid var(--ink); background: var(--paper); }
+.ag button:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.2em; }
+.ag button[aria-pressed='true'] { outline: 4px solid var(--ink); outline-offset: 3px; position: relative; z-index: 1; }
+.ag button:focus-visible { outline: 4px solid var(--red); outline-offset: 3px; position: relative; z-index: 2; }
+.ag-why { border-top: var(--rule); padding-top: 1rem; position: sticky; top: 1.5rem; min-height: 19rem; }
+.ag-q { font-weight: 700; }
+.ag-v { font: 900 2.6rem/1.1 var(--slab); letter-spacing: -0.03em; margin-block: 0.4rem 0.9rem; }
+.ag-v span { display: block; font: 600 1rem/1.4 var(--text); letter-spacing: 0; margin-top: 0.5rem; }
+.prose-wide table { margin-top: 1.8rem; }
+.prose-wide .cut td { background: var(--red-wash); }
+.prose-wide td:first-child, .prose-wide th:first-child { padding-left: 0.6rem; }
+.rows h3 { overflow-wrap: anywhere; }
+
 /* Order of a fix */
 .record ol { border-top: var(--rule); }
 .record li { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 1.5rem; padding-block: 0.85rem; border-bottom: 1px solid var(--ink); align-items: baseline; }
@@ -287,6 +316,8 @@ main:not(:has(.call)) + .ftr { margin-top: clamp(5rem, 9vw, 9rem); }
   .split, .deep-grid, .band-head, .sim, .doc { grid-template-columns: minmax(0, 1fr); }
   .sim-controls { border-right: 0; border-bottom: var(--rule); }
   .toc { display: none; }
+  .ag { grid-template-columns: minmax(0, 1fr); }
+  .ag-why { position: static; margin-top: 1.5rem; min-height: 15rem; }
   .cases-row { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
   .cases-row a { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: center; }
   .cases-row img { width: 100%; }
@@ -314,6 +345,11 @@ main:not(:has(.call)) + .ftr { margin-top: clamp(5rem, 9vw, 9rem); }
   .rows p { grid-column: 1; }
   .rows h3 { grid-row: auto; }
   .ts { grid-template-columns: minmax(0, 1fr); }
+  .ag-t thead td { width: 29%; }
+  .ag-t thead th { padding: 0.6rem 0.2rem; font-size: 0.72rem; }
+  .ag-t tbody th { font-size: 0.95rem; padding-right: 0.4rem; }
+  .ag-t tbody th span { display: none; }
+  .ag button { font-size: 0.86rem; padding: 0.3rem 0.4rem; }
   .record li { grid-template-columns: 5.5rem minmax(0, 1fr); gap: 1rem; }
   .sg { grid-template-columns: 1fr 1fr; }
   .prose table { display: block; overflow-x: auto; }

@@ -127,6 +127,37 @@ function initSim() {
   });
 }
 
+function initAccess() {
+  const root = qs('[data-access]');
+  const out = root && qs('[data-access-out]', root);
+  if (!root || !out) return;
+  const [q, v, why] = Array.from(out.children) as HTMLElement[];
+  const show = (btn: HTMLButtonElement) => {
+    for (const b of qsa('button[aria-pressed="true"]', root)) b.setAttribute('aria-pressed', 'false');
+    btn.setAttribute('aria-pressed', 'true');
+    const d = btn.dataset;
+    q.textContent = `${d.who}, ${d.label}, ${d.env}`;
+    const layer = document.createElement('span');
+    layer.textContent = `Decided by: ${d.layer}`;
+    v.replaceChildren(d.v ?? '', layer);
+    why.textContent = d.why ?? '';
+    out.dataset.v = d.v;
+  };
+  root.addEventListener('click', (e) => {
+    const btn = (e.target as Element).closest<HTMLButtonElement>('button[data-v]');
+    if (btn) show(btn);
+  });
+  // Changing the action keeps the same identity and environment selected.
+  root.addEventListener('change', (e) => {
+    const act = (e.target as HTMLInputElement).value;
+    const now = qs<HTMLButtonElement>('button[aria-pressed="true"]', root);
+    const next = qsa<HTMLButtonElement>(`[data-act="${act}"] button`, root).find(
+      (b) => b.dataset.who === now?.dataset.who && b.dataset.env === now?.dataset.env,
+    );
+    if (next) show(next);
+  });
+}
+
 function initPalette() {
   const dialog = qs<HTMLDialogElement>('[data-palette]');
   const openBtn = qs<HTMLButtonElement>('[data-palette-open]');
@@ -295,6 +326,7 @@ function initCopy() {
 initHeader();
 initMorph();
 initSim();
+initAccess();
 initPalette();
 initReading();
 initCopy();

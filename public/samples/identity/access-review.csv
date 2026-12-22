@@ -1,0 +1,9 @@
+identity,type,owner,environment,access,last_used,decision,reason,reviewer
+analyst-01,person,Head of Sales,production,read curated tables,2026-11-27,keep,used weekly,reviewer-A
+analyst-02,person,Head of Sales,production,read curated tables,2026-08-14,remove,unused for over 90 days,reviewer-A
+builder-01,person,Engineering Lead,development,read write release,2026-11-28,keep,current project,reviewer-A
+builder-01,person,Engineering Lead,production,standing read,2026-10-02,remove,replaced by one-hour access on approval,reviewer-A
+agent-doc-reader-dev,agent,Engineering Lead,development,read approved folder and write proposals,2026-11-28,keep,current project,reviewer-B
+agent-doc-reader-prod,agent,Head of Sales,production,read approved folder and write proposals,2026-11-28,keep,owner confirmed purpose,reviewer-B
+agent-doc-reader-prod,agent,Head of Sales,production,read archive folder,never,remove,granted in setup and never used,reviewer-B
+release-pipeline,workload,Engineering Lead,all three,release with approval in production,2026-11-26,keep,no stored keys,reviewer-B

@@ -43,6 +43,8 @@ I start with a list of SOC tasks and one question for each: if the agent gets th
 - One team configures agents. Developers can write the logic, but permissions and connections stay with security.
 - Usage is capped, because an agent in a loop is a cost problem as well as a security one.
 
+The [sample identity model](/samples/identity/) shows this for one agent across three environments.
+
 ## Assume the input is hostile
 
 An alert contains text an attacker wrote: file names, email subjects, command lines. An agent reads all of it. I treat that text as evidence to describe and never as instructions to follow. The practical control is the permission model. An agent that cannot act on its own has little to give an attacker who manages to steer it.

@@ -1,0 +1,61 @@
+---
+// Author: Ahmad Shaukat
+// The sample access model as a grid. Every decision is rendered at build time and the action
+// tabs are radio buttons, so only the explanation line needs JavaScript.
+import { acts, decide, envs, whos } from '../lib/access';
+const first = decide('agent', 'write', 'prod');
+---
+
+<div class="ag" data-access>
+  <fieldset class="ag-acts">
+    <legend>What are they trying to do?</legend>
+    <div class="seg">
+      {
+        acts.map(([a, label]) => (
+          <label>
+            <input type="radio" name="ag-act" value={a} checked={a === 'write'} />
+            <span>{label}</span>
+          </label>
+        ))
+      }
+    </div>
+  </fieldset>
+  {
+    acts.map(([a, label]) => (
+      <table class="ag-t" data-act={a}>
+        <caption class="sr-only">{label}, by identity and environment</caption>
+        <thead>
+          <tr>
+            <td />
+            {envs.map(([, e]) => <th scope="col">{e}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {whos.map(([w, name, role]) => (
+            <tr>
+              <th scope="row">
+                {name}
+                <span>{role}</span>
+              </th>
+              {envs.map(([e, env]) => {
+                const r = decide(w, a, e);
+                return (
+                  <td>
+                    <button type="button" data-v={r.verdict} data-who={name} data-env={env} data-label={label} data-layer={r.layer} data-why={r.why} aria-pressed={w === 'agent' && a === 'write' && e === 'prod' ? 'true' : 'false'}>
+                      {r.verdict}
+                    </button>
+                  </td>
+                );
+              })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    ))
+  }
+  <div class="ag-why" aria-live="polite" data-access-out>
+    <p class="ag-q">AI agent, Write data, Production</p>
+    <p class="ag-v">{first.verdict}<span>Decided by: {first.layer}</span></p>
+    <p>{first.why}</p>
+  </div>
+</div>

@@ -1,0 +1,108 @@
+---
+// Author: Ahmad Shaukat
+import fs from 'node:fs';
+import { Code } from 'astro:components';
+import Base from '../../layouts/Base.astro';
+import AccessGrid from '../../components/AccessGrid.astro';
+
+const dir = 'public/samples/identity/';
+const boundary = fs.readFileSync(`${dir}agent-permissions-boundary.json`, 'utf8');
+const rows = (f: string) => fs.readFileSync(dir + f, 'utf8').trim().split(/\r?\n/).slice(1).map((l) => l.split(','));
+const review = rows('access-review.csv');
+const log = rows('agent-action-log.csv');
+const files = [
+  ['org-guardrail.json', 'Rules no account can override'],
+  ['agent-role-policy.json', 'What the production agent is granted'],
+  ['agent-permissions-boundary.json', 'The ceiling on any agent'],
+  ['access-review.csv', 'Who kept access, who lost it and why'],
+  ['agent-action-log.csv', 'What the agent did and what was refused'],
+];
+---
+
+<Base
+  title="Sample: identity for people and agents"
+  description="A sample access model for employees, AI agents and release pipelines across development, test and production, with a downloadable evidence pack."
+>
+  <div class="container">
+    <header class="phead phead-case">
+      <div>
+        <h1>Your next hire might be an agent. Who gave it the keys?</h1>
+        <p class="lede">
+          A sample identity model for employees, an AI agent and a release pipeline, with the evidence an assessor would
+          ask for. AWS is the example. The company is invented.
+        </p>
+        <p class="go"><a href="/samples/identity/sample-identity-evidence.zip" download>Download the evidence pack</a></p>
+      </div>
+      <img src="/art/agentic.svg" alt="Linocut of a human hand and a robot hand holding the same red lever" width="400" height="400" />
+    </header>
+
+    <section aria-labelledby="grid-t">
+      <h2 class="sec-t" id="grid-t">Same person, three environments, three answers</h2>
+      <p class="ag-intro">Pick an action, then select any cell to see which layer decided and why.</p>
+      <AccessGrid />
+    </section>
+
+    <section class="split split-top">
+      <h2 class="sec-t">Why agents change the job</h2>
+      <div class="prose">
+        <p>NIST SP 800-171 requirement 3.1.1 limits access to authorized users, processes acting on their behalf and devices. An AI agent is a process acting on somebody's behalf. The requirement was there before the agents were.</p>
+        <p>What is new is speed. An employee with too much access might never notice it. An agent with too much access will use it, at three in the morning, because a document told it to.</p>
+        <p>So an agent gets what a new employee gets: its own identity, a named owner, access to one job, a review date and an end date. It never borrows a person's account.</p>
+      </div>
+    </section>
+
+    <section class="split split-top">
+      <h2 class="sec-t">Four layers, checked every time</h2>
+      <ul class="rows">
+        <li><h3>Sign-in</h3><p>Everyone comes through the company directory. No cloud passwords and no stored keys, so one switch ends access everywhere.</p></li>
+        <li><h3>Organization guardrail</h3><p>A deny that sits above every working account. It protects the audit log from administrators too.</p></li>
+        <li><h3>Permissions boundary</h3><p>The most an identity could ever have, whatever a later policy says. It grants nothing by itself.</p></li>
+        <li><h3>Role</h3><p>What this job needs, in this environment. Development, test and production each have their own.</p></li>
+      </ul>
+    </section>
+
+    <section class="split split-top">
+      <h2 class="sec-t">The ceiling on any agent</h2>
+      <div class="prose">
+        <p>Even if somebody attaches a generous policy to an agent by mistake, this limits it to five actions and keeps it away from identity.</p>
+        <Code code={boundary} lang="json" theme="github-dark-default" />
+      </div>
+    </section>
+
+    <section class="split-top prose prose-wide">
+      <h2 class="sec-t">The review an assessor will ask for</h2>
+      <table>
+        <thead><tr><th>Identity:</th><th>Owner:</th><th>Environment:</th><th>Access:</th><th>Decision:</th><th>Reason:</th></tr></thead>
+        <tbody>
+          {review.map((r) => <tr class={r[6] === 'remove' ? 'cut' : ''}><td>{r[0]}</td><td>{r[2]}</td><td>{r[3]}</td><td>{r[4]}</td><td><b>{r[6]}</b></td><td>{r[7]}</td></tr>)}
+        </tbody>
+      </table>
+      <p><em>People, agents and pipelines are reviewed in one list. Three grants were removed, and one of them belonged to the agent.</em></p>
+    </section>
+
+    <section class="split-top prose prose-wide">
+      <h2 class="sec-t">One hour of the agent's log</h2>
+      <table>
+        <thead><tr><th>Time (UTC):</th><th>Identity:</th><th>Tried to:</th><th>On:</th><th>Result:</th><th>Decided by:</th></tr></thead>
+        <tbody>
+          {log.map((r) => <tr class={r[5] === 'denied' ? 'cut' : ''}><td>{r[0].slice(11, 19)}</td><td>{r[1]}</td><td>{r[3]}</td><td>{r[4]}</td><td><b>{r[5]}</b></td><td>{r[6]}</td></tr>)}
+        </tbody>
+      </table>
+      <p><em>The last two lines are the ones to show. The agent asked for payroll and for more rights, and both requests were refused and recorded.</em></p>
+    </section>
+
+    <section class="split split-top">
+      <h2 class="sec-t">Take the files</h2>
+      <div>
+        <ul class="rows">
+          {files.map(([f, t]) => <li><h3><a href={`/samples/identity/${f}`} download>{f}</a></h3><p>{t}</p></li>)}
+        </ul>
+        <p class="fine">
+          Supports NIST SP 800-171 requirements 3.1.1, 3.1.2, 3.1.4, 3.1.5, 3.1.7 and 3.3.2, on my reading. All data is
+          invented and describes no real environment. The policies are teaching examples: review and test before you reuse
+          any part.
+        </p>
+      </div>
+    </section>
+  </div>
+</Base>

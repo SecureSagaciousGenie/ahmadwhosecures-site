@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import NameMorph from '../components/NameMorph.astro';
 import EvidenceTrail from '../components/EvidenceTrail.astro';
 import CaseList from '../components/CaseList.astro';
+import AccessGrid from '../components/AccessGrid.astro';
 import SignInSim from '../components/SignInSim.astro';
 import ChangeRecord from '../components/ChangeRecord.astro';
 import EntryList from '../components/EntryList.astro';
@@ -51,6 +52,20 @@ const writing = (await getCollection('writing', ({ data }) => !data.draft)).sort
     <CaseList items={fresh.slice(1)} layout="row" />
   </section>
 
+  <section class="sec container" aria-labelledby="iam-title">
+    <div class="band-head">
+      <h2 class="sec-t" id="iam-title">Your next hire might be an agent</h2>
+      <div>
+        <p>
+          It needs what an employee needs: its own identity, an owner, one job and a review date. This sample shows who can
+          do what in each environment, and which layer says no.
+        </p>
+        <p class="go"><a href="/samples/identity/">See the full sample</a></p>
+      </div>
+    </div>
+    <AccessGrid />
+  </section>
+
   <section class="sec container split" aria-labelledby="trace-title">
     <div>
       <h2 class="sec-t" id="trace-title">Every requirement ends in a file someone can open</h2>
@@ -58,6 +73,7 @@ const writing = (await getCollection('writing', ({ data }) => !data.draft)).sort
         A policy says what should be true. An assessor asks how you know. I work backwards from that question, so each
         requirement has a control, a build and a piece of evidence with a name.
       </p>
+      <p class="go"><a href="/samples/identity/">Open a sample evidence pack</a></p>
     </div>
     <EvidenceTrail />
   </section>

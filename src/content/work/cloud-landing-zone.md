@@ -33,6 +33,8 @@ Access comes from the company directory, so there are no long-lived cloud passwo
 
 Rights follow the job. An analyst can query. A builder can build in development. Nobody holds production admin because it was convenient during setup, and I go back and remove the rights that were.
 
+The [sample identity model](/samples/identity/) shows who can do what in each environment, with an evidence pack to download.
+
 ## The pipeline
 
 Email arrives through a scoped connection that can read the agreed mailboxes and no others. Old archives come in through a landing area that accepts uploads and nothing else. Documents are read by a model, facts are stored with a link back to the source message, and people query the facts.
