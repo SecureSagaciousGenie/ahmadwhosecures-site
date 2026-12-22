@@ -35,7 +35,7 @@ The pages are complete as static HTML. `src/scripts/app.ts` adds the following, 
 | Search: Ctrl+K, Cmd+K or / | Navigation links only |
 | Copy buttons on code blocks, reading progress, section highlighting | Plain code blocks and section list |
 
-Animation and autoplay stop when the visitor's system asks for reduced motion. Page changes use cross-document view transitions in browsers that support them, so there is no client-side router.
+When the visitor's system asks for reduced motion, nothing slides: the hero name cross-fades and the beam fades in. Page changes use cross-document view transitions in browsers that support them, so there is no client-side router.
 
 ## Design
 

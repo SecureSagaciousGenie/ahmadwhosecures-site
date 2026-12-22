@@ -65,11 +65,23 @@ function initMorph() {
 
   const schedule = () => {
     window.clearTimeout(timer);
-    if (reducedMotion()) return;
-    timer = window.setTimeout(() => {
-      if (!hovering && visible && !document.hidden) flip();
-      schedule();
-    }, HOLD + FLIP);
+    // With reduced motion the name still changes, but it cross-fades and nothing slides.
+    const calm = reducedMotion();
+    timer = window.setTimeout(
+      () => {
+        if (!hovering && visible && !document.hidden) {
+          if (calm) {
+            hn.setAttribute('data-fading', '');
+            window.setTimeout(() => {
+              flip();
+              hn.removeAttribute('data-fading');
+            }, 320);
+          } else flip();
+        }
+        schedule();
+      },
+      calm ? 3400 : HOLD + FLIP,
+    );
   };
 
   hn.addEventListener('click', () => {

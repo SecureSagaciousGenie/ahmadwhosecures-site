@@ -61,6 +61,7 @@ kbd { font: 500 0.75em var(--mono); }
 @media (prefers-reduced-motion: no-preference) {
   .hero-beam { animation: beam 1.5s var(--ease-io) 0.35s both; }
 }
+@keyframes beam-fade { from { opacity: 0; } }
 @keyframes beam { from { clip-path: inset(0 0 0 74%); } to { clip-path: inset(0); } }
 
 /* Split-flap name */
@@ -322,7 +323,10 @@ main:not(:has(.call)) + .ftr { margin-top: clamp(5rem, 9vw, 9rem); }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { transition-duration: 0.01ms !important; animation: none !important; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; transition-delay: 0s !important; animation: none !important; }
+  .hn { transition: opacity 0.3s ease !important; }
+  .hn[data-fading] { opacity: 0; }
+  .hero-beam { animation: beam-fade 1.6s ease 0.4s both !important; }
 }
 @media print { .hdr, .ftr, .read-progress, .copy-btn, .toc { display: none; } }
 
