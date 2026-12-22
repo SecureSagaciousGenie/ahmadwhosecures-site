@@ -13,6 +13,7 @@ frameworks:
 order: 3
 fresh: true
 related:
+  - decoys-for-ai-pentest-agents
   - single-node-siem-decisions
 ---
 
