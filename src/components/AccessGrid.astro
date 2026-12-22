@@ -2,7 +2,7 @@
 // Author: Ahmad Shaukat
 // The sample access model as a grid. Every decision is rendered at build time and the action
 // tabs are radio buttons, so only the explanation line needs JavaScript.
-import { acts, decide, envs, whos } from '../lib/access';
+import { acts, ask, decide, envs, whos } from '../lib/access';
 const first = decide('agent', 'write', 'prod');
 ---
 
@@ -41,7 +41,7 @@ const first = decide('agent', 'write', 'prod');
                 const r = decide(w, a, e);
                 return (
                   <td>
-                    <button type="button" data-v={r.verdict} data-who={name} data-env={env} data-label={label} data-layer={r.layer} data-why={r.why} aria-pressed={w === 'agent' && a === 'write' && e === 'prod' ? 'true' : 'false'}>
+                    <button type="button" data-v={r.verdict} data-who={name} data-env={env} data-q={ask(w, a, e)} data-layer={r.layer} data-why={r.why} aria-pressed={w === 'agent' && a === 'write' && e === 'prod' ? 'true' : 'false'}>
                       {r.verdict}
                     </button>
                   </td>
@@ -54,7 +54,7 @@ const first = decide('agent', 'write', 'prod');
     ))
   }
   <div class="ag-why" aria-live="polite" data-access-out>
-    <p class="ag-q">AI agent, Write data, Production</p>
+    <p class="ag-q">{ask('agent', 'write', 'prod')}</p>
     <p class="ag-v">{first.verdict}<span>Decided by: {first.layer}</span></p>
     <p>{first.why}</p>
   </div>

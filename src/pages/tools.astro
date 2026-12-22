@@ -7,25 +7,25 @@ const repo = 'https://github.com/SecureSagaciousGenie/Win11-Security-Optimizer';
 
 const groups = [
   ['Harden', 'Audits the firewall, built-in antivirus, account control, disk encryption, old network protocols and credential theft protections. Every finding has a risk tier, and 27 have a one-click fix.'],
-  ['Investigate', 'Checks for hidden admins, startup persistence, exposed remote access, odd exclusions and programs running from places they should not. Findings are written for people who do not do this for a living.'],
+  ['Investigate', 'Checks for hidden admins, startup persistence, exposed remote access, odd exclusions and programs running from unusual places. Findings are written in plain English.'],
   ['Report', 'One self-contained HTML report, and an evidence pack with logs, processes, connections and a SHA-256 manifest. It can also run without a window, for scripts.'],
   ['Clean up', 'Removes preinstalled apps with a risk note and a way to reinstall each one. Startup entries can be switched off and on again.'],
 ];
 
 const rules = [
-  ['Read-only by default', 'Scans only read. Nothing changes until you tick an item and confirm.'],
+  ['Read-only by default', 'Scans only read. Nothing changes until you select an item and confirm it.'],
   ['Restore point first', 'Created before the first change in a session.'],
   ['Backup before every change', 'The previous value is saved to a file.'],
-  ['Undo written before the change', 'Each fix adds its own step to a rollback script.'],
-  ['Read back afterwards', 'A fix that failed silently is worse than no fix.'],
-  ['Admin-owned data', 'Anything that runs elevated lives in a folder only administrators can write to.'],
+  ['Undo step for every fix', 'It is added to a rollback script before the setting changes.'],
+  ['Checked afterwards', 'The tool reads the setting back to confirm the fix worked.'],
+  ['Protected folder', 'Anything that runs elevated is kept where only administrators can write.'],
   ['Verified downloads', 'Optional forensic tools must match a pinned hash or carry a valid publisher signature, every time they run.'],
 ];
 
 const tiers = [
   [15, 'Safe', 'Widely recommended, low risk.'],
   [8, 'Elevated', 'Standard hardening that may affect some setups. Listed separately when you confirm.'],
-  [4, 'High-risk', 'Can break things. Hidden until you ask for them.'],
+  [4, 'High-risk', 'Can break things, so these are hidden until you turn them on.'],
   [6, 'Audit-only', 'Reported, never changed by the tool.'],
 ];
 ---
@@ -38,9 +38,9 @@ const tiers = [
     <header class="phead phead-case">
       <div>
         <h1>Win11-Security-Optimizer</h1>
-        <p class="lede">A free Windows 11 security tool for people who own the machine but do not live in a terminal. Every change is backed up and can be undone.</p>
+        <p class="lede">A free Windows 11 security tool for people who aren't IT administrators. Every change is backed up and can be undone.</p>
         <p class="go"><a href={repo} rel="noopener">Source code</a> <a href="/writing/building-a-reversible-windows-hardening-tool/">Design notes</a></p>
-        <p class="meta">Version 1.2.0, 21 October 2026. MIT licence.</p>
+        <p class="meta">Version 1.2.0, 21 October 2026. MIT license.</p>
       </div>
       <img src="/art/tool.svg" alt="Linocut of a hand turning back the hands of a clock along a red arrow" width="400" height="400" />
     </header>
@@ -51,25 +51,25 @@ const tiers = [
     </section>
 
     <section class="split split-top">
-      <h2 class="sec-t">The order of a fix</h2>
+      <h2 class="sec-t">What happens when you apply a fix</h2>
       <ChangeRecord />
     </section>
 
     <section class="split split-top">
-      <h2 class="sec-t">The rules it follows</h2>
+      <h2 class="sec-t">Safety rules</h2>
       <ul class="rows">{rules.map(([k, v]) => <li><h3>{k}</h3><p>{v}</p></li>)}</ul>
     </section>
 
     <section class="split split-top">
-      <h2 class="sec-t">What a fix might cost you</h2>
+      <h2 class="sec-t">Risk tiers</h2>
       <ul class="tiers">{tiers.map(([n, k, v]) => <li><b>{n}</b><div><h3>{k}</h3><p>{v}</p></div></li>)}</ul>
     </section>
 
     <section class="split split-top">
-      <h2 class="sec-t">Tested on real machines</h2>
+      <h2 class="sec-t">Testing</h2>
       <div class="prose">
         <p>327 automated tests run on every change. A separate workflow applies real fixes, downloads and rollbacks on an elevated Windows runner and clicks through the interface.</p>
-        <p>Releases are built from the tagged commit, with a <code>SHA256SUMS.txt</code> to check before you extract. The core tool needs no internet connection and sends nothing to anyone.</p>
+        <p>Releases are built from the tagged commit, with a <code>SHA256SUMS.txt</code> to check before you extract. The core tool works offline and doesn't send data anywhere.</p>
       </div>
     </section>
   </div>

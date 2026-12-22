@@ -1,7 +1,7 @@
 ---
-title: An AI assistant that keeps its mouth shut
-claim: How I let staff use an AI assistant at work without it reading files it should not, or carrying company data out through a prompt.
-evidence: Permissions cleaned up before the assistant is switched on, sensitive data stopped at the prompt, a short approved list with everything else blocked, and agent building kept to one team.
+title: Data controls for an office AI assistant
+claim: What I check before staff get an AI assistant that can search company files, and what I block once they have it.
+evidence: The file sharing clean-up, data rules on prompts, approved tools, who may build agents and what to keep for an auditor.
 kind: AI security
 art: parrot
 artAlt: Linocut of a wind-up parrot with a red key in its back, sitting on a locked chest
@@ -16,45 +16,42 @@ related:
   - ai-security-standards-sorted
 ---
 
-## The problem
+An office AI assistant can search anything its user can open, and most people can open more than they realize: old project folders, draft contracts, a salary sheet somebody shared with the whole company by mistake. You'd rarely find those by browsing, but the assistant will bring them up if the question is close enough.
 
-An office AI assistant can usually read whatever the person using it can read. That sounds safe. It is not, because most people can open far more than they know. Old project folders, a salary sheet shared with everyone by mistake, a contract draft. Nobody finds those by browsing. An assistant finds them in one question.
+The other risk is what people type in. Staff paste customer records and contracts into whatever chatbot they have open.
 
-The second problem runs the other way. People paste customer records, card numbers and contracts into whichever chatbot is open.
+## Fix the sharing first
 
-## Fix what it can see first
+I start with the files shared across the company and ask each owner whether that was intended. The most sensitive locations come out of the assistant's search altogether. Whatever is left and still matters gets a label, because the data rules need a label to act on. Licenses come last, starting with a small group.
 
-1. Find the files shared with the whole company and ask each owner whether they meant it.
-2. Take the most sensitive locations out of the assistant's search altogether.
-3. Label what matters, so a rule has something to act on.
-4. Only then hand out licences, starting with a small group.
+I'd avoid doing it the other way round. If people get licenses first, the assistant starts answering from files that were never meant to be shared.
 
-Buying the licences first is the common order. It turns every old sharing mistake into an answer.
+## Rules on prompts and tools
 
-## Then what goes into the prompt
-
-| Control: | What it stops: | How it starts: |
+| Control: | What it covers: | Starts as: |
 |---|---|---|
-| Sensitive data rules on prompts | Card, bank and identity numbers typed into a chat | Warn and log |
-| Labelled files excluded from answers | Confidential documents quoted in a summary | Block |
-| Unapproved AI sites and apps blocked | Data leaving through a tool nobody reviewed | Block, with a reason shown |
-| Uploads to personal storage blocked | The workaround | Block |
+| Sensitive data rules on prompts | Card, bank and ID numbers typed into a chat | Warning, with a log entry |
+| Labeled files kept out of answers | Confidential documents quoted in a summary | Block |
+| Unapproved AI sites and apps | Data going to a tool we haven't reviewed | Block, with the reason shown |
+| Uploads to personal cloud storage | The usual workaround | Block |
 
-*The first rule starts as a warning because people learn from it. The rest are not teaching moments.*
+*What each control covers and how strict it is on the first day.*
 
-## Who may build agents
+I start the prompt rule as a warning so I can see how often it fires, and how many of those are false alarms, before it blocks anyone.
 
-Nobody, by default. An agent holds permissions, costs money on every run and keeps going when its author leaves. One team builds them, each has an owner, and the [sample identity model](/samples/identity/) shows how one is boxed in.
+## Building agents
 
-## What an auditor can open
+By default staff can't build them. An agent carries permissions, costs money on every run and carries on after the person who made it has left. One team builds them instead. Each agent has a named owner and its access is written down. The [sample access model](/samples/identity/) shows what one agent is allowed to do.
 
-- the approved list, with the date and the reason for each decision
-- the prompt rules, exported, with a month of what they caught
-- the sharing review, with owners' answers
-- the record of who holds a licence and why
+## What to keep for an auditor
 
-The same four files answer questions from ISO/IEC 27001, SOC 2 and ISO/IEC 42001. The [crosswalk](/frameworks/) shows where each one lands.
+- the approved tool list, with dates and reasons
+- an export of the prompt rules, with a month of matches
+- the sharing review, including what the owners answered
+- the list of license holders and why each one has it
 
-## The limit
+On my reading, those four files help with ISO/IEC 27001, SOC 2 and ISO/IEC 42001. The [audit crosswalk](/frameworks/) has the references.
 
-Prompt rules recognise patterns. They catch a card number. They do not catch a person describing a deal in their own words. That is what the policy and the training are for, and I say so in writing, so nobody thinks the tool covers it.
+## What the rules miss
+
+Prompt rules match patterns. They will catch a card number, but they won't catch somebody describing a deal in their own words. Training and policy have to cover that, and I put the gap in writing so that management knows it's there.

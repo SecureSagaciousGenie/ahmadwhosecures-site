@@ -1,7 +1,7 @@
 ---
-title: Locking down a workplace people still have to work in
-claim: How I tighten laptops, phones, data and AI tools in a business that sells for a living, without teaching everyone to work around security.
-evidence: Allow-listed software, no local admin, removable storage blocked, phone access by tier, encrypted mail for finance teams, and a short list of approved AI tools with data rules on what may go into a prompt.
+title: Locking down laptops, phones and AI tools
+claim: Restricting software, storage, phones and AI tools in a sales business where people still need to get work done.
+evidence: Software installs, admin rights, USB storage, phone access by tier, outbound mail and approved AI tools.
 kind: Zero trust workplace
 art: lockdown
 artAlt: Linocut of a guard dog with a red collar sitting in front of a heavy closed door
@@ -15,15 +15,11 @@ related:
   - mandatory-mfa-and-the-migration-account
 ---
 
-## The problem
+Most of what an attacker needs is something an ordinary user can already do, like running a download, approving a prompt or forwarding a file. Blocking all of it doesn't work in a sales business. People move to their personal phones, and then I can't see any of it. So before I add a control, I try to work out how people will get round it.
 
-Attackers get in through what people are allowed to do: run a download, approve a prompt, forward a file. Block everything and the sales team will use a personal phone, which is worse, because now nobody can see it.
+## Phone access
 
-So the question I ask of each control is what people will do instead.
-
-## Tiers that people can remember
-
-An example, not anyone's actual list:
+This is an example and not anyone's real list.
 
 | Tier: | Who: | What they get on a phone: |
 |---|---|---|
@@ -31,25 +27,27 @@ An example, not anyone's actual list:
 | Two | Staff who work away from a desk | Mail and chat, nothing saved to the phone |
 | Three | Everyone else | No company data |
 
-*Three tiers fit in one sentence each. If a manager cannot explain the rule, the exceptions will pile up.*
+*Phone access in three tiers.*
 
-## On the laptop
+I keep it to three because managers have to be able to explain it to their own teams.
 
-- Software comes from a company catalogue. Installers and anything running out of a user's own profile are blocked.
-- Nobody has standing admin rights. When support needs a local password it is unique to that machine and changes after use.
-- Removable storage is blocked, phones on a cable included. I check that one by hand, because it is where the policy and reality tend to differ.
+## Laptops
+
+- Software comes from a company catalog. Installers are blocked, and so is anything that runs from a user's own profile folder.
+- Permanent admin rights are removed. When support needs a local password, it's unique to that laptop and changes after use.
+- USB storage is blocked, and that includes a phone on a cable. I test it with a real phone, because the console can say a policy has applied when the laptop still lets the phone through.
 - Browser extensions come from a short approved list.
 
-Every rule starts in audit. The log shows who it would have stopped, I fix the legitimate cases, then I enforce.
+New rules start in audit mode. I look at who would have been blocked, sort out the legitimate cases and then switch the rule on.
 
-## Data that should not leave
+## Outbound data
 
-Finance and purchasing get stricter handling than everyone else, since that is where payment fraud lands. Sensitive outbound mail is encrypted automatically. Sending on from a shared team mailbox to the outside is limited to the people whose job it is.
+Finance and purchasing get stricter rules than other teams, because payment fraud is usually aimed at them. Sensitive mail is encrypted automatically, and only named people can send to outside addresses from a shared mailbox. There's more on this in [email security](/work/email-security/).
 
 ## AI tools
 
-Staff will use AI. The policy says which tools are approved, what may go into a prompt and who may build agents. The rest are blocked, and the reason is written down in one line. I also check what an approved assistant can search. An assistant that can read every file its user can open will find the ones nobody meant to share.
+Staff will use AI tools whatever the policy says, so I'd rather give them an approved one. The policy covers what may go into a prompt and who may build agents. Other tools are blocked, with a one-line reason. The detail is in [data controls for an AI assistant](/work/ai-assistant-data-controls/).
 
-## What I would do again
+## What helps it stick
 
-Tell people before the change, not after. Give leadership the same rules in writing. Keep a list of exceptions with an owner and an end date, and read it every month.
+Tell people before a change goes live. Keep every exception on one list, including the ones for senior people, with an owner and an end date on each. I go through that list once a month.

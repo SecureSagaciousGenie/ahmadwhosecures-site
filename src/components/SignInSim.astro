@@ -47,7 +47,7 @@ const first = evaluate(defaultScenario);
         }
       </div>
       <p class="sim-mode-note">
-        New policies run in report-only first. The sign-in log shows who they would block before they block anyone.
+        New policies run in report-only mode first, so the log shows who they would have blocked.
       </p>
     </fieldset>
     <noscript>
@@ -61,6 +61,6 @@ const first = evaluate(defaultScenario);
   <p class="sr-only" aria-live="polite" data-sim-live>{summarise(first)}</p>
 </div>
 <p class="sim-foot">
-  Textbook policies, not any organisation's configuration. Every policy that applies is evaluated: one block wins, and the
-  requirements of the rest add up.
+  These are common example policies and don't describe any organization's setup. If one policy blocks, the sign-in is
+  blocked. Otherwise the requirements of every policy that applies are added together.
 </p>

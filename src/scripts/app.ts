@@ -136,7 +136,7 @@ function initAccess() {
     for (const b of qsa('button[aria-pressed="true"]', root)) b.setAttribute('aria-pressed', 'false');
     btn.setAttribute('aria-pressed', 'true');
     const d = btn.dataset;
-    q.textContent = `${d.who}, ${d.label}, ${d.env}`;
+    q.textContent = d.q ?? '';
     const layer = document.createElement('span');
     layer.textContent = `Decided by: ${d.layer}`;
     v.replaceChildren(d.v ?? '', layer);

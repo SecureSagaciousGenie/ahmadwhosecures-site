@@ -2,7 +2,7 @@
 
 Author: Ahmad Shaukat
 
-Source for [ahmadwhosecures.is-a.dev](https://ahmadwhosecures.is-a.dev): vendor-neutral case studies and field notes on security engineering. Built with Astro as a fully static site. Fonts are self-hosted, no third-party origin is contacted and every page works with JavaScript blocked.
+Source for [ahmadwhosecures.is-a.dev](https://ahmadwhosecures.is-a.dev): vendor-neutral case studies and articles on security engineering. Built with Astro as a fully static site. Fonts are self-hosted, no third-party origin is contacted and every page works with JavaScript blocked.
 
 ## Structure
 
@@ -48,7 +48,7 @@ When the visitor's system asks for reduced motion, nothing slides: the hero name
 | Colour | Two inks on newsprint: black and vermilion. One theme |
 | Type | Hepta Slab (headlines), Libre Franklin (text), JetBrains Mono (code and file names) |
 | Illustration | Linocut style, generated from my prompts with an image model, then traced to vector |
-| Copy | No client names, no employer name and no product names, apart from Windows where the tool or article is about it |
+| Copy | Plain first-person English; a title says what the page is about. No client names, no employer name and no product names, apart from Windows where the tool or article is about it |
 
 ## Local build
 

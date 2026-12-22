@@ -1,7 +1,7 @@
 ---
-title: A landing zone for sensitive data and AI
-claim: How I set up a cloud estate for an AI data pipeline so that the boundary, the identities and the release path exist before the first record arrives.
-evidence: Separate accounts for logging, audit, development, test and production, sign-in federated to the company directory, a guarded root account, and a production release that needs a second pair of eyes.
+title: Cloud landing zone for an AI data pipeline
+claim: How I set up the accounts, sign-in and release process for a cloud environment before any business data goes into it.
+evidence: Account separation, guardrails, federated sign-in, the mail and document pipeline, production approval and cost.
 kind: Cloud and data
 art: landing
 artAlt: Linocut of a closed canal lock with a red narrowboat waiting inside
@@ -15,36 +15,30 @@ fresh: true
 related: []
 ---
 
-## The problem
+A business with years of email and spreadsheets often wants to be able to ask questions of them. The quick way to build that is one cloud account, one admin and a script, and for a demo that's fine. It becomes a problem when the same account ends up holding production data, test data, the logs and the credentials for all three.
 
-A business has years of email and spreadsheets and wants to ask questions of them. The quick route is one cloud account, one admin and a script. It works in a demo. Then the same account holds production data, test data, logs and the credentials for all three.
+Business email has prices, customers and contract terms in it. So I set up the environment first and load the data last.
 
-Business email is commercially sensitive. It holds prices, customers and terms. The environment has to be right before the data goes in, because data is hard to take back out.
+## Accounts and guardrails
 
-## Boundaries first
+Logging, audit, development, test and production are separate accounts, which keeps a mistake in one from reaching the others. A few things shouldn't be possible for anyone, like turning off the audit log or making storage public. I set those at the organization level, where a project admin can't remove them.
 
-- **Separate accounts, not folders.** Logging, audit, development, test and production are different accounts. A mistake in one has a wall around it.
-- **Guardrails above the accounts.** Rules that nobody should break, such as switching off audit logs or making storage public, are set at the organization level where a project admin cannot remove them.
-- **A guarded root.** The root identity is protected by a passkey, lives in a vault and is not used for daily work.
+The root identity has a passkey, sits in a vault and isn't used for daily work.
 
-## People sign in as themselves
+## Sign-in
 
-Access comes from the company directory, so there are no long-lived cloud passwords to forget about. When somebody leaves, access ends in one place. Cloud work uses its own named identities, separate from the account a person reads email with.
+People sign in through the company directory, with a named identity for cloud work that is separate from their email account. There are no long-lived cloud passwords, and when someone leaves, their access ends in one place.
 
-Rights follow the job. An analyst can query. A builder can build in development. Nobody holds production admin because it was convenient during setup, and I go back and remove the rights that were.
-
-The [sample identity model](/samples/identity/) shows who can do what in each environment, with an evidence pack to download.
+Analysts can query. Builders can build in development. During setup people tend to be given admin rights because it's quicker, so I go back afterwards and take those out. The [sample access model](/samples/identity/) has the full table, with files to download.
 
 ## The pipeline
 
-Email arrives through a scoped connection that can read the agreed mailboxes and no others. Old archives come in through a landing area that accepts uploads and nothing else. Documents are read by a model, facts are stored with a link back to the source message, and people query the facts.
+Mail comes in through a connection that can only read the agreed mailboxes. Old archives are uploaded to a landing area that accepts files and doesn't let the uploader read anything back. A model then reads each document, and the facts it extracts are stored with a link to the source message. If someone doubts a number, they can open the email it came from.
 
-That link matters. A number a model extracted is a claim until someone can open the email it came from.
+## Releases
 
-## Releasing to production
+Code goes to production through a pipeline, and someone other than the author approves it. Some code hosting plans charge extra for that approval step. When it isn't in the budget, I move the approval into the cloud account, where it gets logged as well.
 
-Code reaches production through a pipeline. The person who wrote a change is not the person who approves it. Where a paid approval feature is not in the budget, the approval step moves into the cloud account itself. The control stays and the tool changes.
+## Cost
 
-## What the owner sees first
-
-Cost. I estimate processing cost on a small sample before the full run, then set budget alerts. A pipeline that works and costs ten times the estimate is still a failed pipeline.
+I run a small sample first and work out the full processing cost from it. The owner sees that estimate before the full run starts, and budget alerts are set after that.

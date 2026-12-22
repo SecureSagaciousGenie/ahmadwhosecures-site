@@ -23,7 +23,7 @@ const writing = (await getCollection('writing', ({ data }) => !data.draft)).sort
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-copy">
       <NameMorph />
-      <p class="hero-lead">I build security programs and keep the evidence an assessor will ask to see.</p>
+      <p class="hero-lead">I build security and compliance programs, and I keep the evidence that auditors ask for.</p>
     </div>
     <div class="hero-art" role="img" aria-label="Linocut of a lighthouse built from stacked files and ledgers, its red beam finding a small boat at sea">
       <img class="hero-beam" src="/art/hero-beam.svg" alt="" width="4364" height="2456" />
@@ -34,13 +34,13 @@ const writing = (await getCollection('writing', ({ data }) => !data.draft)).sort
   <section class="deep" aria-label="Introduction">
     <div class="container deep-grid">
       <p class="deep-lead">
-        I lead security engineering for a supplier in the US defense sector. That means the whole
-        chain: the policy, the control, the log that proves it and the plan for the day it fails.
+        I lead security engineering for a supplier in the US defense sector. My work covers
+        compliance, identity, endpoints, detection and forensics, and lately a lot of AI security.
       </p>
       <div>
         <p>
-          The same controls answer ISO/IEC 27001, SOC 1, SOC 2, PCI DSS, CMMC and the new AI standards. Before this I worked
-          in security operations, DevOps and carrier networks.
+          Most of the controls I build for CMMC also help with ISO/IEC 27001, SOC 1, SOC 2, PCI DSS and the newer AI
+          standards. Before this I worked in security operations, DevOps and carrier networks.
         </p>
         <p><a href={site.linkedin} rel="me noopener">LinkedIn</a> <a href={site.github} rel="me noopener">GitHub</a> <a href="/about/">About me</a></p>
       </div>
@@ -55,10 +55,10 @@ const writing = (await getCollection('writing', ({ data }) => !data.draft)).sort
 
   <section class="sec container" aria-labelledby="cw-title">
     <div class="band-head">
-      <h2 class="sec-t" id="cw-title">One control, many audits</h2>
+      <h2 class="sec-t" id="cw-title">What each audit asks for</h2>
       <div>
-        <p>Pick the audit you are facing. The controls stay the same. The reference and the small print change. Four of the eight are here.</p>
-        <p class="go"><a href="/frameworks/">Read the full crosswalk</a></p>
+        <p>Choose your audit to see how the same controls map to it. Four of the eight are shown here.</p>
+        <p class="go"><a href="/frameworks/">See all eight controls</a></p>
       </div>
     </div>
     <Crosswalk limit={4} />
@@ -66,11 +66,11 @@ const writing = (await getCollection('writing', ({ data }) => !data.draft)).sort
 
   <section class="sec container" aria-labelledby="iam-title">
     <div class="band-head">
-      <h2 class="sec-t" id="iam-title">Your next hire might be an agent</h2>
+      <h2 class="sec-t" id="iam-title">Access for people and AI agents</h2>
       <div>
         <p>
-          It needs what an employee needs: its own identity, an owner, one job and a review date. This sample shows who can
-          do what in each environment, and which layer says no.
+          An AI agent needs its own identity, an owner and a review date, the same as an employee does. This sample shows who
+          can do what in development, test and production, and why.
         </p>
         <p class="go"><a href="/samples/identity/">See the full sample</a></p>
       </div>
@@ -80,10 +80,10 @@ const writing = (await getCollection('writing', ({ data }) => !data.draft)).sort
 
   <section class="sec container split" aria-labelledby="trace-title">
     <div>
-      <h2 class="sec-t" id="trace-title">Every requirement ends in a file someone can open</h2>
+      <h2 class="sec-t" id="trace-title">From requirement to evidence</h2>
       <p>
-        A policy says what should be true. An assessor asks how you know. I work backwards from that question, so each
-        requirement has a control, a build and a piece of evidence with a name.
+        An assessor will ask how you know that a control works. For each requirement I record the control, how it was built and
+        which files prove it.
       </p>
       <p class="go"><a href="/samples/identity/">Open a sample evidence pack</a></p>
     </div>
@@ -91,7 +91,7 @@ const writing = (await getCollection('writing', ({ data }) => !data.draft)).sort
   </section>
 
   <section class="sec container" aria-labelledby="earlier-title">
-    <h2 class="sec-t" id="earlier-title">The foundations</h2>
+    <h2 class="sec-t" id="earlier-title">More case studies</h2>
     <CaseList items={earlier} layout="index" />
   </section>
 
@@ -99,7 +99,7 @@ const writing = (await getCollection('writing', ({ data }) => !data.draft)).sort
     <div class="container">
       <div class="band-head">
         <h2 class="sec-t" id="sim-title">Would this <span class="nb">sign-in</span> get through?</h2>
-        <p>Choose who is signing in, from where, on what and to what. The panel shows which rule decides, and why.</p>
+        <p>Change the person, the place, the device or the app, and see which policy decides.</p>
       </div>
       <SignInSim />
     </div>
@@ -107,10 +107,10 @@ const writing = (await getCollection('writing', ({ data }) => !data.draft)).sort
 
   <section class="sec container split" aria-labelledby="oss-title">
     <div>
-      <h2 class="sec-t" id="oss-title">A hardening tool that can always be undone</h2>
+      <h2 class="sec-t" id="oss-title">My open-source Windows 11 tool</h2>
       <p>
-        Win11-Security-Optimizer is my open-source tool for people who own the machine but do not live in a terminal. It
-        saves what was there, writes the undo step, applies the change and reads it back.
+        Win11-Security-Optimizer checks a PC's security settings and fixes the ones you choose. It saves the old value first,
+        so every change can be undone.
       </p>
       <p class="go"><a href="/tools/">How it works</a> <a href="https://github.com/SecureSagaciousGenie/Win11-Security-Optimizer" rel="noopener">Source code</a></p>
     </div>
@@ -118,14 +118,14 @@ const writing = (await getCollection('writing', ({ data }) => !data.draft)).sort
   </section>
 
   <section class="sec container" aria-labelledby="notes-title">
-    <h2 class="sec-t" id="notes-title">Field notes</h2>
+    <h2 class="sec-t" id="notes-title">Articles</h2>
     <EntryList items={writing} />
   </section>
 
   <section class="call" aria-labelledby="cta-title">
     <div class="container">
-      <h2 id="cta-title"><a href={site.linkedin} rel="me noopener">Tell me what the assessor asked for.</a></h2>
-      <p>LinkedIn is the fastest way to reach me. I work remotely, with US clients.</p>
+      <h2 id="cta-title"><a href={site.linkedin} rel="me noopener">Message me on LinkedIn</a></h2>
+      <p>It's the quickest way to reach me. I work remotely with US clients.</p>
     </div>
   </section>
 </Base>

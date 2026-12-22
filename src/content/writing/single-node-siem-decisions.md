@@ -1,6 +1,6 @@
 ---
-title: "One server, one SIEM: the decisions that matter"
-description: "A build guide for a single-node log platform covering a small fleet, reduced to the choices that are hard to change later."
+title: "Building a SIEM on one server: decisions that are hard to change later"
+description: "Sizing, disks, encryption, rollout order, first rules and retention for a single-server log platform."
 date: 2026-10-12
 updated: 2026-12-22
 order: 3
@@ -10,20 +10,20 @@ topics:
   - Architecture
 ---
 
-This is the short version of a build manual I wrote for a single-server log platform. It leaves out the commands, which change with every release, and keeps the decisions, which do not.
+This is the short version of a build manual I wrote for a single-server log platform. I left out the commands because they change with every release.
 
 <figure>
   <img src="/diagrams/siem.svg" alt="Endpoints send events to a collector, the collector sends alerts to an index, and analysts read a dashboard" loading="lazy" />
-  <figcaption>Only the collector faces the endpoints. Everything else faces the admin network or itself.</figcaption>
+  <figcaption>Endpoints connect only to the collector. The index and dashboard are reachable from the admin network or the server itself.</figcaption>
 </figure>
 
 ## One server or several
 
-For a small fleet a single server is the right call. A cluster doubles the maintenance for a small team, and the failure it protects against is better handled with backups and a rebuild you have tested.
+For a small fleet I'd use a single server. A cluster roughly doubles the maintenance for a small team, and backups plus a rebuild you have tested will cover most of the failures it protects against.
 
-## Size for memory, not processors
+## Memory matters most
 
-The index wants memory all the time: about half for its own heap and the rest for the file cache. If you have two servers, it is tempting to give the bigger one to the forensic tools. That is the wrong way round. Forensic work is bursty. Logging is constant, so it goes on the host with more memory.
+The index wants memory all the time: about half for its own heap and the rest for the file cache. If you have two servers, it's tempting to give the bigger one to the forensic tools. I'd do the opposite. Forensic work comes in bursts and logging runs all day, so logging goes on the host with more memory.
 
 ## Separate the disks
 
@@ -36,11 +36,11 @@ One runaway writer should not be able to fill the whole server.
 | Collector state | Queues and archives grow under load |
 | Index data | Grows with retention |
 
-Leave free space unallocated. Growing a volume is quick. Shrinking one is not.
+Leave some space unallocated. Growing a volume later is quick, but shrinking one is painful.
 
-## Encryption at rest is a trade-off
+## Encryption at rest
 
-Full-disk encryption protects data if a disk leaves the building. It also means an unattended reboot waits for a passphrase unless the key is bound to the hardware. For a server in a locked rack I document the choice and the recovery path either way, so an assessor can see it was a decision.
+Full-disk encryption protects data if a disk leaves the building. It also means an unattended reboot waits for a passphrase unless the key is bound to the hardware. For a server in a locked rack I document the choice and the recovery steps either way, so an assessor can see it was deliberate.
 
 ## Before the software goes on
 
@@ -55,12 +55,12 @@ Fix the address first. Every agent enrolls against it, and moving the server lat
 
 ## The first rules
 
-Start with rules that say something about your business. Unapproved remote-access tools and encoded script commands are good first choices, because a hit is either an incident or a conversation.
+Start with rules that will be useful in your business. Unapproved remote-access tools and encoded script commands are good first choices. A hit usually needs action, even if it only means asking someone why they installed the tool.
 
-Watch for the near miss. A pattern written to catch an encoded command can also match a harmless option that starts with the same letter. Test each rule against a real event before you trust it.
+Watch for false matches. A pattern written to catch an encoded command can also match a harmless option that starts with the same letter. Test each rule against a real event before you trust it.
 
 ## Retention and backup
 
-The retention period is a business decision under NIST SP 800-171 3.3.1. Write the number into the security plan and size the disk for it.
+My reading of NIST SP 800-171 3.3.1 is that the organization chooses its own retention period. Write the number into the security plan and size the disk for it.
 
-Back up the configuration and the agent keys. Lose the keys and every agent has to enroll again.
+Back up the configuration and the agent keys. If the keys are lost, every agent has to enroll again.

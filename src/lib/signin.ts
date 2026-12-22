@@ -3,7 +3,7 @@
 // It follows how a typical cloud identity provider combines policies: every policy that applies is evaluated,
 // a block from any of them wins, and the grant controls of the rest add up.
 // The policies are textbook ones, modelled on common published templates.
-// They do not describe any organisation's configuration.
+// They do not describe any organization's configuration.
 
 export type Person = 'staff' | 'admin' | 'guest';
 export type Place = 'usual' | 'unexpected';
@@ -142,7 +142,7 @@ export function evaluate(s: Scenario): Result {
   const laptop = s.device === 'laptop' || s.device === 'personal';
 
   // Baseline: always enforced.
-  hit(policies.mfa, 'baseline', 'grant', 'identity', 'Every account proves it is the person with a second factor.', ['MFA']);
+  hit(policies.mfa, 'baseline', 'grant', 'identity', 'Every account needs a second factor.', ['MFA']);
 
   if (s.person === 'admin') {
     hit(
@@ -150,19 +150,19 @@ export function evaluate(s: Scenario): Result {
       'baseline',
       'grant',
       'identity',
-      'Admin accounts use a passkey or security key, never a code that can be phished.',
+      'Admins use a passkey or a security key, because a code can be phished.',
       ['Phishing-resistant MFA'],
     );
   } else skip(policies.admins, 'Not an admin account');
 
   if (s.app === 'imap') {
-    hit(policies.legacy, 'baseline', 'block', 'identity', 'IMAP, POP and basic SMTP cannot do MFA, so they are blocked for everyone.');
+    hit(policies.legacy, 'baseline', 'block', 'identity', "IMAP, POP and basic SMTP can't do MFA, so they are blocked for everyone.");
   } else skip(policies.legacy, 'Modern sign-in');
 
   skip(policies.deviceCode, 'Not a device code sign-in');
 
   if (s.app === 'portal') {
-    hit(policies.portals, 'baseline', 'grant', 'identity', 'Admin portals ask for MFA, whoever signs in.', ['MFA']);
+    hit(policies.portals, 'baseline', 'grant', 'identity', 'Admin portals ask everyone for MFA.', ['MFA']);
   } else skip(policies.portals, 'Not an admin portal');
 
   // Rollout: location and device policies, enforced or in report-only while they are checked.
@@ -172,7 +172,7 @@ export function evaluate(s: Scenario): Result {
       'rollout',
       'block',
       'place',
-      'Sign-ins from countries the organisation does not work in are refused. Travel goes through a time-limited exception.',
+      "Sign-ins are refused from countries the company doesn't work in. Someone who is traveling gets a temporary exception.",
     );
   } else skip(policies.location, 'Usual country');
 
@@ -183,7 +183,7 @@ export function evaluate(s: Scenario): Result {
         'rollout',
         'grant',
         'device',
-        'A company laptop enrolled in device management and passing its compliance checks.',
+        'The laptop is enrolled in device management and passes its compliance checks.',
         ['Compliant device'],
       );
     } else {
@@ -192,10 +192,10 @@ export function evaluate(s: Scenario): Result {
         'rollout',
         'block',
         'device',
-        'A personal laptop is not enrolled, so it cannot show it is compliant. The grant control fails and access is refused.',
+        "A personal laptop isn't enrolled, so it can't show that it is compliant and access is refused.",
       );
     }
-  } else skip(policies.compliant, member ? 'Not a laptop' : 'Guests are excluded; their devices are not ours to manage');
+  } else skip(policies.compliant, member ? 'Not a laptop' : "Guests are excluded, because we don't manage their devices");
 
   if (member && s.device === 'phone') {
     hit(
@@ -203,7 +203,7 @@ export function evaluate(s: Scenario): Result {
       'rollout',
       'grant',
       'device',
-      'Company data stays inside managed apps: nothing saved to the phone, nothing copied out, and the data can be wiped.',
+      "Company data stays in managed apps. It can't be saved to the phone or copied out, and it can be wiped remotely.",
       ['App protection policy'],
     );
   } else skip(policies.appProtection, member ? 'Not a phone' : 'Guests are excluded');
@@ -215,7 +215,7 @@ export function evaluate(s: Scenario): Result {
       'baseline',
       'grant',
       'risk',
-      'Unfamiliar sign-in properties raise the sign-in risk, so the user proves it again, every time.',
+      'The sign-in looks unusual, so the user has to do MFA again.',
       ['MFA', 'Sign-in every time'],
     );
   } else skip(policies.signinRisk, 'No sign-in risk');
@@ -226,7 +226,7 @@ export function evaluate(s: Scenario): Result {
       'baseline',
       'grant',
       'risk',
-      'Leaked credentials raise the user risk. Access waits for MFA and a secure password change.',
+      'The password has turned up in a leak. The user has to pass MFA and change it before getting in.',
       ['MFA', 'Secure password change'],
     );
   } else skip(policies.userRisk, 'No user risk');
@@ -243,13 +243,13 @@ export function evaluate(s: Scenario): Result {
   const loggedBlocks = logged.filter((h) => h.outcome === 'block');
   if (loggedBlocks.length) {
     notes.push(
-      `Report-only: ${quoted(loggedBlocks.map((h) => h.name))} would have blocked this sign-in. The result goes to the sign-in log for review, and nobody is locked out while the policy is checked.`,
+      `Report-only: ${quoted(loggedBlocks.map((h) => h.name))} would have blocked this sign-in. In report-only mode it is written to the log and the person still gets in.`,
     );
   } else if (logged.length) {
-    notes.push(`Report-only: ${quoted(logged.map((h) => h.name))} would add controls here. They are logged, not applied.`);
+    notes.push(`Report-only: ${quoted(logged.map((h) => h.name))} would add controls here. For now they are only logged.`);
   }
   if (verdict === 'granted' && s.app === 'portal' && s.person !== 'admin') {
-    notes.push('Signed in to the portal, but with no admin role there is nothing to manage.');
+    notes.push("This gets them into the portal, but without an admin role they can't manage anything.");
   }
 
   return { verdict, blockers, logged, hits, skipped, requires, gates: gateViews(s, hits, requires), notes };

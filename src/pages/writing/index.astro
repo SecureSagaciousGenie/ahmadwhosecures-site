@@ -8,11 +8,11 @@ import { byNewest } from '../../lib/sort';
 const writing = (await getCollection('writing', ({ data }) => !data.draft)).sort(byNewest);
 ---
 
-<Base title="Field notes" description="Field notes on migration, identity, logging, forensic triage and reversible hardening.">
+<Base title="Articles" description="Articles on AI security standards, migration, identity, logging, forensic triage and Windows hardening.">
   <div class="container">
     <header class="phead">
-      <h1>Field notes</h1>
-      <p class="lede">What the work taught me, written so the lesson travels and the client detail does not.</p>
+      <h1>Articles</h1>
+      <p class="lede">Notes from migration, identity, logging and forensics work. Client details are left out.</p>
     </header>
     <EntryList items={writing} />
   </div>

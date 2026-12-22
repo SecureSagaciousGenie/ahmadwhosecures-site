@@ -1,6 +1,6 @@
 ---
 title: "When mandatory MFA stops your migration account"
-description: "A migration account cannot answer an MFA prompt. How I replaced a tenant's default protections with five narrow access policies without weakening it."
+description: "A migration account can't answer an MFA prompt. How I replaced a tenant's default protections with five access policies and one temporary exclusion."
 date: 2026-10-12
 updated: 2026-12-22
 order: 2
@@ -11,25 +11,25 @@ topics:
   - Migration
 ---
 
-Halfway through setting up a mail migration, the connection to the destination stopped verifying. The error said the account had to enroll in MFA. The fix was not a setting in the migration tool. It was the tenant's identity baseline.
+Halfway through setting up a mail migration, the connection to the destination stopped verifying. The error said the account had to enroll in MFA. Nothing in the migration tool could fix that, because the cause was the tenant's default sign-in protection.
 
 ## Why it fails
 
 The tenant was new and ran the provider's default security settings. Those force every admin through MFA at each sign-in. A migration tool signs in on its own, with nobody at a keyboard to answer a prompt, so an admin account under those defaults will always hit the wall.
 
-Defaults like these are usually all or nothing. You cannot exempt one account and keep them for everyone else.
+Defaults like these are usually all or nothing. You can't exempt one account and keep them for the rest.
 
 ## The options
 
 | Option: | Result: | Trade-off: |
 |---|---|---|
 | Enroll the migration account in MFA | People can sign in with it | The tool still cannot answer a prompt |
-| Turn the defaults off and stop there | Migration works | No MFA anywhere, which is not acceptable |
+| Turn the defaults off and stop there | Migration works | The whole tenant loses MFA, so I ruled this out |
 | Replace the defaults with your own policies and a scoped exclusion | Migration works and the tenant is stronger | The exclusion is a gap you have to manage |
 
 ## The baseline
 
-Five policies replaced the defaults. Each does one job, so a log entry points at one policy and not at a bundle.
+Five policies replaced the defaults. Each one does a single job, which makes the sign-in log easier to read.
 
 | Policy: | Applies to: | Control: |
 |---|---|---|
@@ -41,13 +41,13 @@ Five policies replaced the defaults. Each does one job, so a log entry points at
 
 *Five narrow policies cover what the defaults covered, and each can be tightened on its own.*
 
-The admin policies overlap with the first one on purpose. When the tenant later moves to tiered access and the first policy is split by group, admins keep their own MFA rule and do not depend on the split being right.
+The admin policies overlap with the first one on purpose. If the first policy is later split by group for tiered access, admins still have their own MFA rule, even if someone gets the split wrong.
 
 ## Emergency accounts and exclusions
 
 Two emergency accounts sit outside every policy through one group. They have MFA registered, and their credentials are held offline.
 
-Exclusions go through groups named for their purpose, never through individual people on a policy. A reviewer can read the intent from the group name, and an assessor can see exactly who is outside each control.
+Exclusions go through groups named after their purpose. I don't add individual people to a policy. That way a reviewer can tell from the group name why the exclusion exists, and can see who is in it.
 
 ## Order of operations
 
@@ -57,20 +57,20 @@ Exclusions go through groups named for their purpose, never through individual p
 4. In one change window, switch the defaults off and the policies on.
 5. Test the migration connection again.
 
-Steps 4 and 5 took minutes. The point of steps 1 to 3 is that nobody is locked out during them.
+Steps 4 and 5 took minutes. The first three are there so that people don't get locked out while it happens.
 
 ## Managing the exclusion
 
 An excluded account is a gap, so it gets compensating controls:
 
-- no licence, no mailbox and a single admin role
+- no license, no mailbox and a single admin role
 - a long random password, held in the vault and used only by the tool
 - excluded only from the policies it cannot satisfy
 - sign-in log review during the project
 - a removal date in the change record
 
-The vendor could not give fixed addresses to restrict the account to. That is a real weakness, and the reason the review and the removal date matter.
+The vendor couldn't give me fixed addresses to restrict the account to. That leaves a weakness, which is why I kept the log review and set a removal date.
 
 ## Result
 
-The first trial pass completed with no errors on the day of the change. The tenant came out with an explicit baseline it can build on.
+The first trial pass completed with no errors on the day of the change. The five policies stayed on as the tenant's baseline.

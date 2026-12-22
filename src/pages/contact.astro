@@ -9,14 +9,14 @@ import { site } from '../site.config';
     <header class="phead phead-case">
       <div>
         <h1>Contact</h1>
-        <p class="lede">I work remotely, with US clients. Tell me what you are working on and what is in the way.</p>
+        <p class="lede">I work remotely with US clients. It helps if you say which audit or project your message is about.</p>
       </div>
       <img src="/art/migration.svg" alt="Linocut of a goose in flight carrying a red envelope in its beak" width="400" height="400" />
     </header>
     <ul class="reach">
-      <li><a href={site.linkedin} rel="me noopener">LinkedIn</a><p>The fastest way to reach me.</p></li>
+      <li><a href={site.linkedin} rel="me noopener">LinkedIn</a><p>The quickest way to reach me.</p></li>
       <li><a href={site.github} rel="me noopener">GitHub</a><p>Issues and pull requests on my open-source tools.</p></li>
-      {site.email && <li><a href={`mailto:${site.email}`}>Email</a><p>For anything longer.</p></li>}
+      {site.email && <li><a href={`mailto:${site.email}`}>Email</a><p>For longer messages.</p></li>}
       <li><a href="/.well-known/security.txt">security.txt</a><p>To report a security issue with this site or my tools.</p></li>
     </ul>
   </div>

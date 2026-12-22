@@ -6,16 +6,16 @@ import { audits } from '../lib/crosswalk';
 ---
 
 <Base
-  title="One control, many audits"
+  title="Audit crosswalk"
   description="Eight security controls mapped to ISO/IEC 27001, SOC 1, SOC 2, PCI DSS, NIST SP 800-171, ISO/IEC 42001, the NIST AI RMF and the OWASP list for LLM applications."
 >
   <div class="container">
     <header class="phead phead-case">
       <div>
-        <h1>Do the work once. Show it to every auditor.</h1>
+        <h1>Audit crosswalk</h1>
         <p class="lede">
-          ISO/IEC 27001, SOC 1, SOC 2, PCI DSS, NIST SP 800-171 and the AI standards ask many of the same questions. These
-          eight controls give you a head start on all of them.
+          ISO/IEC 27001, SOC 1, SOC 2, PCI DSS, NIST SP 800-171 and the AI standards overlap a lot. This page takes eight
+          common controls and shows where each one fits, what to watch for and what evidence to keep.
         </p>
         <p class="go"><a href="/samples/crosswalk/control-crosswalk.csv" download>Download the crosswalk</a></p>
       </div>
@@ -28,17 +28,17 @@ import { audits } from '../lib/crosswalk';
     </section>
 
     <section class="split split-top">
-      <h2 class="sec-t">What each one gives you</h2>
+      <h2 class="sec-t">What each audit is</h2>
       <ul class="rows">{audits.map(([, n, t]) => <li><h3>{n}</h3><p>{t}</p></li>)}</ul>
     </section>
 
     <section class="split split-top">
-      <h2 class="sec-t">What a map cannot do</h2>
+      <h2 class="sec-t">Limits of this page</h2>
       <div class="prose">
-        <p>A crosswalk shows overlap, not equivalence. The same control can pass one audit and fail another on frequency, scope or the length of the evidence. Those are the lines marked under each control.</p>
-        <p>My hands-on program work is in CMMC, NIST SP 800-171 and ISO/IEC 27001. The SOC, PCI DSS and AI columns show how that work carries over. Only a CPA firm can issue a SOC report, and only an accredited body can certify you to an ISO standard.</p>
-        <p>The references are my reading of published documents. Check them against the current text and with your own assessor before you rely on them.</p>
-        <p>More detail: <a href="/work/ai-assistant-data-controls/">AI assistant data controls</a>, <a href="/work/email-security/">email security</a> and <a href="/writing/ai-security-standards-sorted/">AI security standards, sorted</a>.</p>
+        <p>An overlap doesn't mean that evidence for one audit is enough for another. How often a control runs, what it covers and how many months of evidence you need can all differ. I've noted the main differences under each control.</p>
+        <p>My hands-on work is in CMMC, NIST SP 800-171 and ISO/IEC 27001. The SOC, PCI DSS and AI columns are my mapping of the same controls. A SOC report has to come from a CPA firm, and an ISO certificate should come from an accredited certification body.</p>
+        <p>The references are my reading of the published documents and aren't legal advice. Please check them against the current text and with your assessor before you rely on them.</p>
+        <p>There is more detail in the pages on <a href="/work/ai-assistant-data-controls/">AI assistant data controls</a>, <a href="/work/email-security/">email security</a> and <a href="/writing/ai-security-standards-sorted/">AI security standards</a>.</p>
       </div>
     </section>
   </div>

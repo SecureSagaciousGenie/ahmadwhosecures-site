@@ -1,7 +1,7 @@
 ---
-title: Email that is hard to fake and hard to leak
-claim: How I harden the system every business runs on, against impersonation coming in and data going out.
-evidence: Sender authentication moved to reject in stages, look-alike domains watched, sensitive mail encrypted without anyone having to remember, and forwarding limited to the people whose job it is.
+title: Email security, inbound and outbound
+claim: Sender checks, impersonation rules, automatic encryption and forwarding limits for a business that runs on email.
+evidence: SPF, DKIM and DMARC, look-alike domains, encryption rules, forwarding limits, payment changes and what to show an auditor.
 kind: Email security
 art: letter
 artAlt: Linocut of a folded letter closed with a large red wax seal
@@ -16,35 +16,36 @@ related:
   - mandatory-mfa-and-the-migration-account
 ---
 
-## The problem
+Two things worry me most with business email. One is a convincing message to someone in finance asking them to change a payment. The other is a quote, a customer list or a bank form going out to a personal address, sometimes in somebody's last week.
 
-Payment fraud rarely needs malware. It needs one believable email to the right person in finance. The other loss is quieter: a quote, a customer list or a bank form sent to a personal address on somebody's last afternoon.
+## Inbound
 
-## Coming in
+**Sender checks.** SPF, DKIM and DMARC go on every domain, including the ones that never send mail. I'd start DMARC in reporting mode, because the reports usually turn up senders that people forgot about, like the invoicing tool or the newsletter service. Once those are fixed it can move to quarantine and then to reject.
 
-- **Prove who sent it.** SPF, DKIM and DMARC. I start DMARC in reporting mode, find the forgotten senders such as the invoicing tool and the newsletter, fix each one, then move to quarantine and to reject.
-- **Protect names as well as domains.** Rules for messages that use an executive's name from an outside address, and for domains one letter away from ours or a supplier's.
-- **Close the old doors.** Sign-in methods that cannot do MFA are blocked for everyone.
-- **Check the links twice.** Once on arrival and again on click, because the page can change in between.
+**Impersonation.** I add rules for messages that use an executive's name from an outside address. DMARC doesn't help with a look-alike domain that someone else has registered, so I check for those separately. When I find one, I save the evidence with hashes and write up an abuse report for the registrar.
 
-DMARC protects your own domain from being forged. It does nothing about a look-alike that somebody else registered, so that needs its own watch.
+**Old sign-in methods.** Protocols that can't do MFA are blocked for everyone.
 
-## Going out
+**Links.** They are checked on arrival and again on click, since the page behind a link can change after the mail is delivered.
 
-| Rule: | Applies to: | Why: |
+## Outbound
+
+| Rule: | Applies to: | Reason: |
 |---|---|---|
-| Encrypt automatically when it sees bank or identity data | Everyone | People forget, rules do not |
-| Encrypt by default | Finance and purchasing | That is where the fraud lands |
-| Block automatic forwarding outside | Everyone | An attacker's favourite way to stay |
-| Limit sending on from shared team mailboxes | Everyone except named people | Shared access should not mean shared exits |
-| Flag unusual volume | Everyone | Leavers and stolen accounts look alike here |
+| Encrypt when a message contains bank or identity data | Everyone | People forget to do it by hand |
+| Encrypt by default | Finance and purchasing | They handle payments and supplier details |
+| Block automatic forwarding to outside addresses | Everyone | It's a common sign of a taken-over mailbox |
+| Limit outside sending from shared mailboxes | Everyone except named senders | Many people read those mailboxes, and few need to send from them |
+| Alert on unusual volume | Everyone | It can mean a stolen account, or someone leaving with data |
 
-*Each rule runs in reporting mode first. The report shows which honest habits it would break.*
+*The outbound rules, who each one applies to and why.*
 
-## The part no rule covers
+Each rule runs in reporting mode first. That shows which normal work it would break, and there usually is some.
 
-A change of bank details is confirmed by phone, on a number we already had. That one habit beats every filter I have configured.
+## Payment changes
 
-## What an auditor can open
+Some fakes will get past the mail rules. For a change of bank details I'd also want someone in finance to call a number already on file before anything is paid.
 
-The published DNS records, the export of the mail rules, the quarantine report, a sample of encrypted messages and the training record. PCI DSS asks for automated protection against phishing in requirement 5.4.1. ISO/IEC 27001 and SOC 2 ask the same question in other words, and the [crosswalk](/frameworks/) lines them up.
+## For an auditor
+
+I'd show the published DNS records, an export of the mail rules, the quarantine report, a sample of encrypted messages and the training record. On my reading, PCI DSS covers this in requirement 5.4.1, which asks for automated protection against phishing. ISO/IEC 27001 and SOC 2 have their own versions, and the [audit crosswalk](/frameworks/) lists them.

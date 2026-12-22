@@ -3,12 +3,12 @@
 // The order every fix in Win11-Security-Optimizer follows, shown as a session log.
 const lines = [
   ['Scan', 'Read-only audit complete. Nothing changed.'],
-  ['Select', 'You tick a fix and confirm it.'],
+  ['Select', 'You choose a fix and confirm it.'],
   ['Restore', 'System restore point created.'],
   ['Backup', 'The previous value is saved.'],
   ['Rollback', 'The undo step is written.'],
   ['Apply', 'The setting is changed.'],
-  ['Verify', 'The setting is read back. It took effect.'],
+  ['Verify', 'The setting is read back to confirm it changed.'],
 ];
 ---
 
@@ -23,5 +23,5 @@ const lines = [
       ))
     }
   </ol>
-  <figcaption>The order of one fix. The undo step exists before the change does.</figcaption>
+  <figcaption>The steps for one fix. The undo step is written before the setting changes.</figcaption>
 </figure>

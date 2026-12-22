@@ -1,7 +1,7 @@
 ---
-title: From unmanaged laptops to a known baseline
-claim: Bringing a fleet of self-managed laptops under control with audited, repeatable scripts, then tying access to role, location and device.
-evidence: Read-only audits before any change, versioned remediation scripts, upgrade readiness sorted into ready, pending and blocked, and access tiers that report before they enforce.
+title: Bringing unmanaged laptops under management
+claim: Auditing laptops that nobody manages, cleaning them up with scripts and tying access to role, location and device.
+evidence: Read-only audits, clean-up scripts, upgrade readiness and access tiers that run in report mode first.
 kind: Endpoint and identity
 art: endpoint
 artAlt: Linocut of an open laptop with a large old key hanging on a red ribbon
@@ -15,30 +15,26 @@ related:
   - mandatory-mfa-and-the-migration-account
 ---
 
-## The problem
+A common starting point is laptops with no central management. Every user is an admin, people install what they need, and mail and files open from any device in any country.
 
-A common starting point: laptops nobody manages centrally, admin rights for every user, software installed by whoever needs it, and access to mail and files that does not depend on who you are, where you are or what you are using.
+## Audit first
 
-## Audit before change
+The first script I run only reads. It collects local administrators, installed software, remote-access tools, the operating system edition, hardware security state and upgrade readiness. I go through the results before changing anything.
 
-Every remediation starts as a read-only script. It collects local administrators, installed software, remote-access tools, the operating system edition, hardware security state and upgrade readiness. Only after I have read the numbers does anything change.
+The admin audit often shows why the problem keeps coming back. Without central management, once someone is given admin rights they keep them. A script can clean that up, but the rights creep back, so the lasting fix is to enroll the devices.
 
-An admin audit usually shows why privilege drift comes back. With no central authority, nothing takes admin rights away again, so every fix decays. That is the argument for enrolling devices properly over cleaning by script for ever.
-
-## Remediation
+## Clean-up scripts
 
 The scripts are versioned, log every action and are safe to run twice. They:
 
 - remove unapproved remote-access tools, consumer VPNs and browsers
 - rename devices to one convention
-- sort upgrade readiness into ready, pending and blocked, with the reason
+- sort laptops into ready, pending and blocked for the upgrade, with the reason
 - collect the hardware identifiers needed for automatic enrollment
-- set a unique local admin password for each device and keep it in the vault
+- set a unique local admin password on each device and store it in the vault
 
-## Tiered access
+## Access by role, location and device
 
-Access becomes a function of role, location and device. The more sensitive the role, the tighter the rules.
+The more sensitive the role, the tighter the rules. Location rules suit people who work from one place. People who travel get locked out by a country list, so for them I rely on a compliant device, MFA and sign-in risk.
 
-Location rules fit people who stay put. For people who travel, a country list locks them out at the worst moment, so their access rests on a compliant device, MFA and sign-in risk.
-
-New rules report first, so the log shows who a rule would block before it blocks anyone. The [sign-in panel on the home page](/#signin) shows how the policies combine.
+New rules run in report mode first, and the log shows who they would have blocked. There's a [sign-in example](/#signin) on the home page where you can try different combinations.

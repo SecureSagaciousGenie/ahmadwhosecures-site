@@ -8,15 +8,14 @@ const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.
 ---
 
 <Base
-  title="Case files"
+  title="Case studies"
   description="Case studies in security engineering: AI assistant data controls, email security, agentic SOC, cloud landing zone, workplace lockdown, records, compliance programs, migration, detection and an open-source hardening tool."
 >
   <div class="container">
     <header class="phead">
-      <h1>Case files</h1>
+      <h1>Case studies</h1>
       <p class="lede">
-        The problem, the decisions and what they cost. No client names, no product names, and nothing that would map an
-        environment.
+        Security work I have designed or run, written up without client names or product names.
       </p>
     </header>
     <CaseList items={work} layout="index" level="h2" />

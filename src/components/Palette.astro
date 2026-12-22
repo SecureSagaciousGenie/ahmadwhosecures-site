@@ -1,6 +1,6 @@
 ---
 // Author: Ahmad Shaukat
-// Quick navigation: Ctrl+K, Cmd+K or "/" opens a filtered list of every page, case file and article.
+// Quick navigation: Ctrl+K, Cmd+K or "/" opens a filtered list of every page, case study and article.
 import Icon from './Icon.astro';
 import { getCollection } from 'astro:content';
 import { byNewest } from '../lib/sort';
@@ -10,15 +10,15 @@ const writing = (await getCollection('writing', ({ data }) => !data.draft)).sort
 
 const items = [
   { group: 'Page', label: 'Home', href: '/' },
-  { group: 'Page', label: 'Case files', href: '/work/' },
-  { group: 'Page', label: 'Field notes', href: '/writing/' },
+  { group: 'Page', label: 'Case studies', href: '/work/' },
+  { group: 'Page', label: 'Articles', href: '/writing/' },
   { group: 'Page', label: 'Tools: Win11-Security-Optimizer', href: '/tools/' },
-  { group: 'Page', label: 'Sample: identity for people and agents', href: '/samples/identity/' },
-  { group: 'Page', label: 'One control, many audits: ISO 27001, SOC 1, SOC 2, PCI DSS, NIST, AI', href: '/frameworks/' },
+  { group: 'Page', label: 'Sample: access control for people and AI agents', href: '/samples/identity/' },
+  { group: 'Page', label: 'Audit crosswalk: ISO 27001, SOC 1, SOC 2, PCI DSS, NIST, AI', href: '/frameworks/' },
   { group: 'Page', label: 'About', href: '/about/' },
   { group: 'Page', label: 'Contact', href: '/contact/' },
-  ...work.map((w) => ({ group: 'Case file', label: w.data.title, href: `/work/${w.id}/` })),
-  ...writing.map((w) => ({ group: 'Field note', label: w.data.title, href: `/writing/${w.id}/` })),
+  ...work.map((w) => ({ group: 'Case study', label: w.data.title, href: `/work/${w.id}/` })),
+  ...writing.map((w) => ({ group: 'Article', label: w.data.title, href: `/writing/${w.id}/` })),
 ];
 ---
 
@@ -27,7 +27,7 @@ const items = [
     <Icon name="search" />
     <input
       type="search"
-      placeholder="Jump to a page, case file or article"
+      placeholder="Find a page, case study or article"
       aria-label="Search"
       role="combobox"
       aria-expanded="true"

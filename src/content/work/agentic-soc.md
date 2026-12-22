@@ -1,7 +1,7 @@
 ---
-title: Agents in the SOC, people on the decisions
-claim: How I design a small security operations function where AI agents do the repetitive work and a named person still owns every action that matters.
-evidence: A task list split by blast radius, read-only agents by default, approval gates in front of anything that changes a system, and a log that records what the agent saw, suggested and did.
+title: Using AI agents in a small SOC
+claim: Which alert work goes to an AI agent, which decisions stay with an analyst and what the agent is allowed to touch.
+evidence: How the tasks are split, agent permissions, approval steps, text written by attackers and what to measure.
 kind: Security operations
 art: agentic
 artAlt: Linocut of a human hand and a robot hand holding the same red lever
@@ -16,39 +16,36 @@ related:
   - single-node-siem-decisions
 ---
 
-## The problem
+On a small team, the first ten minutes of most alerts look the same. Whose account is it, what is the device, has this happened before and does anything else line up with it? It's slow, repetitive work and easy to do badly at the end of a shift, so it suits an agent.
 
-A small team cannot watch a queue all day. Most alerts need the same first ten minutes: who is this account, what is this device, has this happened before, does anything else line up. That work is repetitive, and it is where tired people miss things.
+I don't let the agent act on its own, though. An agent that can disable accounts or isolate machines is a privileged account. Anyone who can influence what it reads can influence what it does.
 
-Handing the whole job to an AI product is the wrong fix. An agent that can disable accounts or isolate machines is a privileged identity. If someone can influence what it reads, they can influence what it does.
+## Splitting the work
 
-## Split the work by what happens when it is wrong
+For each task I ask how bad it would be if the agent got it wrong, and how quickly we would notice.
 
-I start with a list of SOC tasks and one question for each: if the agent gets this wrong, who notices and how fast can it be undone?
-
-| Task: | Cost of a mistake: | Who acts: |
+| Task: | If the agent is wrong: | Who does it: |
 |---|---|---|
-| Enrich an alert with user, device and history | Low, a person reads the result | Agent |
-| Group related alerts and draft a summary | Low | Agent |
-| Suggest a severity and a next step | Medium, it can anchor the analyst | Agent suggests, person decides |
-| Isolate a device or revoke sessions | High, it stops someone working | Person approves each time |
-| Change a policy or close an incident | High, and quiet | Person only |
+| Add user, device and history to an alert | Small. A person reads it anyway | Agent |
+| Group related alerts and write a summary | Small | Agent |
+| Suggest a severity and a next step | Medium. It can bias the analyst | Agent suggests, analyst decides |
+| Isolate a device or end sessions | Large. Somebody can't work | Analyst approves each one |
+| Change a policy or close an incident | Large, and easy to miss | Analyst only |
 
-*The line between agent and person follows the cost of a mistake, not how clever the model is.*
+*SOC tasks in order of what a mistake would cost.*
 
-## Treat every agent as an identity
+## Permissions
 
-- Each agent has its own identity, so its activity never hides inside a shared service account.
-- It gets read access to the sources it needs and nothing else. Write actions go through a separate, gated path.
-- One team configures agents. Developers can write the logic, but permissions and connections stay with security.
-- Usage is capped, because an agent in a loop is a cost problem as well as a security one.
+Each agent has its own identity, so its activity shows up separately in the logs. It can read the sources it needs. Anything that changes a system goes through a separate path with an approval step.
 
-The [sample identity model](/samples/identity/) shows this for one agent across three environments.
+Developers can write the logic, but security holds the agent's configuration and connections. I also cap usage, because an agent stuck in a loop can run up a large bill.
 
-## Assume the input is hostile
+The [sample access model](/samples/identity/) shows this for one agent across three environments.
 
-An alert contains text an attacker wrote: file names, email subjects, command lines. An agent reads all of it. I treat that text as evidence to describe and never as instructions to follow. The practical control is the permission model. An agent that cannot act on its own has little to give an attacker who manages to steer it.
+## Alerts contain text written by attackers
 
-## What I would measure
+File names, email subjects and command lines all end up in an alert, and the agent reads them. Some of that text may be written to steer it. Filtering helps a little, but I put more weight on the permissions. If the agent can't act by itself, steering it doesn't get an attacker very far.
 
-Time to first useful context, how often an analyst overturns the suggested severity, and how many actions were approved without the evidence being opened. The last one matters most. An approval nobody reads is an automated action with a person's name on it.
+## What I'd measure
+
+I'd track how long it takes to get useful context on an alert and how often an analyst changes the suggested severity. I'd also count how many actions are approved without the evidence being opened, since that shows when people have started clicking through.

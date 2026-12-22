@@ -8,17 +8,17 @@ const items = [
     id: '3.5.3',
     title: 'Multifactor authentication',
     cmmc: 'IA.L2-3.5.3',
-    control: 'Every account signs in with MFA, and admin access needs a method that cannot be phished.',
+    control: 'Every account signs in with MFA, and admins use a phishing-resistant method.',
     build:
       'Access policies: MFA for everyone, a phishing-resistant method for admin roles and portals, and old sign-in protocols blocked.',
     files: ['policy-export.json', 'report-only-results.csv', 'signin-log-sample.csv'],
-    check: 'Checked for every account type, admins included',
+    check: 'Checked for every account type, including admins',
   },
   {
     id: '3.1.1',
     title: 'Authorized access',
     cmmc: 'AC.L2-3.1.1',
-    control: 'Only named accounts get in, and access depends on role and device as well as the password.',
+    control: 'Access is limited to named accounts, and depends on role and device as well as the password.',
     build:
       'Unique named identities, break-glass accounts excluded through one documented group, and access rules by role and device.',
     files: ['account-review.xlsx', 'exclusion-groups.csv', 'access-rules.md'],
@@ -28,7 +28,7 @@ const items = [
     id: '3.3.1',
     title: 'System audit logs',
     cmmc: 'AU.L2-3.3.1',
-    control: 'Logs that show who did what, kept for a retention period the SSP states.',
+    control: 'Logs show who did what and are kept for the period stated in the SSP.',
     build:
       'A SIEM fed by endpoint telemetry and the core event logs, with retention sized to the SSP.',
     files: ['agent-coverage.csv', 'retention-policy.json', 'ssp-statement.docx'],
@@ -38,11 +38,11 @@ const items = [
     id: '3.6.1',
     title: 'Incident handling',
     cmmc: 'IR.L2-3.6.1',
-    control: 'A tested way to run an incident from first alert to closed case.',
+    control: 'A tested process that takes an incident from the first alert to a closed case.',
     build:
-      'Case management, a written triage runbook, and evidence collection practised against known plants on a lab machine.',
+      'Case management, a written triage runbook, and evidence collection practiced against known plants on a lab machine.',
     files: ['ir-runbook.pdf', 'case-template.json', 'exercise-record.txt'],
-    check: 'Checked by walking a test incident end to end',
+    check: 'Checked by running a test incident from start to finish',
   },
   {
     id: '3.13.11',
@@ -51,7 +51,7 @@ const items = [
     control: 'Cryptography that protects CUI uses validated modules, each one named by certificate.',
     build: 'Validated modules wherever CUI is stored or sent, listed on a reference sheet with their CMVP certificate numbers.',
     files: ['fips-reference.xlsx', 'cmvp-certificates.pdf', 'ssp-statement.docx'],
-    check: 'Checked by certificate number, not product name',
+    check: 'Checked by certificate number',
   },
 ];
 ---
@@ -116,7 +116,7 @@ const items = [
     }
   </section>
   <p class="trail-note">
-    The mapping reflects my reading of NIST SP 800-171 Rev 2 and the CMMC Level 2 assessment guidance; it is not legal
-    advice. Builds are typical patterns and file names are illustrative; neither describes a client environment.
+    This is my reading of NIST SP 800-171 Rev 2 and the CMMC Level 2 assessment guidance. It isn't legal advice. The builds
+    and file names are typical examples and don't come from a client environment.
   </p>
 </div>

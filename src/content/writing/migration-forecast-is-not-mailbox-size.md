@@ -1,6 +1,6 @@
 ---
-title: "The migration forecast is not your mailbox size"
-description: "Why a migration tool can forecast nearly twice the data your old mail system reports, how to measure the multiplier and what it changes."
+title: "Why a migration tool says your mailbox is twice the size"
+description: "Where the extra size comes from, how to measure it and what it does to your migration plan."
 date: 2026-10-12
 updated: 2026-12-22
 order: 1
@@ -10,11 +10,11 @@ topics:
   - Capacity planning
 ---
 
-During a move between two cloud mail services, the migration tool showed some shared mailboxes at close to twice the size the old service reported. The numbers were not wrong. They answered a different question from the one I was asking.
+During a move between two cloud mail services, the migration tool showed some shared mailboxes at close to twice the size the old service reported. Both numbers were correct. The old service was showing what it stored, and the tool was estimating what it would write.
 
 ## What the field measures
 
-The size in the tool tracked what it expected to write to the destination, not what sat in the source. For a personal mailbox the two were close. For a shared team mailbox they were not.
+The size shown in the tool was its estimate of what it would write to the destination. On personal mailboxes that was close to the source size. On shared team mailboxes it was much higher.
 
 ## Where the extra comes from
 
@@ -22,7 +22,7 @@ One mail service files messages with labels. The other uses folders. A message c
 
 <figure>
   <img src="/diagrams/labels.svg" alt="One message with three labels becomes three copies as folders, or one copy with three categories" loading="lazy" />
-  <figcaption>The same message costs three times the space when labels become folders. That is the whole source of the multiplier.</figcaption>
+  <figcaption>One message with three labels takes three times the space once the labels become folders.</figcaption>
 </figure>
 
 ## Measuring it
@@ -33,17 +33,17 @@ Divide the tool's forecast by the size the source reports for the same mailbox. 
 |---|---|
 | Personal mailbox | about 1.0 |
 | Shared inbox with one main user | about 1.0 |
-| Team inbox labelled by several people | 1.6 to 1.9 |
+| Team inbox labeled by several people | 1.6 to 1.9 |
 
-*Shared mailboxes where several people label the same messages carry the multiplier.*
+*The extra size showed up in shared mailboxes where several people label the same messages.*
 
 ## Why it matters
 
 **Limits.** A mailbox that fits comfortably at the source can stop fitting once the multiplier is applied. Archives that grow automatically often grow at a capped daily rate, so inside a migration window I treat the archive as a fixed size.
 
-**Pass time.** The volume to write is the forecast, not the source. Providers can relax throttling so that passes stop aborting, but the write rate per mailbox stays capped. In my runs that was about 1.8 GB an hour. A mailbox forecast at 90 GB needs about 50 hours of writing before any retries.
+**Pass time.** Plan the time from the forecast, since that is the volume that gets written. Providers can relax throttling so that passes stop aborting, but the write rate per mailbox stays capped. In my runs that was about 1.8 GB an hour. A mailbox forecast at 90 GB needs about 50 hours of writing before any retries.
 
-**Licensing.** If the forecast pushes a shared mailbox past its free limit, the answer may be a paid one. That is a decision better made before cutover week.
+**Licensing.** If the forecast pushes a shared mailbox past its free limit, you may need to pay for a license. It's better to find that out before cutover week.
 
 ## Options
 
@@ -54,11 +54,11 @@ Divide the tool's forecast by the size the source reports for the same mailbox. 
 | Split the large mailboxes | Current mail and archive move separately | Keeps them from blocking others, more admin |
 | Leave the overflow behind | Old mail stays where it is | Cheapest now, fails if the goal is a full exit |
 
-For shared inboxes where labels are personal workflow markers, categories keep the information without the copies. Ask the people who use the mailbox first. A flat mailbox is a visible change for them.
+For shared inboxes where labels are personal workflow markers, categories keep the information without the copies. Ask the people who use the mailbox first, because they will notice that the folders are gone.
 
 ## Checklist
 
 - Pull the size of each mailbox from the source admin console before the first pass.
 - Run an early pass on the largest ones and compare.
-- Treat any multiplier above about 1.2 as a decision, not a number.
-- Plan large mailboxes around the write rate, not around the throttling relief.
+- If the multiplier is above about 1.2, decide how to handle that mailbox before you schedule it.
+- Plan large mailboxes around the write rate. Throttling relief doesn't change it.

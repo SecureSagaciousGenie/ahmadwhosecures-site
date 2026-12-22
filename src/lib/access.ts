@@ -1,7 +1,7 @@
 // Author: Ahmad Shaukat
 // A sample access model for an invented company: people, an AI agent and a release pipeline
-// across three environments. It describes no real organisation's configuration.
-export type Verdict = 'Allowed' | 'Approval' | 'Denied';
+// across three environments. It describes no real organization's configuration.
+export type Verdict = 'Allowed' | 'Needs approval' | 'Denied';
 export type Env = 'dev' | 'test' | 'prod';
 export type Act = 'read' | 'write' | 'deploy' | 'perms' | 'audit';
 export type Who = 'analyst' | 'builder' | 'agent' | 'pipeline' | 'leaver';
@@ -24,41 +24,56 @@ export const acts: [Act, string][] = [
   ['audit', 'Stop the audit log'],
 ];
 export const whos: [Who, string, string][] = [
-  ['analyst', 'Analyst', 'Asks questions of the data'],
+  ['analyst', 'Analyst', 'Queries the data'],
   ['builder', 'Builder', 'Writes the code'],
-  ['agent', 'AI agent', 'Reads documents, drafts answers'],
-  ['pipeline', 'Release pipeline', 'Ships what was approved'],
+  ['agent', 'AI agent', 'Reads documents and drafts answers'],
+  ['pipeline', 'Release pipeline', 'Deploys approved code'],
   ['leaver', 'Former employee', 'Left last Friday'],
 ];
+
+const subject: Record<Who, string> = {
+  analyst: 'an analyst',
+  builder: 'a builder',
+  agent: 'the AI agent',
+  pipeline: 'the release pipeline',
+  leaver: 'a former employee',
+};
+const place: Record<Env, string> = { dev: 'in development', test: 'in test', prod: 'in production' };
+
+/** The question a cell answers, in plain words. */
+export const ask = (who: Who, act: Act, env: Env) => {
+  const label = acts.find(([a]) => a === act)![1];
+  return `Can ${subject[who]} ${label[0].toLowerCase()}${label.slice(1)} ${place[env]}?`;
+};
 
 const d = (verdict: Verdict, layer: string, why: string): Decision => ({ verdict, layer, why });
 const none = 'No policy allows it';
 
 export function decide(who: Who, act: Act, env: Env): Decision {
   if (who === 'leaver')
-    return d('Denied', 'Sign-in', 'The directory account is disabled, so there is no session to check. One switch closed every environment, because no separate cloud user or access key was ever created.');
+    return d('Denied', 'Sign-in', "The account was disabled on the last day, so there's no way to sign in. That one step covers all three environments, because staff don't have separate cloud logins or access keys.");
   if (act === 'audit')
-    return d('Denied', 'Organization guardrail', 'An explicit deny sits above the account. It holds even for an account administrator, so nobody working here can hide what they did.');
+    return d('Denied', 'Organization guardrail', "This is blocked above the account level, so an account administrator can't do it either.");
 
   if (who === 'agent') {
-    if (act === 'perms') return d('Denied', 'Permissions boundary', 'The boundary denies identity changes outright. If someone tricks the agent through a document it reads, it still cannot give itself more access.');
-    if (act === 'deploy') return d('Denied', none, 'The agent drafts answers. It has no path to change the code it runs on.');
-    if (act === 'read') return d('Allowed', 'Agent role', `The ${env === 'prod' ? 'production' : env} agent has its own role and sees one approved folder in this environment. It cannot reach the other two.`);
+    if (act === 'perms') return d('Denied', 'Permissions boundary', 'The boundary blocks identity changes. If a document tricks the agent into asking for more access, the request still fails.');
+    if (act === 'deploy') return d('Denied', none, "The agent reads documents and drafts answers. It has no way to change its own code.");
+    if (act === 'read') return d('Allowed', 'Agent role', `The agent has a separate role in each environment. ${env === 'prod' ? 'In production' : 'Here'} it can read one approved folder.`);
     return env === 'prod'
-      ? d('Approval', 'Agent role', 'The agent may write to a proposals table and nowhere else. A named person reads the proposal and applies it, under their own identity.')
-      : d('Allowed', 'Agent role', 'Proposals can be applied automatically here, because the data is synthetic and the environment can be rebuilt.');
+      ? d('Needs approval', 'Agent role', 'The agent can only suggest a change. The suggestion goes into a queue, and someone on the team checks it and makes the change from their own account.')
+      : d('Allowed', 'Agent role', 'Suggested changes go through without a check here, because the data is made up.');
   }
   if (who === 'pipeline') {
-    if (act === 'read' || act === 'write') return d('Denied', none, 'It ships code. It has never needed to see a record, so it cannot.');
-    if (env === 'prod') return d('Approval', 'Release gate', act === 'deploy' ? 'It waits for a person who did not write the change. It then uses a short-lived credential, with no stored key.' : 'Roles are code. A change to one is reviewed like any other release, by someone who did not write it.');
-    return d('Allowed', 'Pipeline role', act === 'deploy' ? 'It signs in with a short-lived credential tied to one repository and one branch.' : 'It may create roles only with the permissions boundary attached, so it cannot make one stronger than itself.');
+    if (act === 'read' || act === 'write') return d('Denied', none, "The pipeline deploys code. It doesn't need to see records, so it has no access to them.");
+    if (env === 'prod') return d('Needs approval', 'Release gate', act === 'deploy' ? 'It waits until someone other than the author approves the release. Then it signs in with a short-lived credential.' : 'Roles are defined in code, so changing one is a release. Someone other than the author has to approve it.');
+    return d('Allowed', 'Pipeline role', act === 'deploy' ? 'It signs in with a short-lived credential that only works for one repository and one branch.' : "It can create roles, but only with the permissions boundary attached. It can't create one with more access than it has itself.");
   }
-  if (act === 'perms') return d('Denied', none, 'People do not edit permissions by hand. They propose a change in code, and the pipeline applies it after review.');
+  if (act === 'perms') return d('Denied', none, "People don't edit permissions by hand. They propose the change in code, and the pipeline applies it after a review.");
   if (who === 'analyst') {
-    if (act === 'read' && env === 'prod') return d('Allowed', 'Analyst role', 'Query access to curated tables, for one working session. Raw documents stay out of reach.');
-    return d('Denied', env === 'prod' ? none : 'No assignment', env === 'prod' ? 'The job is to read. Nothing in the role writes or releases.' : 'Analysts are not assigned to this environment. It holds synthetic data, so they would learn nothing from it.');
+    if (act === 'read' && env === 'prod') return d('Allowed', 'Analyst role', "Analysts can query the curated tables for one working session. They can't open the raw documents.");
+    return d('Denied', env === 'prod' ? none : 'No assignment', env === 'prod' ? "Analysts only need to read, so this role can't write or release anything." : "Analysts don't get access here. It only holds test data, which is no use to them.");
   }
-  if (env === 'dev') return d('Allowed', 'Builder role', 'This is where builders work. The data is synthetic, so a mistake costs an afternoon.');
-  if (act === 'read') return env === 'test' ? d('Allowed', 'Builder role', 'Builders can look at test results. Only the pipeline changes what runs here.') : d('Approval', 'Time-boxed access', 'For a live fault only. Someone else approves it, it lasts one hour, and the session is logged under the builder\'s own name.');
-  return d('Denied', none, act === 'deploy' ? 'Builders do not release their own code outside development. The pipeline does.' : 'Nobody edits this data by hand, builders included.');
+  if (env === 'dev') return d('Allowed', 'Builder role', 'Builders do their work here. The data is made up, so a mistake is easy to fix.');
+  if (act === 'read') return env === 'test' ? d('Allowed', 'Builder role', 'Builders can look at test results. Changes to this environment come from the pipeline.') : d('Needs approval', 'Time-boxed access', "Only to fix a live fault. Someone else approves it, it lasts one hour and it's logged under the builder's name.");
+  return d('Denied', none, act === 'deploy' ? 'Outside development, releases go through the pipeline.' : "This data isn't edited by hand, by builders or anyone else.");
 }
