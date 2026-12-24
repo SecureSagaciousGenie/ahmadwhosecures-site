@@ -158,6 +158,83 @@ function initAccess() {
   });
 }
 
+function initCheck() {
+  const root = qs('[data-check]');
+  const out = root && qs('[data-check-out]', root);
+  if (!root || !out) return;
+  const rows = qsa('.chk-list > li', root);
+  const count = qs('[data-n]', out)!;
+  const say = qs('[data-say]', out)!;
+  const gapsBox = qs('[data-gaps]', out)!;
+  const list = qs('ol', gapsBox)!;
+  const copy = qs<HTMLButtonElement>('[data-copy-gaps]', out)!;
+  const words: Record<string, string> = { no: 'No', maybe: 'Not sure' };
+  const intro = say.textContent ?? '';
+
+  const read = () =>
+    rows.map((li) => ({
+      name: li.dataset.name ?? '',
+      first: li.dataset.first ?? '',
+      file: li.dataset.file ?? '',
+      answer: qs<HTMLInputElement>('input:checked', li)?.value ?? '',
+    }));
+
+  const verdict = (yes: number, left: number) => {
+    if (left === rows.length) return intro;
+    if (left) return `${left} ${left === 1 ? 'question' : 'questions'} left. "Not sure" counts as a gap, because an auditor will ask you to show it.`;
+    if (yes === rows.length) return 'All eight are covered. Now ask someone to open the evidence for each one. If a file takes more than five minutes to find, treat it as a gap.';
+    if (yes >= 5) return 'You have most of what an auditor looks for first. The gaps below are the ones to close before the date.';
+    if (yes >= 2) return 'There is real work to do before an audit. The list below is in the order I would fix it.';
+    return "I wouldn't book the audit yet. Start with the first item below and leave the rest until it's done.";
+  };
+
+  const update = () => {
+    const all = read();
+    const yes = all.filter((r) => r.answer === 'yes').length;
+    const left = all.filter((r) => !r.answer).length;
+    const gaps = all.filter((r) => r.answer in words);
+    count.textContent = `${yes} of ${rows.length}`;
+    say.textContent = verdict(yes, left);
+    gapsBox.hidden = gaps.length === 0;
+    list.replaceChildren(
+      ...gaps.map((g) => {
+        const li = document.createElement('li');
+        li.textContent = g.name;
+        return li;
+      }),
+    );
+  };
+
+  copy.addEventListener('click', async () => {
+    const gaps = read().filter((r) => r.answer in words);
+    const audit = qs('.chk-audit input:checked + span', root)?.textContent ?? '';
+    const text = [
+      `Audit check from ${root.dataset.source}`,
+      `Audit: ${audit}`,
+      `Covered: ${count.textContent}`,
+      'Gaps, in the order to fix them:',
+      ...gaps.map((g, i) => `${i + 1}. ${g.name} (${words[g.answer]}). ${g.first} Evidence: ${g.file}.`),
+    ].join('\n');
+    try {
+      await navigator.clipboard.writeText(text);
+      copy.textContent = 'Copied';
+    } catch {
+      copy.textContent = 'Copy failed';
+    }
+    window.setTimeout(() => (copy.textContent = 'Copy the list'), 1800);
+  });
+
+  root.addEventListener('change', update);
+  update();
+}
+
+function initPrint() {
+  const btn = qs<HTMLButtonElement>('[data-print]');
+  if (!btn) return;
+  btn.hidden = false;
+  btn.addEventListener('click', () => window.print());
+}
+
 function initPalette() {
   const dialog = qs<HTMLDialogElement>('[data-palette]');
   const openBtn = qs<HTMLButtonElement>('[data-palette-open]');
@@ -327,6 +404,8 @@ initHeader();
 initMorph();
 initSim();
 initAccess();
+initCheck();
+initPrint();
 initPalette();
 initReading();
 initCopy();

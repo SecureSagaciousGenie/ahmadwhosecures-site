@@ -1,0 +1,21 @@
+---
+// Author: Ahmad Shaukat
+import Base from '../../layouts/Base.astro';
+import SignInSim from '../../components/SignInSim.astro';
+---
+
+<Base title="Sample: would this sign-in get through?" description="Change the person, the place, the device or the app, and see which access policy decides.">
+  <div class="container">
+    <header class="phead">
+      <h1>Would this <span class="nb">sign-in</span> get through?</h1>
+      <p class="lede">Change the person, the place, the device or the app, and see which policy decides.</p>
+    </header>
+    <SignInSim />
+    <section class="split split-top">
+      <h2 class="sec-t">Where this comes from</h2>
+      <div class="prose">
+        <p>I design access by role, location and device, and I check each policy in report-only mode before it blocks anyone. The thinking is in <a href="/work/endpoint-baseline/">bringing laptops under management</a> and <a href="/work/workplace-lockdown/">locking down laptops and phones</a>.</p>
+      </div>
+    </section>
+  </div>
+</Base>

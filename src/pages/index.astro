@@ -2,28 +2,40 @@
 // Author: Ahmad Shaukat
 import Base from '../layouts/Base.astro';
 import NameMorph from '../components/NameMorph.astro';
-import EvidenceTrail from '../components/EvidenceTrail.astro';
+import Doors from '../components/Doors.astro';
+import AuditCheck from '../components/AuditCheck.astro';
 import CaseList from '../components/CaseList.astro';
-import Crosswalk from '../components/Crosswalk.astro';
-import AccessGrid from '../components/AccessGrid.astro';
-import SignInSim from '../components/SignInSim.astro';
-import ChangeRecord from '../components/ChangeRecord.astro';
 import EntryList from '../components/EntryList.astro';
+import Portrait from '../components/Portrait.astro';
+import Call from '../components/Call.astro';
 import { getCollection } from 'astro:content';
 import { byNewest } from '../lib/sort';
 import { site } from '../site.config';
 
 const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
 const fresh = work.filter((w) => w.data.fresh);
-const earlier = work.filter((w) => !w.data.fresh);
-const writing = (await getCollection('writing', ({ data }) => !data.draft)).sort(byNewest).slice(0, 5);
+const writing = (await getCollection('writing', ({ data }) => !data.draft)).sort(byNewest);
+const facts = [
+  ['Hands-on with', 'CMMC, NIST SP 800-171 and ISO/IEC 27001'],
+  ['Background', 'SOC operations, DevOps and carrier networks'],
+  ['Open source', 'A Windows 11 hardening tool with 327 automated tests'],
+  ['Published here', `${work.length} case studies and ${writing.length} articles`],
+];
+const keep = (t: string) => t.replace('sign-in', '<span class="nb">sign-in</span>');
+const tries = [
+  ['/samples/sign-in/', 'Would this sign-in get through?', 'Change the person, the place or the device and see which policy decides.'],
+  ['/samples/identity/', 'Can an AI agent do that?', 'Who can do what in development, test and production, and why.'],
+  ['/frameworks/', 'What does my audit ask for?', 'Eight controls mapped to six audits, with the evidence to keep.'],
+  ['/tools/windows/', 'Can this change be undone?', 'My open-source Windows 11 tool saves the old value before it changes anything.'],
+];
 ---
 
 <Base>
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-copy">
       <NameMorph />
-      <p class="hero-lead">I build security and compliance programs, and I keep the evidence that auditors ask for.</p>
+      <p class="hero-lead">Security engineering and audit readiness for small companies, MSPs and remote teams.</p>
+      <p class="hero-go"><a class="btn" href="#check">Would you pass an audit?</a></p>
     </div>
     <div class="hero-art" role="img" aria-label="Linocut of a lighthouse built from stacked files and ledgers, its red beam finding a small boat at sea">
       <img class="hero-beam" src="/art/hero-beam.svg" alt="" width="4364" height="2456" />
@@ -34,16 +46,27 @@ const writing = (await getCollection('writing', ({ data }) => !data.draft)).sort
   <section class="deep" aria-label="Introduction">
     <div class="container deep-grid">
       <p class="deep-lead">
-        I lead security engineering for a supplier in the US defense sector. My work covers
-        compliance, identity, endpoints, detection and forensics, and lately a lot of AI security.
+        I lead security engineering for a supplier in the US defense sector. My work covers compliance, identity, endpoints,
+        detection and forensics, and lately a lot of AI security.
       </p>
-      <div>
-        <p>
-          Most of the controls I build for CMMC also help with ISO/IEC 27001, SOC 1, SOC 2, PCI DSS and the newer AI
-          standards. Before this I worked in security operations, DevOps and carrier networks.
-        </p>
-        <p><a href={site.linkedin} rel="me noopener">LinkedIn</a> <a href={site.github} rel="me noopener">GitHub</a> <a href="/about/">About me</a></p>
+      <dl class="facts">
+        {facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+      </dl>
+    </div>
+  </section>
+
+  <section class="sec container" aria-labelledby="doors-title">
+    <h2 class="sec-t" id="doors-title">Where do you want to start?</h2>
+    <Doors />
+  </section>
+
+  <section class="band" id="check" aria-labelledby="check-title">
+    <div class="container">
+      <div class="band-head">
+        <h2 class="sec-t" id="check-title">Would you pass an audit today?</h2>
+        <p>Eight questions that come up in ISO 27001, SOC 2, PCI DSS and CMMC audits. Answer "not sure" if you'd have to go and ask someone.</p>
       </div>
+      <AuditCheck />
     </div>
   </section>
 
@@ -51,81 +74,34 @@ const writing = (await getCollection('writing', ({ data }) => !data.draft)).sort
     <h2 class="sec-t" id="fresh-title">Latest work</h2>
     <CaseList items={fresh.slice(0, 1)} layout="lead" />
     <CaseList items={fresh.slice(1)} layout="row" />
+    <p class="go"><a href="/work/">All {work.length} case studies</a></p>
   </section>
 
-  <section class="sec container" aria-labelledby="cw-title">
-    <div class="band-head">
-      <h2 class="sec-t" id="cw-title">What each audit asks for</h2>
-      <div>
-        <p>Choose your audit to see how the same controls map to it. Four of the eight are shown here.</p>
-        <p class="go"><a href="/frameworks/">See all eight controls</a></p>
-      </div>
-    </div>
-    <Crosswalk limit={4} />
-  </section>
-
-  <section class="sec container" aria-labelledby="iam-title">
-    <div class="band-head">
-      <h2 class="sec-t" id="iam-title">Access for people and AI agents</h2>
-      <div>
-        <p>
-          An AI agent needs its own identity, an owner and a review date, the same as an employee does. This sample shows who
-          can do what in development, test and production, and why.
-        </p>
-        <p class="go"><a href="/samples/identity/">See the full sample</a></p>
-      </div>
-    </div>
-    <AccessGrid />
-  </section>
-
-  <section class="sec container split" aria-labelledby="trace-title">
+  <section class="sec container split" aria-labelledby="try-title">
     <div>
-      <h2 class="sec-t" id="trace-title">From requirement to evidence</h2>
-      <p>
-        An assessor will ask how you know that a control works. For each requirement I record the control, how it was built and
-        which files prove it.
-      </p>
-      <p class="go"><a href="/samples/identity/">Open a sample evidence pack</a></p>
+      <h2 class="sec-t" id="try-title">Try it yourself</h2>
+      <p>These are working samples of how I set things up. The data is invented, and you can download most of it.</p>
     </div>
-    <EvidenceTrail />
-  </section>
-
-  <section class="sec container" aria-labelledby="earlier-title">
-    <h2 class="sec-t" id="earlier-title">More case studies</h2>
-    <CaseList items={earlier} layout="index" />
-  </section>
-
-  <section class="band" id="signin" aria-labelledby="sim-title">
-    <div class="container">
-      <div class="band-head">
-        <h2 class="sec-t" id="sim-title">Would this <span class="nb">sign-in</span> get through?</h2>
-        <p>Change the person, the place, the device or the app, and see which policy decides.</p>
-      </div>
-      <SignInSim />
-    </div>
-  </section>
-
-  <section class="sec container split" aria-labelledby="oss-title">
-    <div>
-      <h2 class="sec-t" id="oss-title">My open-source Windows 11 tool</h2>
-      <p>
-        Win11-Security-Optimizer checks a PC's security settings and fixes the ones you choose. It saves the old value first,
-        so every change can be undone.
-      </p>
-      <p class="go"><a href="/tools/">How it works</a> <a href="https://github.com/SecureSagaciousGenie/Win11-Security-Optimizer" rel="noopener">Source code</a></p>
-    </div>
-    <ChangeRecord />
+    <ul class="tries">{tries.map(([h, t, d]) => <li><a href={h}><h3 set:html={keep(t)} /><p>{d}</p></a></li>)}</ul>
   </section>
 
   <section class="sec container" aria-labelledby="notes-title">
     <h2 class="sec-t" id="notes-title">Articles</h2>
-    <EntryList items={writing} />
+    <EntryList items={writing.slice(0, 4)} />
+    <p class="go"><a href="/writing/">All {writing.length} articles</a></p>
   </section>
 
-  <section class="call" aria-labelledby="cta-title">
-    <div class="container">
-      <h2 id="cta-title"><a href={site.linkedin} rel="me noopener">Message me on LinkedIn</a></h2>
-      <p>It's the quickest way to reach me. I work remotely with US clients.</p>
+  <section class="sec container me" aria-labelledby="me-title">
+    <Portrait />
+    <div>
+      <h2 class="sec-t" id="me-title">Who you'd be working with</h2>
+      <div class="prose">
+        <p>I'm Ahmad Shaukat. I came to security through networks, DevOps and a SOC.</p>
+        <p>I start with the evidence an auditor will ask to see and work back to the control. I prefer changes that can be undone, and I write down why each decision was made.</p>
+        <p class="go"><a href="/about/">About me</a> <a href="/resume/">Resume</a></p>
+      </div>
     </div>
   </section>
+
+  <Call text="Send the audit you're facing and the date, or your result from the check. That's enough to start." />
 </Base>

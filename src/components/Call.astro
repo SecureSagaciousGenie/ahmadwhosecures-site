@@ -1,0 +1,13 @@
+---
+// Author: Ahmad Shaukat
+import { site } from '../site.config';
+interface Props { title?: string; text: string }
+const { title = 'Message me on LinkedIn', text } = Astro.props;
+---
+
+<section class="call" aria-labelledby="cta-title">
+  <div class="container">
+    <h2 id="cta-title"><a href={site.linkedin} rel="me noopener">{title}</a></h2>
+    <p>{text}</p>
+  </div>
+</section>

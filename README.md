@@ -11,9 +11,11 @@ Source for [ahmadwhosecures.is-a.dev](https://ahmadwhosecures.is-a.dev): vendor-
 | `src/site.config.ts` | Name, role, links and the optional public email |
 | `src/content/work/` | Case studies; `fresh: true` puts one under Latest work; `art` names its illustration |
 | `src/content/writing/` | Articles |
-| `src/pages/` | Page templates |
+| `src/pages/` | Page templates. `audits`, `msps` and `hiring` are written for one visitor each; `resume` has its own print styles |
 | `src/components/` | Header, footer, case list, evidence trail, sign-in panel, search and the rest |
 | `src/lib/signin.ts` | The example sign-in policy set and its evaluation |
+| `src/lib/check.ts` | The eight audit check questions, in the order to fix them |
+| `src/lib/profile.ts` | Experience, skills and education for the About and Resume pages |
 | `src/lib/crosswalk.ts` | The control crosswalk; `npm run crosswalk` rebuilds its CSV |
 | `src/lib/access.ts` | The sample identity model behind the access grid |
 | `public/samples/identity/` | Sample evidence pack. Invented data; rebuild the zip after editing a file |
@@ -21,6 +23,7 @@ Source for [ahmadwhosecures.is-a.dev](https://ahmadwhosecures.is-a.dev): vendor-
 | `src/styles/global.css` | All styling and design tokens |
 | `public/_headers` | Security headers for Cloudflare Pages |
 | `public/.well-known/security.txt` | Security contact (RFC 9116); renew `Expires` before April 2027 |
+| `public/me/portrait.webp` | Optional portrait. Pages show it when the file exists |
 | `public/art/` | Two-ink illustrations and the mark, as SVG. `hero-beam` is separate so it can animate |
 | `public/diagrams/` | Article diagrams |
 | `public/_redirects` | Old article addresses |
@@ -35,6 +38,7 @@ The pages are complete as static HTML. `src/scripts/app.ts` adds the following, 
 |---|---|
 | Hero name flips between "Ahmad who Secures" and "Ahmad Shaukat" | Shows "Ahmad who Secures"; screen readers always get the name |
 | Sign-in panel re-evaluates on every change | Shows one rendered example and the policy trace |
+| Audit check counts the answers and copies the list of gaps | The questions and the tip under each one |
 | Access grid explains the selected cell | The full grid and one explained example |
 | Search: Ctrl+K, Cmd+K or / | Navigation links only |
 | Copy buttons on code blocks, reading progress, section highlighting | Plain code blocks and section list |

@@ -1,0 +1,18 @@
+---
+// Author: Ahmad Shaukat
+import Base from '../layouts/Base.astro';
+import AuditCheck from '../components/AuditCheck.astro';
+import Call from '../components/Call.astro';
+---
+
+<Base title="Audit check" description="Eight questions an auditor is likely to ask, with what to fix first and the evidence to keep. Your answers stay in your browser.">
+  <div class="container">
+    <header class="phead">
+      <h1>Would you pass today?</h1>
+      <p class="lede">Eight questions that come up in ISO 27001, SOC 2, PCI DSS and CMMC audits. Answer "not sure" if you'd have to go and ask someone, because an auditor will want to see it.</p>
+    </header>
+    <AuditCheck />
+    <p class="fine">This is a starting point based on my reading of the standards. It isn't a formal assessment. The <a href="/frameworks/">audit crosswalk</a> has the references for each question.</p>
+  </div>
+  <Call text="Send me your list, the audit and the date you've been given. That's enough to start." />
+</Base>

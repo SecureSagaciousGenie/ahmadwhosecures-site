@@ -1,0 +1,53 @@
+---
+// Author: Ahmad Shaukat
+import Base from '../layouts/Base.astro';
+import Call from '../components/Call.astro';
+
+const jobs = [
+  ['Someone to watch the alerts', 'Plan the log collection, write the first rules and set up a clear hand-off to your team.', '/work/detection-response/', 'SIEM and forensics'],
+  ['AI in the SOC', 'Split the work between agent and analyst, with an approval step on anything that changes a system.', '/work/agentic-soc/', 'AI agents in a small SOC'],
+  ['Control over their laptops', 'Run a read-only audit, clean up with scripts and leave a baseline you can repeat for the next client.', '/work/endpoint-baseline/', 'Unmanaged laptops'],
+  ['Help with an audit', 'Set the scope, write the gap list and build the evidence folder.', '/audits/', 'How an audit goes'],
+  ['Safer email', 'Add sender checks, impersonation rules and encryption, and test them in reporting mode first.', '/work/email-security/', 'Email security'],
+  ['A second look at a suspicious machine', 'Collect the triage data, build the timeline and write up what happened.', '/writing/two-tool-triage-workflow/', 'Triage workflow'],
+];
+const questions = [
+  ['Will you talk to our clients?', 'Only if you want me to. I can also stay behind your team.'],
+  ['Which tools do you work with?', "I keep this site free of product names. Tell me your stack, and I'll tell you what I've used and what I'd have to learn."],
+  ['How do we start?', 'With one client and one problem. You can see how I work before it touches anyone else.'],
+];
+---
+
+<Base title="I run an MSP" description="Security engineering for managed service providers: SIEM and alert handling, access design, endpoint baselines, audit evidence and triage.">
+  <div class="container">
+    <header class="phead phead-case">
+      <div>
+        <h1>You run an MSP</h1>
+        <p class="lede">Your clients ask for security work that your team has no time for. I can take on the engineering while you keep the client.</p>
+      </div>
+      <img src="/art/detection.svg" alt="Linocut of an owl on a branch holding a red magnifying glass" width="400" height="400" />
+    </header>
+
+    <section class="split-top">
+      <h2 class="sec-t">What I can take on</h2>
+      <ul class="jobs">
+        <li class="jobs-h" aria-hidden="true"><span>Your client asks for:</span><span>What I'd do:</span><span>Example:</span></li>
+        {jobs.map(([k, v, h, t]) => <li><h3>{k}</h3><p>{v}</p><p><a href={h}>{t}</a></p></li>)}
+      </ul>
+    </section>
+
+    <section class="split split-top">
+      <h2 class="sec-t">Working with your team</h2>
+      <div class="prose">
+        <p>I've been on the provider side before. I worked in managed detection and response for financial-services clients, with oversight of L1 to L3 analysts.</p>
+        <p>Whatever I build comes with a manual, because your engineers have to run it after I've finished. The manual covers the setup, the daily checks and what to do when something breaks.</p>
+      </div>
+    </section>
+
+    <section class="split split-top">
+      <h2 class="sec-t">Common questions</h2>
+      <div class="qa">{questions.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
+    </section>
+  </div>
+  <Call text="Tell me about one client problem you'd like off your team's desk." />
+</Base>

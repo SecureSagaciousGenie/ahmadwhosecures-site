@@ -1,0 +1,52 @@
+---
+// Author: Ahmad Shaukat
+// One page to read or print. The print styles turn it into a plain document.
+import Base from '../layouts/Base.astro';
+import { experience, credentials, skills } from '../lib/profile';
+import { site } from '../site.config';
+
+const work = [
+  ['Compliance program', 'Scope, security plan and evidence for CMMC, NIST SP 800-171 and ISO/IEC 27001.', '/work/security-program/'],
+  ['Cloud suite migration', 'Mail, files and identity moved in phases, with new access policies.', '/work/mail-migration/'],
+  ['AI assistant controls', 'Data rules on prompts, an approved tool list and limits on who can build agents.', '/work/ai-assistant-data-controls/'],
+  ['AI agents in the SOC', 'Work split between agent and analyst, with approval on anything that changes a system.', '/work/agentic-soc/'],
+  ['Cloud landing zone', 'Separate accounts, federated sign-in and approved releases for an AI data pipeline.', '/work/cloud-landing-zone/'],
+  ['Win11-Security-Optimizer', 'Open-source Windows 11 hardening and triage tool that I wrote and maintain.', '/tools/windows/'],
+];
+const short = (u: string) => u.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '');
+---
+
+<Base title="Resume" description="Resume of Ahmad Shaukat, principal information security engineer: compliance, identity, detection, forensics, cloud and AI security.">
+  <article class="container cv">
+    <header class="cv-top">
+      <div>
+        <h1>{site.name}</h1>
+        <p class="cv-role">{site.role}</p>
+        <p>{site.location}</p>
+        <p class="cv-links"><a href={site.linkedin} rel="me noopener">{short(site.linkedin)}</a> <a href={site.github} rel="me noopener">{short(site.github)}</a> <a href="/">{short(site.url)}</a></p>
+      </div>
+      <p class="noprint"><button type="button" class="btn" data-print hidden>Print or save as PDF</button></p>
+    </header>
+    <section>
+      <h2>Summary</h2>
+      <p>Security engineer working across compliance, identity, endpoints, detection, forensics and cloud. I build the controls, write down how they work and keep the evidence an assessor asks for. My recent work is in AI security: data rules for AI assistants, permissions for agents and approval steps in the SOC.</p>
+    </section>
+    <section>
+      <h2>Experience</h2>
+      <ul>{experience.map((e) => <li><h3>{e.role}</h3><p><b>{e.setting}</b></p><p>{e.work}</p></li>)}</ul>
+      <p class="fine">Employers are described by industry. Names and dates are on LinkedIn.</p>
+    </section>
+    <section>
+      <h2>Selected work</h2>
+      <ul>{work.map(([t, d, h]) => <li><h3><a href={h}>{t}</a></h3><p>{d}</p></li>)}</ul>
+    </section>
+    <section>
+      <h2>Skills</h2>
+      <ul>{skills.map(([k, v]) => <li><h3>{k}</h3><p>{v}</p></li>)}</ul>
+    </section>
+    <section>
+      <h2>Education</h2>
+      <ul>{credentials.map((c) => <li><h3>{c.name}</h3><p>{c.detail}</p></li>)}</ul>
+    </section>
+  </article>
+</Base>

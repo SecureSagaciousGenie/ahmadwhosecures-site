@@ -37,4 +37,4 @@ The scripts are versioned, log every action and are safe to run twice. They:
 
 The more sensitive the role, the tighter the rules. Location rules suit people who work from one place. People who travel get locked out by a country list, so for them I rely on a compliant device, MFA and sign-in risk.
 
-New rules run in report mode first, and the log shows who they would have blocked. There's a [sign-in example](/#signin) on the home page where you can try different combinations.
+New rules run in report mode first, and the log shows who they would have blocked. There's a [sign-in example](/samples/sign-in/) where you can try different combinations.

@@ -1,0 +1,9 @@
+---
+// Author: Ahmad Shaukat
+// Shows the portrait when public/me/portrait.webp exists, and nothing at all when it does not.
+import fs from 'node:fs';
+import { site } from '../site.config';
+const ready = fs.existsSync('public/me/portrait.webp');
+---
+
+{ready && <img class="portrait" src="/me/portrait.webp" alt={`Portrait of ${site.name}`} width="800" height="800" loading="lazy" />}

@@ -1,0 +1,25 @@
+---
+// Author: Ahmad Shaukat
+import Base from '../../layouts/Base.astro';
+
+const items = [
+  ['/check/', 'Audit check', 'Eight questions an auditor is likely to ask, with what to fix first.'],
+  ['/frameworks/', 'Audit crosswalk', 'Eight controls mapped to ISO/IEC 27001, SOC 1, SOC 2, PCI DSS, NIST SP 800-171 and the AI standards, with a spreadsheet.'],
+  ['/samples/identity/', 'Access for people and AI agents', 'A sample access model with policies, a review and a log to download.'],
+  ['/samples/sign-in/', 'Would this sign-in get through?', 'Change the person, the place or the device and see which policy decides.'],
+  ['/tools/windows/', 'Win11-Security-Optimizer', 'My open-source Windows 11 tool. It checks the security settings and can undo every change it makes.'],
+];
+---
+
+<Base title="Tools" description="Free security tools and samples: an audit check, a control crosswalk, a sample access model and an open-source Windows 11 hardening tool.">
+  <div class="container">
+    <header class="phead phead-case">
+      <div>
+        <h1>Tools</h1>
+        <p class="lede">Free to use and take apart. You don't need to sign up or leave an email address.</p>
+      </div>
+      <img src="/art/tool.svg" alt="Linocut of a hand turning back the hands of a clock along a red arrow" width="400" height="400" />
+    </header>
+    <ul class="tries">{items.map(([h, t, d]) => <li><a href={h}><h2 set:html={t.replace('sign-in', '<span class="nb">sign-in</span>')} /><p>{d}</p></a></li>)}</ul>
+  </div>
+</Base>

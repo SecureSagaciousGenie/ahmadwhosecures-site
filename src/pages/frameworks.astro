@@ -2,6 +2,7 @@
 // Author: Ahmad Shaukat
 import Base from '../layouts/Base.astro';
 import Crosswalk from '../components/Crosswalk.astro';
+import EvidenceTrail from '../components/EvidenceTrail.astro';
 import { audits } from '../lib/crosswalk';
 ---
 
@@ -17,7 +18,7 @@ import { audits } from '../lib/crosswalk';
           ISO/IEC 27001, SOC 1, SOC 2, PCI DSS, NIST SP 800-171 and the AI standards overlap a lot. This page takes eight
           common controls and shows where each one fits, what to watch for and what evidence to keep.
         </p>
-        <p class="go"><a href="/samples/crosswalk/control-crosswalk.csv" download>Download the crosswalk</a></p>
+        <p class="go"><a href="/samples/crosswalk/control-crosswalk.csv" download>Download the crosswalk</a> <a href="/check/">Take the audit check</a></p>
       </div>
       <img src="/art/keyring.svg" alt="Linocut of a large old key on a ring with paper tags, one of them red" width="400" height="400" />
     </header>
@@ -30,6 +31,15 @@ import { audits } from '../lib/crosswalk';
     <section class="split split-top">
       <h2 class="sec-t">What each audit is</h2>
       <ul class="rows">{audits.map(([, n, t]) => <li><h3>{n}</h3><p>{t}</p></li>)}</ul>
+    </section>
+
+    <section class="split split-top" aria-labelledby="trace-title">
+      <div>
+        <h2 class="sec-t" id="trace-title">From requirement to evidence</h2>
+        <p>An assessor will ask how you know that a control works. For each requirement I record the control, how it was built and which files prove it.</p>
+        <p class="go"><a href="/samples/identity/">Open a sample evidence pack</a></p>
+      </div>
+      <EvidenceTrail />
     </section>
 
     <section class="split split-top">

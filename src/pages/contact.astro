@@ -9,12 +9,20 @@ import { site } from '../site.config';
     <header class="phead phead-case">
       <div>
         <h1>Contact</h1>
-        <p class="lede">I work remotely with US clients. It helps if you say which audit or project your message is about.</p>
+        <p class="lede">I work remotely with US clients. LinkedIn is the quickest way to reach me.</p>
       </div>
       <img src="/art/migration.svg" alt="Linocut of a goose in flight carrying a red envelope in its beak" width="400" height="400" />
     </header>
-    <ul class="reach">
-      <li><a href={site.linkedin} rel="me noopener">LinkedIn</a><p>The quickest way to reach me.</p></li>
+    <section class="split split-top">
+      <h2 class="sec-t">What to send</h2>
+      <ul class="rows">
+        <li><h3><a href="/audits/">You have an audit coming</a></h3><p>The name of the audit, the date and your result from the <a href="/check/">audit check</a>.</p></li>
+        <li><h3><a href="/msps/">You run an MSP</a></h3><p>One client problem you'd like off your team's desk.</p></li>
+        <li><h3><a href="/hiring/">You're hiring</a></h3><p>The role, and the problem you'd want solved in the first three months.</p></li>
+      </ul>
+    </section>
+    <ul class="reach split-top">
+      <li><a href={site.linkedin} rel="me noopener">LinkedIn</a><p>For work, audits and roles.</p></li>
       <li><a href={site.github} rel="me noopener">GitHub</a><p>Issues and pull requests on my open-source tools.</p></li>
       {site.email && <li><a href={`mailto:${site.email}`}>Email</a><p>For longer messages.</p></li>}
       <li><a href="/.well-known/security.txt">security.txt</a><p>To report a security issue with this site or my tools.</p></li>

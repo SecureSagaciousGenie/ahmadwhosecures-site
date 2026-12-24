@@ -1,0 +1,66 @@
+---
+// Author: Ahmad Shaukat
+import Base from '../layouts/Base.astro';
+import Call from '../components/Call.astro';
+
+const steps = [
+  ['Scope', 'We agree which systems, people and locations the audit covers. A smaller scope costs less, so I settle this before anything gets built.'],
+  ['Gaps', 'I go through eight areas with you and ask to see the evidence for each one. You get a list in order, with an owner and a date on every item.'],
+  ['Fixes', 'We work down the list. New rules run in report-only mode first where the system allows it, so people can keep working.'],
+  ['Evidence', 'Each requirement gets a folder with the setting, the export and the record that proves it.'],
+  ['The audit', 'I can join the calls and answer the technical questions.'],
+];
+const end = [
+  'a scope statement, including what is outside the audit',
+  'a gap list with owners and dates',
+  'an evidence folder for each requirement',
+  'a supplier list that shows who is responsible for what',
+  'one list of exceptions, each with an end date',
+];
+const see = [
+  ['/work/security-program/', 'Building a CMMC and NIST SP 800-171 program', 'How I set the scope, write the plan and collect the evidence.'],
+  ['/samples/identity/', 'A sample evidence pack', 'Policies, an access review and a log, with invented data. You can download the files.'],
+  ['/frameworks/', 'Audit crosswalk', 'Eight controls mapped to each audit.'],
+  ['/work/email-security/', 'Email security, inbound and outbound', 'The rules, who they apply to and what to show an auditor.'],
+];
+const questions = [
+  ['Can you certify us?', 'No. A CPA firm issues a SOC report, a certification body issues an ISO certificate and a C3PAO carries out a CMMC Level 2 certification assessment. I help you get ready for them.'],
+  ['We already have an IT provider. Is that a problem?', 'No, it helps. They keep running the systems. I work out what the audit needs from them and what they should hand over as evidence.'],
+  ['Do you need access to our systems?', 'Read-only access is enough to find the gaps. For anything more I would ask for a named account with MFA and an end date.'],
+  ['What should I send you first?', "The name of the audit, the date you've been given and your result from the audit check."],
+];
+---
+
+<Base title="I have an audit coming" description="How I work through an ISO 27001, SOC 2, PCI DSS or CMMC audit with a small company: scope, gaps, fixes and evidence.">
+  <div class="container">
+    <header class="phead phead-case">
+      <div>
+        <h1>You have an audit coming</h1>
+        <p class="lede">A customer, a prime contractor or an insurer wants ISO 27001, SOC 2, PCI DSS or CMMC, and nobody in the company does security full time. This is how I'd work through it with you.</p>
+        <p class="go"><a class="btn" href="/check/">Take the audit check</a></p>
+      </div>
+      <img src="/art/scales.svg" alt="Linocut of a balance scale weighing a brain against a stack of books" width="400" height="400" />
+    </header>
+
+    <section class="split split-top">
+      <h2 class="sec-t">How it goes</h2>
+      <ol class="rows rows-n">{steps.map(([k, v]) => <li><h3>{k}</h3><p>{v}</p></li>)}</ol>
+    </section>
+
+    <section class="split split-top">
+      <h2 class="sec-t">What you'd have at the end</h2>
+      <div class="prose"><ul>{end.map((e) => <li>{e}</li>)}</ul></div>
+    </section>
+
+    <section class="split split-top">
+      <h2 class="sec-t">See the work first</h2>
+      <ul class="rows">{see.map(([h, t, d]) => <li><h3><a href={h}>{t}</a></h3><p>{d}</p></li>)}</ul>
+    </section>
+
+    <section class="split split-top">
+      <h2 class="sec-t">Common questions</h2>
+      <div class="qa">{questions.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
+    </section>
+  </div>
+  <Call text="Send the name of the audit and the date you've been given. That's enough to start." />
+</Base>
