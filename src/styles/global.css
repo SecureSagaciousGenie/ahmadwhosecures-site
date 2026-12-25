@@ -58,22 +58,21 @@ kbd { font: 500 0.75em var(--mono); }
 .find:hover { border-color: var(--line); }
 .find svg { display: none; fill: none; stroke: currentColor; stroke-width: 2.6; }
 
-/* Hero */
-.hero { position: relative; overflow: hidden; container-type: inline-size; }
-.hero-art { position: relative; width: 105%; margin-left: -2.1%; margin-bottom: -2.9%; aspect-ratio: 4364 / 2456; }
+/* Hero. The picture is sized to the window, so the lamp, the boat and the sea fit the first screen.
+   --s is the height left under the header, --w the width of the picture and --u the unit for the text. */
+.hero { --s: max(26rem, 100svh - 5.5rem); --w: 100%; --u: min(1vw, var(--s) * 0.0184, 1.4rem); position: relative; overflow: hidden; container-type: inline-size; }
+.hero-art { position: relative; width: calc(var(--w) * 1.05); margin-left: calc((100% - var(--w)) / 2 - var(--w) * 0.021); margin-bottom: calc(var(--w) * -0.029); aspect-ratio: 4364 / 2456; }
 .hero-art img { position: absolute; inset: 0; width: 100%; height: 100%; }
-.hero-copy { position: absolute; z-index: 2; left: var(--edge); top: clamp(0.5rem, 2.2cqw, 3.5rem); }
-.hero-name { font-weight: 700; font-size: min(7cqw, 9.8rem); line-height: 1.02; letter-spacing: -0.04em; }
-.hero-role { margin-top: 1.1cqw; font: 600 clamp(1rem, 1.25cqw, 1.5rem)/1.3 var(--text); color: var(--soft); }
+.hero-copy { position: absolute; z-index: 2; left: var(--edge); top: clamp(0.5rem, 2.2 * var(--u), 3.5rem); }
+.hero-name { font-weight: 700; font-size: calc(7 * var(--u)); line-height: 1.02; letter-spacing: -0.04em; }
+.hero-role { margin-top: calc(1.1 * var(--u)); font: 600 clamp(1rem, 1.25 * var(--u), 1.5rem)/1.3 var(--text); color: var(--soft); }
 .hero-role a { display: inline-block; margin-left: 0.7em; color: var(--ink); }
-.hero-lead { margin-top: 1.1cqw; width: min(31cqw, 40rem); font: 500 clamp(1.15rem, 1.85cqw, 2.3rem)/1.38 var(--slab); letter-spacing: -0.02em; }
-.hero-go { margin-top: 1.7cqw; }
-/* On an ultra-wide screen the picture keeps the height of the window, and the sea runs on to both sides. */
-@media (min-aspect-ratio: 23/10) and (min-width: 62rem) {
-  main { overflow-x: clip; }
-  .hero { width: min(100%, (100svh - 5.5rem) * 1.8); margin-inline: auto; overflow: visible; }
+.hero-lead { margin-top: calc(1.1 * var(--u)); width: min(max(31 * var(--u), 19.3rem), 40rem); font: 500 clamp(1.15rem, 1.85 * var(--u), 2.3rem)/1.38 var(--slab); letter-spacing: -0.02em; }
+.hero-go { margin-top: calc(1.7 * var(--u)); }
+/* When the window is wider than the picture, the sea runs on to both sides. */
+@media (min-aspect-ratio: 16/10) and (min-width: 62rem) {
+  .hero { --w: min(100%, var(--s) * 1.8); }
   .hero-art::after { content: ''; position: absolute; top: 0; left: -80.2%; width: 260.08%; height: 100%; background: url('/art/hero-wide.svg') 0 0 / 100% 100% no-repeat; }
-  .hero-copy { left: max(3.4cqw, var(--edge) - (100vw - 100cqw) / 2); }
 }
 @media (prefers-reduced-motion: no-preference) {
   .hero-beam { animation: beam 1.5s var(--ease-io) 0.35s both; }
