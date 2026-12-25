@@ -435,12 +435,14 @@ kbd { font: 500 0.75em var(--mono); }
 .call h2 { font-size: clamp(2.1rem, 4.6vw, 4.8rem); line-height: 1.1; max-width: 14ch; }
 .call p { margin-top: 1.5rem; max-width: 42rem; font-size: 1.2rem; }
 .call img { width: min(100%, 29rem); justify-self: center; align-self: end; }
+.call > .call-g > img { margin-bottom: 1.5rem; }
 .call { position: relative; overflow: clip; }
 .call-g > div { position: relative; z-index: 1; }
 .call .call-face { position: relative; width: min(100%, 31.5rem); max-width: none; margin: 0; justify-self: center; align-self: end; }
 .call-face::before { content: ''; position: absolute; left: 47%; top: 42%; width: 164%; aspect-ratio: 1; translate: -50% -50%; background: radial-gradient(circle closest-side, rgb(240 246 255) 0, rgb(190 213 252 / 0.94) 22%, rgb(108 156 234 / 0.6) 46%, rgb(48 96 178 / 0.28) 72%, transparent); }
 .call .call-face img { position: relative; display: block; width: 100%; }
-.call + .ftr { border-top: 1px solid #2c456b; }
+/* The portrait stands behind this line */
+main:has(.call) + .ftr { border-top: 2px solid var(--line); }
 .ftr { background: var(--ink); color: var(--paper); padding: clamp(2.5rem, 5vw, 5rem) var(--edge) 2rem; display: grid; grid-template-columns: auto 1fr auto auto; gap: 2rem clamp(2rem, 5vw, 6rem); }
 main:not(:has(.call)) + .ftr { margin-top: clamp(5rem, 9vw, 9rem); }
 .ftr-mark { width: 7rem; height: auto; }

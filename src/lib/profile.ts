@@ -50,7 +50,7 @@ export const credentials = [
 
 export const skills = [
   ['Leadership', 'Incident calls, board reporting, recovery drills, service levels'],
-  ['Compliance', 'CMMC, NIST SP 800-171 Rev 2 and Rev 3, DFARS 252.204-7012, ISO/IEC 27001:2022, ISO 19011 internal audit, mapped to SOC 1, SOC 2 and PCI DSS'],
+  ['Compliance', 'CMMC, NIST SP 800-171 Rev 2 and 3, DFARS 252.204-7012, ISO/IEC 27001:2022, ISO 19011 internal audit. Controls mapped to SOC 1, SOC 2 and PCI DSS'],
   ['AI security', 'Prompt and data controls for AI assistants, agent permissions, usage policy, mapped to ISO/IEC 42001, the NIST AI RMF and the OWASP list'],
   ['Email security', 'Sender checks, impersonation rules, encryption, forwarding limits'],
   ['Identity', 'Access policy, phishing-resistant sign-in, privileged access'],
