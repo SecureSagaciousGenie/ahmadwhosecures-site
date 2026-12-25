@@ -15,8 +15,8 @@ import { byNewest } from '../lib/sort';
 import { site } from '../site.config';
 
 const work = await getCollection('work');
-// A case with a `home` block gets its short version, with its figure, under the table.
-const real = work.find((e) => e.data.home);
+// Cases with a `home` block get their short version under the table, next to a picture.
+const featured = work.filter((e) => e.data.home).sort((a, b) => a.data.order - b.data.order);
 const writing = (await getCollection('writing', ({ data }) => !data.draft)).sort(byNewest);
 const tag = (id: string, title: string, note: string) => {
   const entry = work.find((e) => e.id === id)!;
@@ -58,16 +58,18 @@ const tags = [
     </div>
   </section>
 
-  {real && (
-    <section class="sec container case-real" aria-labelledby="real-title">
+  {featured.map(({ id, body, data: { home } }) => (
+    <section class="sec container case-real" aria-labelledby={`${id}-title`}>
       <div>
-        <h2 class="sec-t" id="real-title">{real.data.home!.title}</h2>
-        <div class="prose">{real.data.home!.text.map((p) => <p>{p}</p>)}</div>
-        <p class="go"><a href={`/work/${real.id}/`}>{real.data.home!.link}</a></p>
+        <h2 class="sec-t" id={`${id}-title`}>{home!.title}</h2>
+        <div class="prose">{home!.text.map((p) => <p>{p}</p>)}</div>
+        <p class="go"><a href={`/work/${id}/`}>{home!.link}</a></p>
       </div>
-      <Fragment set:html={real.body?.match(/<figure[\s\S]*?<\/figure>/)?.[0] ?? ''} />
+      {home!.art
+        ? <figure class="plate"><img src={`/art/${home!.art}.svg`} alt={home!.alt} width="1314" height="840" loading="lazy" />{home!.caption && <figcaption>{home!.caption}</figcaption>}</figure>
+        : <Fragment set:html={body?.match(/<figure[\s\S]*?<\/figure>/)?.[0] ?? ''} />}
     </section>
-  )}
+  ))}
 
   <section class="sec container" aria-labelledby="work-title">
     <h2 class="sec-t" id="work-title">What I've engineered</h2>

@@ -5,11 +5,11 @@ import Call from '../components/Call.astro';
 import Portrait from '../components/Portrait.astro';
 import { getCollection } from 'astro:content';
 
-// A case with a short version for the home page leads the list here as well.
-const real = (await getCollection('work')).find((e) => e.data.home);
+// Cases with a short version on the home page lead the list here as well.
+const featured = (await getCollection('work')).filter((e) => e.data.home).sort((a, b) => a.data.order - b.data.order);
 
 const worked = [
-  ...(real ? [[`/work/${real.id}/`, real.data.kind, real.data.claim]] : []),
+  ...featured.map((e) => [`/work/${e.id}/`, e.data.kind, e.data.claim]),
   ['/work/security-program/', 'Compliance program', 'CMMC, NIST SP 800-171 and ISO/IEC 27001 from one set of evidence.'],
   ['/work/mail-migration/', 'Cloud suite migration', 'Mail, files and identity, with new access policies on the other side.'],
   ['/work/ai-assistant-data-controls/', 'AI assistant controls', 'Data rules on prompts, approved tools and limits on who builds agents.'],
@@ -50,7 +50,8 @@ const plan = [
       <div class="prose">
         <p>I write things down. For each decision I note why it was made and what the other options were, so the next person doesn't have to guess.</p>
         <p>I prefer changes that can be undone, and I plan the way back before I start.</p>
-        <p>My degree is in network security, and I came to security through networks, DevOps and a SOC.</p>
+        <p>I've also run the room. For two years I led the top-priority incident calls for three US credit unions, reported to their IT directors and sat in their board meetings.</p>
+        <p>My degree is in network security, and I came to security through networks, a managed service provider and DevOps.</p>
       </div>
     </section>
   </div>

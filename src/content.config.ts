@@ -20,8 +20,10 @@ const work = defineCollection({
     // Things I engineered for this piece of work, shown as tags. `frameworks` only feeds the search.
     built: z.array(z.string()).min(3),
     frameworks: z.array(z.string()),
-    // Optional short version for the home page. The first figure in the text is shown next to it.
-    home: z.object({ title: z.string(), text: z.array(z.string()).min(1), link: z.string() }).optional(),
+    // Optional short version for the home page, shown next to its own picture or the first figure in the text.
+    home: z
+      .object({ title: z.string(), text: z.array(z.string()).min(1), link: z.string(), art: z.string().optional(), alt: z.string().default(''), caption: z.string().optional() })
+      .optional(),
     order: z.number(),
     related: z.array(z.string()).default([]),
   }),

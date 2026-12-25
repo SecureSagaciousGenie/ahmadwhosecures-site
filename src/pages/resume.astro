@@ -6,6 +6,7 @@ import { experience, credentials, skills } from '../lib/profile';
 import { site } from '../site.config';
 
 const work = [
+  ['Incident command', 'Top-priority calls for three US credit unions, with four teams and field technicians.', '/work/incident-command/'],
   ['Compliance program', 'Scope, security plan and evidence for CMMC, NIST SP 800-171 and ISO/IEC 27001.', '/work/security-program/'],
   ['Cloud suite migration', 'Mail, files and identity moved in phases, with new access policies.', '/work/mail-migration/'],
   ['AI assistant controls', 'Data rules on prompts, an approved tool list and limits on who can build agents.', '/work/ai-assistant-data-controls/'],
@@ -29,11 +30,11 @@ const short = (u: string) => u.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/,
     </header>
     <section>
       <h2>Summary</h2>
-      <p>Security engineer working across compliance, identity, endpoints, detection, forensics and cloud. I build the controls, write down how they work and keep the evidence an assessor asks for. My recent work is in AI security: data rules for AI assistants, permissions for agents and approval steps in the SOC.</p>
+      <p>Security engineer working across compliance, identity, endpoints, detection, forensics and cloud. I build the controls, write down how they work and keep the evidence an assessor asks for. My recent work is in AI security: data rules for AI assistants, permissions for agents and approval steps in the SOC. Earlier I ran top-priority incidents for three US credit unions and sat in their board meetings.</p>
     </section>
     <section>
       <h2>Experience</h2>
-      <ul>{experience.map((e) => <li><h3>{e.role}</h3><p><b>{e.setting}</b></p><p>{e.work}</p></li>)}</ul>
+      <ul>{experience.map((e) => <li><h3>{e.role}</h3><p><b>{e.setting}</b></p><p>{e.work}</p>{e.points && <ul>{e.points.map((x) => <li>{x}</li>)}</ul>}</li>)}</ul>
       <p class="fine">Employers are described by industry. Names and dates are on LinkedIn.</p>
     </section>
     <section>

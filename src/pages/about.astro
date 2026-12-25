@@ -32,7 +32,7 @@ const beliefs = [
       <div><h2 class="sec-t">The short version</h2><Portrait /></div>
       <div class="prose">
         <p>My first jobs were in network engineering, in carrier and data center environments. You learn to plan the way back before you type anything there, because one wrong command can take other people offline.</p>
-        <p>Then I moved to DevOps and built servers from code. After that I worked with a SOC, on detection and response for financial firms, where the first ten minutes of most alerts look the same.</p>
+        <p>Then I spent two years as the service lead for three US credit unions at a managed service provider. I sat in their board meetings, worked their security alerts and <a href="/work/incident-command/">ran the call when something big went down</a>. After that I moved to DevOps and built servers from code.</p>
         <p>Now I run security engineering for a supplier in the US defense sector. The job covers compliance, identity, endpoints, detection, forensics and cloud, and lately a lot of AI.</p>
         <p>Outside work I do independent security research as {site.handle} and maintain <a href="/tools/windows/">an open-source hardening tool</a>. From 2027 I plan to offer part-time advisory work to small businesses that have an audit coming up.</p>
       </div>
@@ -47,7 +47,7 @@ const beliefs = [
       <h2 class="sec-t">Experience</h2>
       <div>
         <ol class="rows">
-          {experience.map((e) => <li><h3>{e.role}</h3><p class="rows-k">{e.setting}</p><p>{e.work}</p></li>)}
+          {experience.map((e) => <li><h3>{e.role}</h3><p class="rows-k">{e.setting}</p><p>{e.work} {e.href && <a href={e.href}>{e.link}</a>}</p></li>)}
         </ol>
         <p class="fine">Employers are described by industry. Dates and detail are on <a href={site.linkedin} rel="me noopener">LinkedIn</a>.</p>
       </div>

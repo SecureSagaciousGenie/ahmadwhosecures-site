@@ -6,14 +6,14 @@ import { getCollection } from 'astro:content';
 import { lower } from '../lib/text';
 import { site } from '../site.config';
 
-// If a case study tells this story for real, the first two answers link to it.
-const real = (await getCollection('work')).find((e) => e.data.home);
+// If a forensics case tells this story for real, the first two answers link to it.
+const real = (await getCollection('work')).find((e) => e.data.kind === 'Forensics');
 const proof = (label: string, href: string, other: string) => (real ? { href: `/work/${real.id}/`, link: label } : { href, link: other });
 
 const seats = [
   { id: 'ceo', short: 'CEO', q: 'Are they in?', a: "I don't know yet, and I'd say so. I copy the evidence before anyone touches the server, then I check every successful sign-in against those two addresses. You get an answer you can repeat to the board, and what it rests on.", ...proof('See how I found out', '/work/detection-response/', "See the tools I'd use") },
   { id: 'cfo', short: 'CFO', q: 'What is this going to cost?', a: "First I list what was on that server: salaries, bank details, tax forms. That list decides most of the cost. The fix can be cheap. Taking a server off the public internet doesn't need a budget.", ...proof('See what was wrong on a real one', '/audits/#cost', 'See what else drives cost') },
-  { id: 'coo', short: 'COO', q: 'Do we have to stop working?', a: 'Usually not everyone. Once I have a copy of the evidence I cut the outside connection, and the office side keeps running while I look. If a team does have to stop, they hear it from me, with a reason and a time.', href: '/hiring/', link: 'See how I work with teams' },
+  { id: 'coo', short: 'COO', q: 'Do we have to stop working?', a: 'Usually not everyone. Once I have a copy of the evidence I cut the outside connection, and the office side keeps running while I look. If a team does have to stop, they hear it from me, with a reason and a time.', href: '/work/incident-command/', link: 'See how I ran those calls' },
   { id: 'it', short: 'IT manager', q: 'What do I switch off first?', a: 'Nothing, until I have a copy of the evidence. After that, remote access comes off the internet, old accounts get closed and repeated wrong passwords lock the account.', href: '/writing/two-tool-triage-workflow/', link: 'See what I copy, and in what order' },
   { id: 'sales', short: 'Head of sales', q: 'What do I tell the customer?', a: "What we know, what we don't know yet and when they'll hear from us again. I'd write it with you. Every line has to match the evidence, because the customer may ask to see it.", href: '/audits/', link: 'See what customers ask for' },
 ];
