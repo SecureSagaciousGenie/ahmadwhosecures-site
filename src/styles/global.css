@@ -65,13 +65,16 @@ kbd { font: 500 0.75em var(--mono); }
 .hero-art img { position: absolute; inset: 0; width: 100%; height: 100%; }
 .hero-copy { position: absolute; z-index: 2; left: var(--edge); top: clamp(0.5rem, 2.2 * var(--u), 3.5rem); }
 .hero-name { font-weight: 700; font-size: calc(7 * var(--u)); line-height: 1.02; letter-spacing: -0.04em; }
-.hero-role { margin-top: calc(1.1 * var(--u)); font: 600 clamp(1rem, 1.25 * var(--u), 1.5rem)/1.3 var(--text); color: var(--soft); }
+.hero-lead { margin-top: calc(1.2 * var(--u)); font: 500 clamp(1.3rem, 2.25 * var(--u), 2.7rem)/1.34 var(--slab); letter-spacing: -0.02em; }
+.hero-lead span { display: block; white-space: nowrap; }
+.hero-role { margin-top: calc(1.25 * var(--u)); font: 600 clamp(1rem, 1.15 * var(--u), 1.4rem)/1.3 var(--text); color: var(--soft); }
 .hero-role a { display: inline-block; margin-left: 0.7em; color: var(--ink); }
-.hero-lead { margin-top: calc(1.1 * var(--u)); width: min(max(31 * var(--u), 19.3rem), 40rem); font: 500 clamp(1.15rem, 1.85 * var(--u), 2.3rem)/1.38 var(--slab); letter-spacing: -0.02em; }
 .hero-go { margin-top: calc(1.7 * var(--u)); }
 /* When the window is wider than the picture, the sea runs on to both sides. */
 @media (min-aspect-ratio: 16/10) and (min-width: 62rem) {
   .hero { --w: min(100%, var(--s) * 1.8); }
+  /* The text keeps to the page margin, so the picture moves right until the beam clears it. */
+  .hero-art { margin-left: calc((100% - var(--w)) / 2 - var(--w) * 0.021 + clamp(0px, var(--edge) - (100% - var(--w)) / 2, var(--w) * 0.1)); }
   .hero-art::after { content: ''; position: absolute; top: 0; left: -80.2%; width: 260.08%; height: 100%; background: url('/art/hero-wide.svg') 0 0 / 100% 100% no-repeat; }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -502,9 +505,9 @@ main:not(:has(.call)) + .ftr { margin-top: clamp(5rem, 9vw, 9rem); }
   .find kbd { display: none; }
   .ftr { grid-template-columns: auto 1fr; }
 }
-/* On a tablet the picture starts lower, so the opening line clears the beam. */
-@media (min-width: 47.01rem) and (max-width: 63.9rem) {
-  .hero-art { margin-top: 10cqw; }
+/* On a tablet the picture starts lower, so the text clears the beam. */
+@media (min-width: 47.01rem) and (max-width: 78rem) {
+  .hero-art { margin-top: calc(11rem - 9cqw); }
 }
 /* Tags hang two to a rail on a tablet and one below the other on a phone. */
 @media (max-width: 62rem) {
@@ -534,7 +537,9 @@ main:not(:has(.call)) + .ftr { margin-top: clamp(5rem, 9vw, 9rem); }
   .find kbd { display: none; }
   .hero-copy { position: relative; left: 0; top: 0; padding: 1.2rem var(--pad) 0; }
   .hero-name { font-size: 13.1cqw; }
-  .hero-lead { width: auto; margin-top: 1rem; font-size: 1.2rem; }
+  .hero-lead { margin-top: 0.9rem; font-size: 5.6cqw; }
+  .hero-lead span { white-space: normal; text-wrap: balance; }
+  .hero-role { margin-top: 0.9rem; }
   .hero-role a { margin: 0.35rem 0 0; }
   .hero-go { margin-top: 1.1rem; }
   .hero-art { width: 178%; margin-left: -73.3%; margin-top: 0.5rem; margin-bottom: -5%; }

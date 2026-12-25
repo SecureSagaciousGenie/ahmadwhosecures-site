@@ -29,7 +29,7 @@ const names: Record<string, string> = Object.fromEntries(seats.map((s) => [s.id,
       {seats.map((s, i) => (
         <label class={`seat seat-${s.id}`}><input type="radio" name="seat" id={`seat-${s.id}`} value={s.id} checked={i === 0} /><span>{s.short}</span></label>
       ))}
-      <label class="seat seat-me"><input type="radio" name="seat" id="seat-me" value="me" /><span>This chair</span></label>
+      <label class="seat seat-me"><input type="radio" name="seat" id="seat-me" value="me" /><span>Empty chair</span></label>
     </div>
   </fieldset>
   <div class="tbl-say" aria-live="polite">
