@@ -102,10 +102,17 @@ kbd { font: 500 0.75em var(--mono); }
 /* The room: the sea in the picture above runs into this block */
 .room { position: relative; z-index: 1; background: var(--ink); color: var(--paper); padding-block: clamp(2.5rem, 4.5vw, 4.5rem) clamp(4rem, 7vw, 7rem); }
 .room::before { content: ''; position: absolute; inset: auto 0 calc(100% - 1px); height: clamp(1rem, 1.7vw, 2rem); background: url('/art/swell.svg') 0 0 / clamp(30rem, 52vw, 60rem) 100% repeat-x; }
-.room-head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); gap: 1rem clamp(2rem, 5vw, 5rem); align-items: end; }
-.room-head p { font-size: 1.15rem; max-width: 38rem; }
-.tbl { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); gap: 2rem clamp(2rem, 5vw, 5rem); align-items: center; margin-top: clamp(1.2rem, 2vw, 2rem); }
-.tbl-pic { justify-self: center; width: min(100%, max(34rem, calc((100svh - 13rem) * 1.12))); padding-block: 2.4rem 2.6rem; }
+.room-head p { margin-top: 1rem; font-size: 1.15rem; max-width: 38rem; }
+.tbl-pic { justify-self: center; width: min(100%, 36rem); margin-inline: auto; padding-block: 3.4rem 5rem; }
+/* The table and the answer share one screen: the picture takes the height of the window. */
+@media (min-width: 62.01rem) {
+  .room { padding-top: clamp(2rem, 3.4vw, 3.5rem); scroll-margin-top: -2rem; }
+  .room > .container { display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 7fr) minmax(0, 6fr); column-gap: clamp(2rem, 5vw, 5rem); }
+  .room-head { grid-area: 1 / 2; }
+  .tbl { display: contents; }
+  .tbl-pic { grid-area: 1 / 1 / 3 / 2; align-self: start; padding-top: 2.4rem; width: min(100%, max(32rem, calc((100svh - 13.2rem) * 1.17))); }
+  .tbl-say { grid-area: 2 / 2; margin-top: clamp(1.4rem, 3.6svh, 3rem); border-top: 1px solid #34507a; padding-top: clamp(1.4rem, 3.6svh, 3rem); }
+}
 .tbl-box { position: relative; --sx: 22.7%; --sy: 20%; transition: --sx 0.7s var(--ease-io), --sy 0.7s var(--ease-io); }
 .tbl-box > img { width: 100%; }
 /* The light falls on whoever is speaking. The empty chair stays lit. */
@@ -479,7 +486,7 @@ main:not(:has(.call)) + .ftr { margin-top: clamp(5rem, 9vw, 9rem); }
 .pal-hint { border-top: 1px solid var(--ink); font-size: 0.9rem; }
 
 @media (max-width: 62rem) {
-  .split, .band-head, .room-head, .tbl, .case-real, .sim, .doc { grid-template-columns: minmax(0, 1fr); }
+  .split, .band-head, .case-real, .sim, .doc { grid-template-columns: minmax(0, 1fr); }
   .sim-controls { border-right: 0; border-bottom: var(--rule); }
   .toc { display: none; }
   .cw-list li, .chk { grid-template-columns: minmax(0, 1fr); }
@@ -553,8 +560,7 @@ main:not(:has(.call)) + .ftr { margin-top: clamp(5rem, 9vw, 9rem); }
   .prose table:not(:has(th:nth-child(4))) { display: table; font-size: 0.92rem; }
   .prose table:not(:has(th:nth-child(4))) :is(th, td) { min-width: 0; padding-right: 0.6rem; overflow-wrap: break-word; }
   /* the table: names in three short rows, then the answer straight below */
-  .tbl { gap: 1rem; margin-top: 0.6rem; }
-  .tbl-pic { padding-block: 2.3rem 4.6rem; }
+  .tbl-pic { padding-block: 3rem 5.6rem; }
   .seat span { font-size: 0.85rem; padding: 0.6rem 0.65rem; }
   .seat-me span { top: calc(103% + 2.2rem); }
   .tbl-say { min-height: 24rem; }
