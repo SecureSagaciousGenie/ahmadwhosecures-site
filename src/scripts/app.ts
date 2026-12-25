@@ -65,7 +65,7 @@ function initMorph() {
 
   const schedule = () => {
     window.clearTimeout(timer);
-    // With reduced motion the name still changes, but it cross-fades and nothing slides.
+    // With reduced motion the changing letters fade. Nothing slides.
     const calm = reducedMotion();
     timer = window.setTimeout(
       () => {
@@ -74,8 +74,9 @@ function initMorph() {
             hn.setAttribute('data-fading', '');
             window.setTimeout(() => {
               flip();
-              hn.removeAttribute('data-fading');
-            }, 320);
+              // Two frames, so the new letter widths are in place before anything shows.
+              requestAnimationFrame(() => requestAnimationFrame(() => hn.removeAttribute('data-fading')));
+            }, 340);
           } else flip();
         }
         schedule();

@@ -473,8 +473,10 @@ main:not(:has(.call)) + .ftr { margin-top: clamp(5rem, 9vw, 9rem); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0.01ms !important; transition-delay: 0s !important; animation: none !important; }
-  .hn { transition: opacity 0.3s ease !important; }
-  .hn[data-fading] { opacity: 0; }
+  /* "Ahmad" and the S stay. The letters that change fade out, swap at once and fade in. */
+  .hn-who, .hn-line-2 > :not(:first-child) { transition: opacity 0.3s ease !important; }
+  .fl > span { transition: none !important; }
+  .hn[data-fading] .hn-who, .hn[data-fading] .hn-line-2 > :not(:first-child) { opacity: 0; }
   .hero-beam { animation: beam-fade 1.6s ease 0.4s both !important; }
 }
 @media print {
