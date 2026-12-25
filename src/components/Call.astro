@@ -2,7 +2,7 @@
 // Author: Ahmad Shaukat
 // The closing block: one small thing to send, what happens after it arrives and who will answer.
 import { site } from '../site.config';
-import { face } from '../lib/face';
+import { faceFree } from '../lib/face';
 interface Props { title: string; text: string; portrait?: boolean }
 const { title, text, portrait = true } = Astro.props;
 ---
@@ -15,7 +15,7 @@ const { title, text, portrait = true } = Astro.props;
       <p class="go"><a class="btn" href={site.linkedin} rel="me noopener">Message me on LinkedIn</a></p>
     </div>
     {portrait
-      ? <img class="call-face" src={face.src} alt={`Portrait of ${site.name}`} width={face.width} height={face.height} loading="lazy" />
+      ? <p class="call-face"><img src={faceFree.src} alt={`Portrait of ${site.name}`} width={faceFree.width} height={faceFree.height} loading="lazy" /></p>
       : <img src="/art/chair.svg" alt="" width="1125" height="1298" loading="lazy" />}
   </div>
 </section>

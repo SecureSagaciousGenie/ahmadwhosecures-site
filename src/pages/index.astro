@@ -1,10 +1,12 @@
 ---
 // Author: Ahmad Shaukat
-// The home page in the order a busy reader decides: who this is, what I'd say in the room, proof from a
-// real case, work I have engineered, the questions they will face, three ways to work together, one ask.
+// The home page in the order a busy reader decides: who this is, what I'd say in the room, the job I do now, the
+// jobs before it, work I have engineered, the questions they will face, three ways to work together, one ask.
 import Base from '../layouts/Base.astro';
 import NameMorph from '../components/NameMorph.astro';
 import Table from '../components/Table.astro';
+import DayJob from '../components/DayJob.astro';
+import Earlier from '../components/Earlier.astro';
 import WorkTags from '../components/WorkTags.astro';
 import AuditCheck from '../components/AuditCheck.astro';
 import Doors from '../components/Doors.astro';
@@ -13,7 +15,7 @@ import Call from '../components/Call.astro';
 import { getCollection } from 'astro:content';
 import { byNewest } from '../lib/sort';
 import { site } from '../site.config';
-import { faceSmall } from '../lib/face';
+import { faceBust } from '../lib/face';
 
 const work = await getCollection('work');
 // Cases with a `home` block get their short version under the table, next to a picture.
@@ -41,10 +43,13 @@ const tags = [
       <NameMorph />
       <p class="hero-lead"><span>Ask me if you're secure.</span> <span>I won't say yes until I've checked.</span></p>
       <div class="hero-id">
-        <img src={faceSmall.src} alt={`Portrait of ${site.name}`} width={faceSmall.width} height={faceSmall.height} />
-        <p class="hero-role">{site.role} <a href="/resume/">Read my resume</a></p>
+        <span class="orb"><span><img src={faceBust.src} alt={`Portrait of ${site.name}`} width={faceBust.width} height={faceBust.height} /></span></span>
+        <div>
+          <p class="hero-role">{site.role} <a href="/resume/">Resume</a></p>
+          <p class="hero-what">I run security for a US defense contractor.</p>
+          <p class="hero-go"><a class="btn" href="#table">See how I'd answer</a></p>
+        </div>
       </div>
-      <p class="hero-go"><a class="btn" href="#table">See how I'd answer</a></p>
     </div>
     <div class="hero-art" role="img" aria-label="Linocut of a lighthouse built from stacked files and ledgers, its red beam finding a small boat at sea">
       <img class="hero-beam" src="/art/hero-beam.svg" alt="" width="4364" height="2456" />
@@ -62,6 +67,8 @@ const tags = [
     </div>
   </section>
 
+  <DayJob />
+
   {featured.map(({ id, body, data: { home } }) => (
     <section class="sec container case-real" aria-labelledby={`${id}-title`}>
       <div>
@@ -74,6 +81,8 @@ const tags = [
         : <Fragment set:html={body?.match(/<figure[\s\S]*?<\/figure>/)?.[0] ?? ''} />}
     </section>
   ))}
+
+  <Earlier />
 
   <section class="sec container" aria-labelledby="work-title">
     <h2 class="sec-t" id="work-title">What I've engineered</h2>

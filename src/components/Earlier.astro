@@ -1,0 +1,15 @@
+---
+// Author: Ahmad Shaukat
+// Where I worked before, by kind of organization.
+const places = [
+  ['A Fortune 500 healthcare company', 'Systems support as a third-party contractor. I kept its access and firewall rules in line with HIPAA and PCI DSS.'],
+  ['A global data center operator', 'I worked on the data center floor and helped move it off its legacy switches.'],
+  ['A state forensics lab', 'One troubleshooting project.'],
+];
+---
+
+<section class="container earlier" aria-labelledby="earlier-title">
+  <h2 id="earlier-title">Earlier, in Australia</h2>
+  <ul>{places.map(([k, v]) => <li><h3>{k}</h3><p>{v}</p></li>)}</ul>
+  <p class="earlier-n">I don't name clients on this site. I wouldn't name you either.</p>
+</section>

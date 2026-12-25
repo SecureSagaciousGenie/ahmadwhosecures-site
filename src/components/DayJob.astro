@@ -1,0 +1,24 @@
+---
+// Author: Ahmad Shaukat
+// The day job: what guarding a defense contractor takes, drawn as a star fort with one duty on each bastion.
+// Duties only. How any employer is protected stays off the site.
+const duties = [
+  { name: 'Identity', text: 'Who gets in, from which device and what they can touch. That now includes AI agents.' },
+  { name: 'Detection', text: 'Alerts land in one place and get checked against current threat feeds. I also look for the holes an attacker would use first, and get them closed.' },
+  { name: 'Forensics', text: 'When something looks wrong I save the evidence first. Then I work out what happened and how far it got.' },
+  { name: 'Data', text: 'Rules on email, files and AI assistants, so sensitive information stays where it belongs.' },
+  { name: 'Proof', text: "The security plan and the evidence for CMMC, NIST SP 800-171 and DFARS. If a contract asks for a CMMC status and the company doesn't have it, it can't win that work.", href: '/work/security-program/', link: 'How I set that up' },
+];
+---
+
+<section class="sec container job" aria-labelledby="job-title">
+  <div class="job-a">
+    <h2 class="sec-t" id="job-title">My day job is guarding a US defense contractor</h2>
+    <p>Attackers backed by other governments <a href="https://www.cisa.gov/news-events/news/new-cybersecurity-advisory-protecting-cleared-defense-contractor-networks-against-years-long">go after these companies, large and small</a>. So I work from the plan down to the settings. I write the policy, change the configuration myself and read the alerts that come out of it.</p>
+  </div>
+  <figure class="fort">
+    <img src="/art/fort.svg" alt="Linocut of a five-pointed star fort seen from above, with a moat, one bridge and a red building in the middle. The five points are labeled identity, detection, forensics, data and proof." width="1848" height="1760" loading="lazy" />
+    {duties.map((d, i) => <span class={`fort-${i + 1}`} aria-hidden="true">{d.name}</span>)}
+  </figure>
+  <ol class="job-l">{duties.map((d) => <li><h3>{d.name}</h3><p>{d.text} {d.href && <a href={d.href}>{d.link}</a>}</p></li>)}</ol>
+</section>

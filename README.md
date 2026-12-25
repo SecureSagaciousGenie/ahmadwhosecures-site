@@ -12,7 +12,7 @@ Source for [ahmadwhosecures.is-a.dev](https://ahmadwhosecures.is-a.dev): vendor-
 | `src/content/work/` | Case studies. `built` lists three things I engineered for it, `art` names its illustration and an optional `home` block puts a short version on the home page |
 | `src/content/writing/` | Articles |
 | `src/pages/` | Page templates. `audits`, `msps` and `hiring` are written for one visitor each; `resume` has its own print styles |
-| `src/components/` | Header, footer, case list, evidence trail, sign-in panel, search and the rest. `Table` holds the five leadership questions and my answers, `WorkTags` the tags on the home page |
+| `src/components/` | Header, footer, case list, evidence trail, sign-in panel, search and the rest. `Table` holds the five leadership questions and my answers, `DayJob` the star fort with its five duties, `Earlier` the places before it, `WorkTags` the tags on the home page |
 | `src/lib/signin.ts` | The example sign-in policy set and its evaluation |
 | `src/lib/check.ts` | The audit check: eight questions for each kind of audit, in the order to fix them |
 | `src/lib/profile.ts` | Experience, skills and education for the About and Resume pages |
@@ -23,7 +23,7 @@ Source for [ahmadwhosecures.is-a.dev](https://ahmadwhosecures.is-a.dev): vendor-
 | `src/styles/global.css` | All styling and design tokens |
 | `public/_headers` | Security headers for Cloudflare Pages |
 | `public/.well-known/security.txt` | Security contact (RFC 9116); renew `Expires` before April 2027 |
-| `public/me/` | The portrait without its background, and a small crop for the header. `src/lib/face.ts` names both files |
+| `public/me/` | The portrait in three crops, all without a background. `src/lib/face.ts` names them and `--backlight` in the styles is the light behind them |
 | `public/art/` | Two-ink illustrations and the mark, as SVG. `hero-beam` is separate so it can animate, and `hero-wide` carries the sea on to both sides of an ultra-wide window |
 | `public/diagrams/` | Article diagrams |
 | `public/_redirects` | Old article addresses |
@@ -49,10 +49,10 @@ When the visitor's system asks for reduced motion, nothing slides: the hero name
 
 | Element: | Choice: |
 |---|---|
-| Colour | Navy on white. Red marks the one thing to click or look at, and nothing else. One theme |
+| Colour | Navy on white. Red marks the one thing to click or look at, and nothing else. The only blue is the light behind the portrait. One theme |
 | Type | Libre Baskerville (headlines), Libre Franklin (text), JetBrains Mono (code and file names) |
-| Layout | The home page answers in this order: who I am, what I'd say in the room, what I've engineered, what an auditor will ask, how to work with me |
-| Illustration | Linocut style. Some are generated from my prompts with an image model, the table, the chair and the wide sea are drawn in code; all are traced to vector |
+| Layout | The home page answers in this order: who I am, what I'd say in the room, the job I do now and the ones before it, what I've engineered, what an auditor will ask, how to work with me |
+| Illustration | Linocut style. Some are generated from my prompts with an image model, the table, the chair, the star fort and the wide sea are drawn in code; all are traced to vector |
 | Copy | Plain first-person English. No client names, no employer name and no product names, apart from Windows where the tool or article is about it |
 
 ## How a page is written

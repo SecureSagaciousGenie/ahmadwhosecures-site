@@ -2,13 +2,14 @@
 // Experience, skills and credentials, shared by the About and Resume pages. Only the resume shows the points.
 export const experience: { setting: string; role: string; work: string; points?: string[]; href?: string; link?: string }[] = [
   {
-    setting: 'Defense supplier, United States',
+    setting: 'US defense contractor',
     role: 'Principal Information Security Engineer',
-    work: 'Security and compliance program across CMMC, NIST SP 800-171, DFARS and ISO/IEC 27001:2022, with identity, endpoint, detection, forensics and cloud engineering.',
+    work: 'Run the security program: CMMC, NIST SP 800-171, DFARS and ISO/IEC 27001:2022, with identity, endpoint, detection, forensics and cloud engineering.',
     points: [
       'Write the security plan, the policies and the evidence for assessments, and answer customer security questionnaires.',
       'Engineer the controls behind them: sign-in policies, device rules, email protection and data loss prevention.',
-      'Run detection, forensics and incident response.',
+      'Run detection against current threat feeds, and lead forensics and incident response.',
+      'Find weaknesses, rank them by how an attacker would use them and follow each fix to the end.',
     ],
   },
   {
@@ -32,9 +33,14 @@ export const experience: { setting: string; role: string; work: string; points?:
     link: 'How I ran those calls',
   },
   {
-    setting: 'Network services provider',
+    setting: 'Network and IT services, Australia',
     role: 'Network Engineer',
-    work: 'Network engineering in telecom carrier and data center environments.',
+    work: 'Network engineering and support at carrier and data center sites.',
+    points: [
+      'Supported a Fortune 500 healthcare company as a third-party contractor, and kept its access and firewall rules in line with HIPAA and PCI DSS.',
+      'Worked on the floor for a global data center operator and helped move it off its legacy switches.',
+      'Worked on a troubleshooting project with a state forensics lab.',
+    ],
   },
 ];
 
@@ -43,13 +49,13 @@ export const credentials = [
 ];
 
 export const skills = [
-  ['Leadership', 'Top-priority incident calls, board and client reporting, recovery drills, service levels, field technicians'],
-  ['Compliance', 'CMMC, NIST SP 800-171 Rev 2 and Rev 3, DFARS 252.204-7012, ISO/IEC 27001:2022, ISO 19011 internal audit. Controls mapped to SOC 1, SOC 2 and PCI DSS'],
+  ['Leadership', 'Incident calls, board reporting, recovery drills, service levels'],
+  ['Compliance', 'CMMC, NIST SP 800-171 Rev 2 and Rev 3, DFARS 252.204-7012, ISO/IEC 27001:2022, ISO 19011 internal audit, mapped to SOC 1, SOC 2 and PCI DSS'],
   ['AI security', 'Prompt and data controls for AI assistants, agent permissions, usage policy, mapped to ISO/IEC 42001, the NIST AI RMF and the OWASP list'],
-  ['Email security', 'Sender authentication, impersonation rules, automatic encryption, limits on forwarding'],
-  ['Identity', 'Access policy design, phishing-resistant sign-in, single sign-on, privileged access, device compliance'],
-  ['Detection', 'Log platforms, custom rules mapped to MITRE ATT&CK, case management, AI agents with approval gates'],
+  ['Email security', 'Sender checks, impersonation rules, encryption, forwarding limits'],
+  ['Identity', 'Access policy, phishing-resistant sign-in, privileged access'],
+  ['Detection', 'Log platforms, rules mapped to MITRE ATT&CK, threat feeds, AI triage'],
   ['Forensics', 'Triage collection, timeline analysis, signature scanning, evidence handling'],
   ['Cloud', 'Account separation, federated access, release approval, document pipelines'],
-  ['Endpoint and network', 'Remote management, application control, infrastructure as code, firewalls in validated mode, carrier routing'],
+  ['Endpoint and network', 'Vulnerability management, remote management, application control, infrastructure as code, firewalls in validated mode, carrier routing'],
 ];

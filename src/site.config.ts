@@ -8,7 +8,7 @@ export const site = {
   location: 'Remote, US clients',
   url: 'https://ahmadwhosecures.is-a.dev',
   description:
-    'Ahmad Shaukat is a principal information security engineer. Forensics, compliance programs for CMMC, NIST SP 800-171 and ISO 27001, AI security and detection, with the evidence to back it up.',
+    'Ahmad Shaukat runs security for a US defense contractor. Case studies, tools and articles on forensics, detection, identity, AI security and compliance with CMMC, NIST SP 800-171 and ISO 27001.',
   linkedin: 'https://www.linkedin.com/in/ahmadshkt/',
   github: 'https://github.com/SecureSagaciousGenie',
   source: 'https://github.com/SecureSagaciousGenie/ahmadwhosecures-site',
