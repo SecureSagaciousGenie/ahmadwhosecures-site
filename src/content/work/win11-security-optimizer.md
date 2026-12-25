@@ -1,6 +1,6 @@
 ---
-title: Win11-Security-Optimizer
-claim: An open-source Windows 11 hardening and triage tool that I wrote and maintain. Every change is backed up and can be undone.
+title: A Windows tool I'd give to my family
+claim: Win11-Security-Optimizer is an open-source Windows 11 hardening and triage tool that I wrote and maintain. Every change is backed up and can be undone.
 evidence: Why I built it, what it does, how changes are recorded and undone, and how external tools are checked.
 kind: Open source
 art: tool

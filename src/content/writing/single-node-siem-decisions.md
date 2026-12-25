@@ -1,6 +1,6 @@
 ---
 title: "Building a SIEM on one server: decisions that are hard to change later"
-description: "Sizing, disks, encryption, rollout order, first rules and retention for a single-server log platform."
+description: "Fix the server's address before anything else, because every agent enrolls against it. The other choices I'd make early are disks, encryption and retention."
 date: 2026-10-12
 updated: 2026-12-22
 order: 3

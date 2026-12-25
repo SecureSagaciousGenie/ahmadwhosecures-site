@@ -11,8 +11,8 @@ const writing = (await getCollection('writing', ({ data }) => !data.draft)).sort
 <Base title="Articles" description="Articles on AI security standards, decoys for AI attackers, migration, identity, logging, forensic triage and Windows hardening.">
   <div class="container">
     <header class="phead">
-      <h1>Articles</h1>
-      <p class="lede">Notes from migration, identity, logging and forensics work. Client details are left out.</p>
+      <h1>Notes from the job</h1>
+      <p class="lede">Things I ran into in migration, identity, logging and forensics work, and what I found out. Client details are left out.</p>
     </header>
     <EntryList items={writing} />
   </div>

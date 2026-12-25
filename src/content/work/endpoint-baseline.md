@@ -1,5 +1,5 @@
 ---
-title: Bringing unmanaged laptops under management
+title: When every laptop user is an admin
 claim: Auditing laptops that nobody manages, cleaning them up with scripts and tying access to role, location and device.
 evidence: Read-only audits, clean-up scripts, upgrade readiness and access tiers that run in report mode first.
 kind: Endpoint and identity

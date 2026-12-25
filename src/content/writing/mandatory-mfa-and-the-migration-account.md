@@ -1,6 +1,6 @@
 ---
 title: "When mandatory MFA stops your migration account"
-description: "A migration account can't answer an MFA prompt. How I replaced a tenant's default protections with five access policies and one temporary exclusion."
+description: "The migration account was asked for MFA, and there's nobody at its keyboard to answer. How I got it working with five access policies and one temporary exclusion."
 date: 2026-10-12
 updated: 2026-12-22
 order: 2

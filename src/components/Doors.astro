@@ -2,20 +2,20 @@
 // Author: Ahmad Shaukat
 // Three ways in, so each visitor gets a page written for their situation.
 const doors = [
-  ['/audits/', 'scales', 'I have an audit coming', 'Someone has asked for ISO 27001, SOC 2, PCI DSS or CMMC, and nobody here does security full time.'],
-  ['/msps/', 'detection', 'I run an MSP', 'Clients keep asking for security work that my team has no time for.'],
-  ['/hiring/', 'keyring', "I'm hiring", 'I need a senior security engineer who works remotely.'],
+  ['/audits/', 'scales', 'A customer wants proof', 'They sent a questionnaire, or asked for ISO 27001, SOC 2, PCI DSS or CMMC, and they gave us a date.', 'What to do first'],
+  ['/msps/', 'detection', 'My clients keep asking', 'I run an MSP. The tickets get done, and the security projects wait.', 'Work you can hand over'],
+  ['/hiring/', 'keyring', "We're hiring", 'We need one person who can write the policy and also change the firewall rule.', 'The first 90 days'],
 ];
 ---
 
 <ul class="doors">
-  {doors.map(([href, art, t, d]) => (
+  {doors.map(([href, art, t, d, go]) => (
     <li>
       <a href={href}>
         <img src={`/art/${art}.svg`} alt="" width="400" height="400" loading="lazy" />
         <h3>{t}</h3>
         <p>{d}</p>
-        <span class="door-go">Start here</span>
+        <span class="door-go">{go}</span>
       </a>
     </li>
   ))}

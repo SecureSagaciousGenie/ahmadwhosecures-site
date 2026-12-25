@@ -9,10 +9,10 @@ Source for [ahmadwhosecures.is-a.dev](https://ahmadwhosecures.is-a.dev): vendor-
 | Path: | Holds: |
 |---|---|
 | `src/site.config.ts` | Name, role, links and the optional public email |
-| `src/content/work/` | Case studies; `fresh: true` puts one under Latest work; `art` names its illustration |
+| `src/content/work/` | Case studies; `fresh: true` puts one on the home page; `art` names its illustration |
 | `src/content/writing/` | Articles |
 | `src/pages/` | Page templates. `audits`, `msps` and `hiring` are written for one visitor each; `resume` has its own print styles |
-| `src/components/` | Header, footer, case list, evidence trail, sign-in panel, search and the rest |
+| `src/components/` | Header, footer, case list, evidence trail, sign-in panel, search and the rest. `AskMe` holds the questions visitors should ask me, with where to check each answer |
 | `src/lib/signin.ts` | The example sign-in policy set and its evaluation |
 | `src/lib/check.ts` | The eight audit check questions, in the order to fix them |
 | `src/lib/profile.ts` | Experience, skills and education for the About and Resume pages |
@@ -52,7 +52,17 @@ When the visitor's system asks for reduced motion, nothing slides: the hero name
 | Colour | Two inks on newsprint: black and vermilion. One theme |
 | Type | Hepta Slab (headlines), Libre Franklin (text), JetBrains Mono (code and file names) |
 | Illustration | Linocut style, generated from my prompts with an image model, then traced to vector |
-| Copy | Plain first-person English; a title says what the page is about. No client names, no employer name and no product names, apart from Windows where the tool or article is about it |
+| Copy | Plain first-person English. No client names, no employer name and no product names, apart from Windows where the tool or article is about it |
+
+## How a page is written
+
+1. Open with something that just happened to the reader, or to me. The method comes after.
+2. Say early what I don't know or don't have.
+3. Give the useful part away before asking for anything.
+4. Put a link next to every claim, so it can be checked.
+5. End with one small thing to send, and say what happens after it arrives.
+
+Titles name the problem in the words of the person who has it. The line under the title says what the page covers.
 
 ## Local build
 

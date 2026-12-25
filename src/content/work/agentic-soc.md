@@ -1,5 +1,5 @@
 ---
-title: Using AI agents in a small SOC
+title: What I let an AI agent do in the SOC
 claim: Which alert work goes to an AI agent, which decisions stay with an analyst and what the agent is allowed to touch.
 evidence: How the tasks are split, agent permissions, approval steps, text written by attackers and what to measure.
 kind: Security operations

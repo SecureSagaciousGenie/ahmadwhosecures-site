@@ -1,5 +1,5 @@
 ---
-title: Data controls for an office AI assistant
+title: Your AI assistant can read the salary sheet
 claim: What I check before staff get an AI assistant that can search company files, and what I block once they have it.
 evidence: The file sharing clean-up, data rules on prompts, approved tools, who may build agents and what to keep for an auditor.
 kind: AI security

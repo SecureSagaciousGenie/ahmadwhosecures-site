@@ -1,5 +1,5 @@
 ---
-title: Locking down laptops, phones and AI tools
+title: "Block it, and they'll use their own phone"
 claim: Restricting software, storage, phones and AI tools in a sales business where people still need to get work done.
 evidence: Software installs, admin rights, USB storage, phone access by tier, outbound mail and approved AI tools.
 kind: Zero trust workplace

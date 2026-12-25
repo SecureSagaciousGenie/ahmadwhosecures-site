@@ -1,6 +1,6 @@
 ---
 title: "Which AI security standard do you need?"
-description: "What ISO/IEC 42001, the NIST AI RMF, the OWASP list for LLM applications and the EU AI Act are each for, with the current EU dates."
+description: "Five documents get mentioned together and do different jobs. What you need depends on who is asking, and some customers can be answered without a certificate."
 date: 2026-12-22
 order: 1
 topics:

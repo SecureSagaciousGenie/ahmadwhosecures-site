@@ -1,0 +1,35 @@
+---
+// Author: Ahmad Shaukat
+// The visitor's turn to ask. Each answer links to something that can be checked, and the gap stays in.
+import { site } from '../site.config';
+
+const host = new URL(site.url).host;
+const asks = [
+  { q: 'Is this your actual job?', a: 'Yes. I run security engineering at a US defense supplier. Before that I worked in a SOC, in DevOps and on carrier networks.', href: site.linkedin, link: 'See the names and dates', met: true },
+  { q: "Can I see what you'd hand over?", a: 'Yes. This sample evidence pack has the policies, an access review and a log. The company in it is invented.', href: '/samples/identity/', link: 'Open the pack', met: true },
+  { q: 'Can I read your code?', a: 'Yes. My Windows 11 tool is public. It saves the old value before every change, and it has 327 automated tests.', href: 'https://github.com/SecureSagaciousGenie/Win11-Security-Optimizer', link: 'Read the source', met: true },
+  { q: 'Do you follow your own advice?', a: 'Scan this site. It sets no cookies, loads nothing from other companies and scored A+ on 25 December 2026.', href: `https://securityheaders.com/?q=${host}&followRedirects=on`, link: 'Run the scan yourself', met: true },
+  { q: 'Do you hold the CISSP?', a: "Not yet. I'm working towards ISC2 Certified in Cybersecurity first, and the CISSP is planned for 2027.", met: false },
+];
+const met = asks.filter((a) => a.met).length;
+---
+
+<div class="ask">
+  <div class="chk-out">
+    <p class="chk-n">{met} of {asks.length}</p>
+    <p>The last one is a real gap, and I'd rather you heard it from me.</p>
+    <p class="go"><a class="btn" href={site.linkedin} rel="me noopener">Ask me a sixth</a></p>
+  </div>
+  <ol class="ask-list">
+    {asks.map(({ q, a, href, link, met: ok }) => (
+      <li>
+        <h3>{q}</h3>
+        <div>
+          <p>{a}</p>
+          {href && <p class="ask-go"><a href={href} rel={href.startsWith('/') ? undefined : 'noopener'}>{link}</a></p>}
+        </div>
+        <span class:list={['stamp', !ok && 'stamp-no']}>{ok ? 'Met' : 'Not met'}</span>
+      </li>
+    ))}
+  </ol>
+</div>

@@ -1,6 +1,6 @@
 ---
-title: Email security, inbound and outbound
-claim: Sender checks, impersonation rules, automatic encryption and forwarding limits for a business that runs on email.
+title: The email that isn't from your boss
+claim: Email security in both directions. How I stop most of the fakes, and what I do about the customer list going out the other way.
 evidence: SPF, DKIM and DMARC, look-alike domains, encryption rules, forwarding limits, payment changes and what to show an auditor.
 kind: Email security
 art: letter
@@ -16,7 +16,7 @@ related:
   - mandatory-mfa-and-the-migration-account
 ---
 
-Two things worry me most with business email. One is a convincing message to someone in finance asking them to change a payment. The other is a quote, a customer list or a bank form going out to a personal address, sometimes in somebody's last week.
+Someone in finance gets a message from the boss asking them to change the bank details on a payment. It isn't from the boss. That's the first thing that worries me about business email. The second is a quote, a customer list or a bank form going out to a personal address, sometimes in somebody's last week.
 
 ## Inbound
 

@@ -1,32 +1,36 @@
 ---
 // Author: Ahmad Shaukat
+// The home page follows the visitor: what just happened to them, what they will be asked, what they
+// should ask me, one true story, what the work looks like and what they can take for free.
 import Base from '../layouts/Base.astro';
 import NameMorph from '../components/NameMorph.astro';
+import Portrait from '../components/Portrait.astro';
 import Doors from '../components/Doors.astro';
 import AuditCheck from '../components/AuditCheck.astro';
+import AskMe from '../components/AskMe.astro';
 import CaseList from '../components/CaseList.astro';
 import EntryList from '../components/EntryList.astro';
-import Portrait from '../components/Portrait.astro';
 import Call from '../components/Call.astro';
 import { getCollection } from 'astro:content';
 import { byNewest } from '../lib/sort';
-import { site } from '../site.config';
 
 const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
 const fresh = work.filter((w) => w.data.fresh);
 const writing = (await getCollection('writing', ({ data }) => !data.draft)).sort(byNewest);
-const facts = [
-  ['Hands-on with', 'CMMC, NIST SP 800-171 and ISO/IEC 27001'],
-  ['Background', 'SOC operations, DevOps and carrier networks'],
-  ['Open source', 'A Windows 11 hardening tool with 327 automated tests'],
-  ['Published here', `${work.length} case studies and ${writing.length} articles`],
+const story = 'mandatory-mfa-and-the-migration-account';
+const notes = writing.filter((w) => w.id !== story).slice(0, 3);
+// Every fact in this story comes from the article it links to.
+const beats = [
+  ['The easy way out', 'Switch the default protection off and carry on. The migration would have worked, and the whole company would have lost MFA.'],
+  ['What I did', 'I wrote five policies to replace the defaults, tested them in report-only mode and swapped them over in one change window. The software got a narrow exclusion.'],
+  ['How it ended', 'The first test run finished without errors that day, and the policies stayed on. The exclusion was a weak spot, so I reviewed its sign-ins and gave it a removal date.'],
 ];
 const keep = (t: string) => t.replace('sign-in', '<span class="nb">sign-in</span>');
-const tries = [
+const take = [
+  ['/samples/identity/', 'A sample evidence pack', 'Policies, an access review and a log, ready to copy and change.'],
+  ['/frameworks/', 'One control, six audits', 'See how one setting can count for ISO 27001, SOC 2 and PCI DSS at the same time.'],
   ['/samples/sign-in/', 'Would this sign-in get through?', 'Change the person, the place or the device and see which policy decides.'],
-  ['/samples/identity/', 'Can an AI agent do that?', 'Who can do what in development, test and production, and why.'],
-  ['/frameworks/', 'What does my audit ask for?', 'Eight controls mapped to six audits, with the evidence to keep.'],
-  ['/tools/windows/', 'Can this change be undone?', 'My open-source Windows 11 tool saves the old value before it changes anything.'],
+  ['/tools/windows/', 'A Windows tool that can undo itself', 'It checks the security settings, changes only what you tick and saves the old value first.'],
 ];
 ---
 
@@ -34,8 +38,8 @@ const tries = [
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-copy">
       <NameMorph />
-      <p class="hero-lead">Security engineering and audit readiness for small companies, MSPs and remote teams.</p>
-      <p class="hero-go"><a class="btn" href="#check">Would you pass an audit?</a></p>
+      <p class="hero-lead">Your biggest customer just sent you a security questionnaire, and nobody at your company does security.</p>
+      <p class="hero-go"><a class="btn" href="#check">See what they'll ask</a></p>
     </div>
     <div class="hero-art" role="img" aria-label="Linocut of a lighthouse built from stacked files and ledgers, its red beam finding a small boat at sea">
       <img class="hero-beam" src="/art/hero-beam.svg" alt="" width="4364" height="2456" />
@@ -45,63 +49,69 @@ const tries = [
 
   <section class="deep" aria-label="Introduction">
     <div class="container deep-grid">
-      <p class="deep-lead">
-        I lead security engineering for a supplier in the US defense sector. My work covers compliance, identity, endpoints,
-        detection and forensics, and lately a lot of AI security.
-      </p>
-      <dl class="facts">
-        {facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
-      </dl>
+      <Portrait />
+      <div>
+        <p class="deep-lead">Plenty of companies get one of those before they have a security person. Answering them is part of my day job at a US defense supplier, so I know what's behind the questions.</p>
+        <p class="deep-by">Ahmad Shaukat, principal information security engineer. I work remotely. <a href="/about/">How I got here</a></p>
+      </div>
     </div>
   </section>
 
   <section class="sec container" aria-labelledby="doors-title">
-    <h2 class="sec-t" id="doors-title">Where do you want to start?</h2>
+    <h2 class="sec-t" id="doors-title">What happened?</h2>
     <Doors />
   </section>
 
   <section class="band" id="check" aria-labelledby="check-title">
     <div class="container">
       <div class="band-head">
-        <h2 class="sec-t" id="check-title">Would you pass an audit today?</h2>
-        <p>Eight questions that come up in ISO 27001, SOC 2, PCI DSS and CMMC audits. Answer "not sure" if you'd have to go and ask someone.</p>
+        <h2 class="sec-t" id="check-title">What they'll ask you</h2>
+        <p>These eight sit behind most security questionnaires, on my reading of ISO 27001, SOC 2, PCI DSS and CMMC. If you'd have to go and ask someone, the answer is "not sure".</p>
       </div>
       <AuditCheck />
     </div>
   </section>
 
+  <section class="sec container" aria-labelledby="ask-title">
+    <div class="band-head">
+      <h2 class="sec-t" id="ask-title">What you should ask me</h2>
+      <p>Check anyone before you let them near your systems. These are the questions I'd ask.</p>
+    </div>
+    <AskMe />
+  </section>
+
+  <section class="deep story" aria-labelledby="story-title">
+    <div class="container">
+      <h2 class="sec-t" id="story-title">Nobody at the keyboard</h2>
+      <p class="deep-lead">Halfway through setting up a mail migration, the connection stopped working. The error said the account had to enroll in MFA. The account belonged to a piece of software.</p>
+      <ol class="beats">{beats.map(([k, v]) => <li><h3>{k}</h3><p>{v}</p></li>)}</ol>
+      <p class="go"><a href={`/writing/${story}/`}>Read the whole story</a></p>
+    </div>
+  </section>
+
   <section class="sec container" aria-labelledby="fresh-title">
-    <h2 class="sec-t" id="fresh-title">Latest work</h2>
+    <h2 class="sec-t" id="fresh-title">What the work looks like</h2>
     <CaseList items={fresh.slice(0, 1)} layout="lead" />
     <CaseList items={fresh.slice(1)} layout="row" />
     <p class="go"><a href="/work/">All {work.length} case studies</a></p>
   </section>
 
-  <section class="sec container split" aria-labelledby="try-title">
+  <section class="sec container split" aria-labelledby="take-title">
     <div>
-      <h2 class="sec-t" id="try-title">Try it yourself</h2>
-      <p>These are working samples of how I set things up. The data is invented, and you can download most of it.</p>
+      <h2 class="sec-t" id="take-title">If you'd rather do it yourself</h2>
+      <p>Take these. They're free, the data in them is invented, and nobody asks for your email address.</p>
     </div>
-    <ul class="tries">{tries.map(([h, t, d]) => <li><a href={h}><h3 set:html={keep(t)} /><p>{d}</p></a></li>)}</ul>
+    <ul class="tries">{take.map(([h, t, d]) => <li><a href={h}><h3 set:html={keep(t)} /><p>{d}</p></a></li>)}</ul>
   </section>
 
   <section class="sec container" aria-labelledby="notes-title">
-    <h2 class="sec-t" id="notes-title">Articles</h2>
-    <EntryList items={writing.slice(0, 4)} />
+    <h2 class="sec-t" id="notes-title">Notes from the job</h2>
+    <EntryList items={notes} />
     <p class="go"><a href="/writing/">All {writing.length} articles</a></p>
   </section>
 
-  <section class="sec container me" aria-labelledby="me-title">
-    <Portrait />
-    <div>
-      <h2 class="sec-t" id="me-title">Who you'd be working with</h2>
-      <div class="prose">
-        <p>I'm Ahmad Shaukat. I came to security through networks, DevOps and a SOC.</p>
-        <p>I start with the evidence an auditor will ask to see and work back to the control. I prefer changes that can be undone, and I write down why each decision was made.</p>
-        <p class="go"><a href="/about/">About me</a> <a href="/resume/">Resume</a></p>
-      </div>
-    </div>
-  </section>
-
-  <Call text="Send the audit you're facing and the date, or your result from the check. That's enough to start." />
+  <Call
+    title="Send me the question you got"
+    text="Paste it into a message with the date you've been given, and leave out anything confidential. I'll tell you what it's asking for and what I'd do first. If it isn't work I can do, I'll say that too."
+  />
 </Base>

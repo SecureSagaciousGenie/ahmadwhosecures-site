@@ -2,9 +2,16 @@
 // Author: Ahmad Shaukat
 import Base from '../layouts/Base.astro';
 import Portrait from '../components/Portrait.astro';
+import Call from '../components/Call.astro';
 import { experience, credentials, skills } from '../lib/profile';
 import { site } from '../site.config';
 
+const beliefs = [
+  ['Evidence comes first', 'If I know what an assessor or an incident responder will ask to see, I can work back to the control that produces it. When a control can\'t produce any evidence, I treat it as a gap.'],
+  ['Plan the way back', 'When hardening breaks a business process it gets rolled back in a hurry, and often it never goes back on. So I save the old settings and run new policies in report-only mode first.'],
+  ['People will get round it', "If I block something people need, they use their own phone and I can't see any of it. Before I add a control, I try to work out how people will get round it."],
+  ['Write down why', 'A year later people can still see the setting, but they have usually forgotten the reason for it.'],
+];
 ---
 
 <Base
@@ -14,21 +21,26 @@ import { site } from '../site.config';
   <div class="container">
     <header class="phead phead-case">
       <div>
-        <h1>About</h1>
-        <p class="lede">I'm a security engineer. I currently lead security engineering for a supplier in the US defense sector, across compliance, identity, endpoints, detection, forensics and cloud.</p>
+        <h1>How I got here</h1>
+        <p class="lede">I started out on carrier networks. These days I read audit standards for a living, and I still log in and change the settings myself.</p>
         <p class="go"><a href="/resume/">Open my resume</a></p>
       </div>
       <img src="/art/program.svg" alt="Linocut of three heavy ledgers tied with string and a red ribbon" width="400" height="400" />
     </header>
 
     <section class="split split-top">
-      <div><h2 class="sec-t">How I work</h2><Portrait /></div>
+      <div><h2 class="sec-t">The short version</h2><Portrait /></div>
       <div class="prose">
-        <p>I usually start with the evidence. If I know what an assessor or an incident responder will ask to see, I can work back to the control that produces it. When a control can't produce any evidence, I treat it as a gap.</p>
-        <p>I prefer changes that can be undone. When hardening breaks a business process it gets rolled back in a hurry, and often it never goes back on. So I plan the rollback, save the old settings and run new policies in report-only mode first.</p>
-        <p>I also write down why each decision was made and what the other options were. A year later people can still see the setting, but they have usually forgotten the reason for it.</p>
+        <p>My first jobs were in network engineering, in carrier and data center environments. You learn to plan the way back before you type anything there, because one wrong command can take other people offline.</p>
+        <p>Then I moved to DevOps and built servers from code. After that I worked with a SOC, on detection and response for financial firms, where the first ten minutes of most alerts look the same.</p>
+        <p>Now I run security engineering for a supplier in the US defense sector. The job covers compliance, identity, endpoints, detection, forensics and cloud, and lately a lot of AI.</p>
         <p>Outside work I do independent security research as {site.handle} and maintain <a href="/tools/windows/">an open-source hardening tool</a>. From 2027 I plan to offer part-time advisory work to small businesses that have an audit coming up.</p>
       </div>
+    </section>
+
+    <section class="split split-top">
+      <h2 class="sec-t">What the work has taught me</h2>
+      <ul class="rows">{beliefs.map(([k, v]) => <li><h3>{k}</h3><p>{v}</p></li>)}</ul>
     </section>
 
     <section class="split split-top">
@@ -55,4 +67,5 @@ import { site } from '../site.config';
       </ul>
     </section>
   </div>
+  <Call title="Ask me something" text="It can be a question a customer sent you, a tool you're stuck on or a job. Leave out anything confidential." />
 </Base>

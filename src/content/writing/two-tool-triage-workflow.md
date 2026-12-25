@@ -1,6 +1,6 @@
 ---
 title: "Triage on a compromised Windows machine without a disk image"
-description: "A workflow with two tools and five steps: collect, preserve, parse, scan and correlate."
+description: "There's one responder, no spare disks and a user who needs the laptop back. A workflow with two tools and five steps."
 date: 2026-10-12
 updated: 2026-12-22
 order: 4

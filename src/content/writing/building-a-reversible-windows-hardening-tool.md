@@ -1,6 +1,6 @@
 ---
 title: Building a reversible Windows hardening tool
-description: "Design notes from Win11-Security-Optimizer: read-only scans, before-state backups, a rollback script that standard users cannot tamper with, risk tiers and opt-in forensic tools checked against pinned hashes."
+description: "Most hardening scripts change dozens of settings and keep no record of what was there before. How I built a tool that can put its changes back."
 date: 2026-10-12
 updated: 2026-12-22
 order: 5

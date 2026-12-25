@@ -184,9 +184,9 @@ function initCheck() {
     if (left === rows.length) return intro;
     if (left) return `${left} ${left === 1 ? 'question' : 'questions'} left. "Not sure" counts as a gap, because an auditor will ask you to show it.`;
     if (yes === rows.length) return 'All eight are covered. Now ask someone to open the evidence for each one. If a file takes more than five minutes to find, treat it as a gap.';
-    if (yes >= 5) return 'You have most of what an auditor looks for first. The gaps below are the ones to close before the date.';
-    if (yes >= 2) return 'There is real work to do before an audit. The list below is in the order I would fix it.';
-    return "I wouldn't book the audit yet. Start with the first item below and leave the rest until it's done.";
+    if (yes >= 5) return 'You have most of what they look for first. Close the gaps below before the date.';
+    if (yes >= 2) return "That's fixable. The list below is in the order I'd fix it, so you can start at the top and ignore the rest for now.";
+    return "Don't book the audit yet. Do the first item this week and leave the rest alone until it's finished.";
   };
 
   const update = () => {

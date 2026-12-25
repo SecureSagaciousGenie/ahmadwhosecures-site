@@ -1,13 +1,15 @@
 ---
 // Author: Ahmad Shaukat
+// The closing block: one small thing to send, and what happens after it arrives.
 import { site } from '../site.config';
-interface Props { title?: string; text: string }
-const { title = 'Message me on LinkedIn', text } = Astro.props;
+interface Props { title: string; text: string }
+const { title, text } = Astro.props;
 ---
 
 <section class="call" aria-labelledby="cta-title">
   <div class="container">
-    <h2 id="cta-title"><a href={site.linkedin} rel="me noopener">{title}</a></h2>
+    <h2 id="cta-title">{title}</h2>
     <p>{text}</p>
+    <p class="go"><a class="btn" href={site.linkedin} rel="me noopener">Message me on LinkedIn</a></p>
   </div>
 </section>

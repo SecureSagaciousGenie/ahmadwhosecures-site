@@ -19,19 +19,19 @@ const questions = [
 ];
 ---
 
-<Base title="I run an MSP" description="Security engineering for managed service providers: SIEM and alert handling, access design, endpoint baselines, audit evidence and triage.">
+<Base title="My clients keep asking" description="Security engineering for managed service providers: SIEM and alert handling, access design, endpoint baselines, audit evidence and triage.">
   <div class="container">
     <header class="phead phead-case">
       <div>
-        <h1>You run an MSP</h1>
-        <p class="lede">Your clients ask for security work that your team has no time for. I can take on the engineering while you keep the client.</p>
+        <h1>Your clients keep asking</h1>
+        <p class="lede">One wants SOC 2, another wants to know if a laptop is clean, and your team is busy with tickets. I can take the security work while you keep the client.</p>
         <p class="go"><a class="btn" href={site.linkedin} rel="me noopener">Message me on LinkedIn</a></p>
       </div>
       <img src="/art/detection.svg" alt="Linocut of an owl on a branch holding a red magnifying glass" width="400" height="400" />
     </header>
 
     <section class="split-top">
-      <h2 class="sec-t">What I can take on</h2>
+      <h2 class="sec-t">Work you can hand over</h2>
       <ul class="jobs">
         <li class="jobs-h" aria-hidden="true"><span>Your client asks for:</span><span>What I'd do:</span><span>Example:</span></li>
         {jobs.map(([k, v, h, t]) => <li><h3>{k}</h3><p>{v}</p><p><a href={h}>{t}</a></p></li>)}
@@ -47,9 +47,9 @@ const questions = [
     </section>
 
     <section class="split split-top">
-      <h2 class="sec-t">Common questions</h2>
+      <h2 class="sec-t">What MSPs ask first</h2>
       <div class="qa">{questions.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
     </section>
   </div>
-  <Call text="Tell me about one client problem you'd like off your team's desk." />
+  <Call title="Send me the project that keeps waiting" text="One client, one problem and no names. I'll tell you how I'd do it and what I'd need from your team." />
 </Base>

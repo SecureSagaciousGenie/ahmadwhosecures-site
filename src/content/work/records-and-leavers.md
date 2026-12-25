@@ -1,5 +1,5 @@
 ---
-title: Document register and leaver process
+title: The agreement nobody can find and the account nobody closed
 claim: A searchable register for signed agreements, and a leaver process that keeps the mail and closes the account.
 evidence: The search page, view-only documents, the upload form and its approval, and the steps for closing a leaver account.
 kind: Records and lifecycle

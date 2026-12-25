@@ -1,6 +1,6 @@
 ---
-title: Moving mail, files and identity to a new cloud suite
-claim: How I plan the move in phases, handle oversized mailboxes and leavers, and set up sign-in policy on the new side.
+title: Moving the company's email while everyone is using it
+claim: How I plan a cloud mail and file migration in phases, handle oversized mailboxes and leavers, and set up sign-in policy on the new side.
 evidence: Phases, mailbox grouping, the migration account, size forecasts, write limits, old sign-in methods and the cutover.
 kind: Migration
 art: migration
@@ -15,6 +15,8 @@ related:
   - migration-forecast-is-not-mailbox-size
   - mandatory-mfa-and-the-migration-account
 ---
+
+People don't stop using email while you move it. For a while both systems are live, and most of the planning goes into making sure nobody has to think about which one they're on.
 
 ## What sets the date
 

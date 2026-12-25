@@ -3,12 +3,18 @@
 import Base from '../layouts/Base.astro';
 import Call from '../components/Call.astro';
 
+const wrong = [
+  ["The document and the system disagree", "The policy says one thing and the export from the system says another. An auditor puts the two side by side."],
+  ["The work was done and nobody kept the record", "Somebody did review the accounts. There's no file with a date and a name on it, so on paper it never happened."],
+  ["Everything is in scope", "Nobody drew a line around the systems that matter, so every laptop and every supplier counts. That's the expensive way to do it."],
+  ["Nobody asked the suppliers", "Your mail, backups and payroll sit with someone else. You still need a list of who holds what, and which duties are yours."],
+];
 const steps = [
   ['Scope', 'We agree which systems, people and locations the audit covers. A smaller scope costs less, so I settle this before anything gets built.'],
   ['Gaps', 'I go through eight areas with you and ask to see the evidence for each one. You get a list in order, with an owner and a date on every item.'],
   ['Fixes', 'We work down the list. New rules run in report-only mode first where the system allows it, so people can keep working.'],
   ['Evidence', 'Each requirement gets a folder with the setting, the export and the record that proves it.'],
-  ['The audit', 'I can join the calls and answer the technical questions.'],
+  ['The day itself', 'I can join the calls and answer the technical questions, so you can get on with your job.'],
 ];
 const end = [
   'a scope statement, including what is outside the audit',
@@ -18,32 +24,39 @@ const end = [
   'one list of exceptions, each with an end date',
 ];
 const see = [
-  ['/work/security-program/', 'Building a CMMC and NIST SP 800-171 program', 'How I set the scope, write the plan and collect the evidence.'],
+  ['/work/security-program/', "Where I'd start with CMMC's 110 requirements", 'How I set the scope, write the plan and collect the evidence.'],
   ['/samples/identity/', 'A sample evidence pack', 'Policies, an access review and a log, with invented data. You can download the files.'],
   ['/frameworks/', 'Audit crosswalk', 'Eight controls mapped to each audit.'],
-  ['/work/email-security/', 'Email security, inbound and outbound', 'The rules, who they apply to and what to show an auditor.'],
+  ['/work/email-security/', "The email that isn't from your boss", 'The mail rules, who they apply to and what to show an auditor.'],
 ];
 const questions = [
+  ['Will we pass?', "I can't promise that, and I'd be careful with anyone who does. What I can do is make sure you hear about the gaps before the auditor does."],
+  ['How long does it take?', "It depends on the gap list. A SOC 2 Type 2 report also covers a period of time, so you need months of evidence and can't rush that part. Start collecting early."],
+  ['What does it cost?', "Scope drives most of the cost, so I'd draw that line with you before I give you a number."],
   ['Can you certify us?', 'No. A CPA firm issues a SOC report, a certification body issues an ISO certificate and a C3PAO carries out a CMMC Level 2 certification assessment. I help you get ready for them.'],
   ['We already have an IT provider. Is that a problem?', 'No, it helps. They keep running the systems. I work out what the audit needs from them and what they should hand over as evidence.'],
   ['Do you need access to our systems?', 'Read-only access is enough to find the gaps. For anything more I would ask for a named account with MFA and an end date.'],
-  ['What should I send you first?', "The name of the audit, the date you've been given and your result from the audit check."],
 ];
 ---
 
-<Base title="I have an audit coming" description="How I work through an ISO 27001, SOC 2, PCI DSS or CMMC audit with a small company: scope, gaps, fixes and evidence.">
+<Base title="A customer wants proof" description="What to do when a customer sends a security questionnaire or asks for ISO 27001, SOC 2, PCI DSS or CMMC: what usually goes wrong, and how I would work through it with a small company.">
   <div class="container">
     <header class="phead phead-case">
       <div>
-        <h1>You have an audit coming</h1>
-        <p class="lede">A customer, a prime contractor or an insurer wants ISO 27001, SOC 2, PCI DSS or CMMC, and nobody in the company does security full time. This is how I'd work through it with you.</p>
-        <p class="go"><a class="btn" href="/check/">Take the audit check</a></p>
+        <h1>A customer wants proof</h1>
+        <p class="lede">They've sent a questionnaire, or asked for ISO 27001, SOC 2, PCI DSS or CMMC, and there's a date on it. You don't have a security person. This is how I'd work through it with you.</p>
+        <p class="go"><a class="btn" href="/check/">See what they'll ask</a></p>
       </div>
       <img src="/art/scales.svg" alt="Linocut of a balance scale weighing a brain against a stack of books" width="400" height="400" />
     </header>
 
     <section class="split split-top">
-      <h2 class="sec-t">How it goes</h2>
+      <h2 class="sec-t">What usually goes wrong</h2>
+      <ul class="rows">{wrong.map(([k, v]) => <li><h3>{k}</h3><p>{v}</p></li>)}</ul>
+    </section>
+
+    <section class="split split-top">
+      <h2 class="sec-t">How I'd do it with you</h2>
       <ol class="rows rows-n">{steps.map(([k, v]) => <li><h3>{k}</h3><p>{v}</p></li>)}</ol>
     </section>
 
@@ -58,9 +71,9 @@ const questions = [
     </section>
 
     <section class="split split-top">
-      <h2 class="sec-t">Common questions</h2>
+      <h2 class="sec-t">What people ask first</h2>
       <div class="qa">{questions.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
     </section>
   </div>
-  <Call text="Send the name of the audit and the date you've been given. That's enough to start." />
+  <Call title="Send me the question you got" text="Paste it into a message with the date you've been given, and leave out anything confidential. I'll tell you what it's asking for and what I'd do first." />
 </Base>

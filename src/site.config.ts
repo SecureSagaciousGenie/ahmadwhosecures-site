@@ -8,7 +8,7 @@ export const site = {
   location: 'Remote, US clients',
   url: 'https://ahmadwhosecures.is-a.dev',
   description:
-    'Ahmad Shaukat is a security engineer working on ISO 27001, SOC 1 and 2, PCI DSS, CMMC and AI security.',
+    "A customer sent you a security questionnaire and nobody at your company does security. See what they'll ask, what to fix first and samples you can copy. ISO 27001, SOC 2, PCI DSS, CMMC and AI security.",
   linkedin: 'https://www.linkedin.com/in/ahmadshkt/',
   github: 'https://github.com/SecureSagaciousGenie',
   source: 'https://github.com/SecureSagaciousGenie/ahmadwhosecures-site',

@@ -1,6 +1,6 @@
 ---
-title: Building a CMMC and NIST SP 800-171 program
-claim: Setting the scope, writing the security plan and collecting the evidence for a small defense supplier.
+title: Where I'd start with CMMC's 110 requirements
+claim: Setting the scope, writing the security plan and collecting the evidence for NIST SP 800-171 at a small defense supplier.
 evidence: The enclave decision, Level 1 on the commercial side, the security plan, ISO/IEC 27001 and common failures.
 kind: Compliance program
 art: program

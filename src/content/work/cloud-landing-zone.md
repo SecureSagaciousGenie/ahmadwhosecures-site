@@ -1,6 +1,6 @@
 ---
-title: Cloud landing zone for an AI data pipeline
-claim: How I set up the accounts, sign-in and release process for a cloud environment before any business data goes into it.
+title: What to build before the data goes in
+claim: The cloud landing zone for an AI data pipeline. How I set up the accounts, sign-in and release process.
 evidence: Account separation, guardrails, federated sign-in, the mail and document pipeline, production approval and cost.
 kind: Cloud and data
 art: landing

@@ -1,6 +1,6 @@
 ---
 title: "Why a migration tool says your mailbox is twice the size"
-description: "Where the extra size comes from, how to measure it and what it does to your migration plan."
+description: "The old service gave one number and the migration tool gave nearly double. Both were right. Where the extra comes from and what it does to your plan."
 date: 2026-10-12
 updated: 2026-12-22
 order: 1
