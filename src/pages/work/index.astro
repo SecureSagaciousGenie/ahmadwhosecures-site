@@ -15,9 +15,9 @@ const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.
     <header class="phead">
       <h1>What the work looks like</h1>
       <p class="lede">
-        Case studies of security work I have designed or run, written up without client names or product names.
+        Security work I have designed or run. Client names and product names are left out.
       </p>
     </header>
-    <CaseList items={work} layout="index" level="h2" />
+    <CaseList items={work} />
   </div>
 </Base>

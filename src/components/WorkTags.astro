@@ -1,0 +1,21 @@
+---
+// Author: Ahmad Shaukat
+// Work shown as paper tags on a rail. Each tag names what I engineered and opens the write-up.
+import { inline } from '../lib/text';
+interface Tag { href: string; art: string; title: string; note: string; built: string[] }
+interface Props { tags: Tag[] }
+const { tags } = Astro.props;
+---
+
+<ul class="tags">
+  {tags.map((t) => (
+    <li class="tag">
+      <a href={t.href}>
+        <img src={`/art/${t.art}.svg`} alt="" width="400" height="400" loading="lazy" />
+        <h3>{t.title}</h3>
+        <p>{t.note}</p>
+        <p class="tag-l"><b>Engineered</b> {inline(t.built)}</p>
+      </a>
+    </li>
+  ))}
+</ul>

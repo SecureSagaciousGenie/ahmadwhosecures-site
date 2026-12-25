@@ -1,8 +1,8 @@
 ---
 // Author: Ahmad Shaukat
-// Site header: mark, name, navigation and search. Search stays hidden until JavaScript can run it.
+// Site header: mark, name, navigation, one action and search. Search stays hidden until JavaScript can run it.
 import BrandMark from './BrandMark.astro';
-import { site, nav } from '../site.config';
+import { site, nav, action } from '../site.config';
 
 const path = Astro.url.pathname;
 ---
@@ -25,7 +25,8 @@ const path = Astro.url.pathname;
       }
     </ul>
   </nav>
+  <a class="act" href={action.href} aria-current={path.startsWith(action.href) ? 'page' : undefined}>{action.label}</a>
   <button class="find" type="button" aria-label="Search pages and articles" aria-keyshortcuts="Control+K Meta+K" data-palette-open hidden>
-    Search <kbd data-palette-kbd>Ctrl K</kbd>
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="10" cy="10" r="6.5" /><path d="m15 15 6 6" /></svg><span>Search</span> <kbd data-palette-kbd>Ctrl K</kbd>
   </button>
 </header>

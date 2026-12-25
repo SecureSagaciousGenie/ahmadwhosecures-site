@@ -9,12 +9,12 @@ Source for [ahmadwhosecures.is-a.dev](https://ahmadwhosecures.is-a.dev): vendor-
 | Path: | Holds: |
 |---|---|
 | `src/site.config.ts` | Name, role, links and the optional public email |
-| `src/content/work/` | Case studies; `fresh: true` puts one on the home page; `art` names its illustration |
+| `src/content/work/` | Case studies. `built` lists three things I engineered for it, `art` names its illustration and an optional `home` block puts a short version on the home page |
 | `src/content/writing/` | Articles |
 | `src/pages/` | Page templates. `audits`, `msps` and `hiring` are written for one visitor each; `resume` has its own print styles |
-| `src/components/` | Header, footer, case list, evidence trail, sign-in panel, search and the rest. `AskMe` holds the questions visitors should ask me, with where to check each answer |
+| `src/components/` | Header, footer, case list, evidence trail, sign-in panel, search and the rest. `Table` holds the five leadership questions and my answers, `WorkTags` the tags on the home page |
 | `src/lib/signin.ts` | The example sign-in policy set and its evaluation |
-| `src/lib/check.ts` | The eight audit check questions, in the order to fix them |
+| `src/lib/check.ts` | The audit check: eight questions for each kind of audit, in the order to fix them |
 | `src/lib/profile.ts` | Experience, skills and education for the About and Resume pages |
 | `src/lib/crosswalk.ts` | The control crosswalk; `npm run crosswalk` rebuilds its CSV |
 | `src/lib/access.ts` | The sample identity model behind the access grid |
@@ -24,7 +24,7 @@ Source for [ahmadwhosecures.is-a.dev](https://ahmadwhosecures.is-a.dev): vendor-
 | `public/_headers` | Security headers for Cloudflare Pages |
 | `public/.well-known/security.txt` | Security contact (RFC 9116); renew `Expires` before April 2027 |
 | `public/me/portrait.webp` | Optional portrait. Pages show it when the file exists |
-| `public/art/` | Two-ink illustrations and the mark, as SVG. `hero-beam` is separate so it can animate |
+| `public/art/` | Two-ink illustrations and the mark, as SVG. `hero-beam` is separate so it can animate, and `hero-wide` carries the sea on to both sides of an ultra-wide window |
 | `public/diagrams/` | Article diagrams |
 | `public/_redirects` | Old article addresses |
 | `public/og.png` | Link preview image, 1200 by 630 |
@@ -38,7 +38,7 @@ The pages are complete as static HTML. `src/scripts/app.ts` adds the following, 
 |---|---|
 | Hero name flips between "Ahmad who Secures" and "Ahmad Shaukat" | Shows "Ahmad who Secures"; screen readers always get the name |
 | Sign-in panel re-evaluates on every change | Shows one rendered example and the policy trace |
-| Audit check counts the answers and copies the list of gaps | The questions and the tip under each one |
+| Audit check counts the answers and copies the list of gaps. `/check/#pci` opens the PCI DSS questions; the other names are `any`, `iso`, `soc2`, `soc1`, `nist` and `ai` | The questions for each audit and the tip under each one |
 | Access grid explains the selected cell | The full grid and one explained example |
 | Search: Ctrl+K, Cmd+K or / | Navigation links only |
 | Copy buttons on code blocks, reading progress, section highlighting | Plain code blocks and section list |
@@ -49,9 +49,10 @@ When the visitor's system asks for reduced motion, nothing slides: the hero name
 
 | Element: | Choice: |
 |---|---|
-| Colour | Two inks on newsprint: black and vermilion. One theme |
-| Type | Hepta Slab (headlines), Libre Franklin (text), JetBrains Mono (code and file names) |
-| Illustration | Linocut style, generated from my prompts with an image model, then traced to vector |
+| Colour | Navy on white. Red marks the one thing to click or look at, and nothing else. One theme |
+| Type | Libre Baskerville (headlines), Libre Franklin (text), JetBrains Mono (code and file names) |
+| Layout | The home page answers in this order: who I am, what I'd say in the room, what I've engineered, what an auditor will ask, how to work with me |
+| Illustration | Linocut style. Some are generated from my prompts with an image model, the table, the chair and the wide sea are drawn in code; all are traced to vector |
 | Copy | Plain first-person English. No client names, no employer name and no product names, apart from Windows where the tool or article is about it |
 
 ## How a page is written
@@ -80,7 +81,7 @@ npm run preview:headers   # serves dist/ with the headers from public/_headers
 
 ## Adding content
 
-A new case study is a Markdown file in `src/content/work/` with the frontmatter fields used by the existing files. `kind` labels the work. Client work leaves out `status`, `statusNote` and `period`, so no case describes what an employer has or has not finished; only public work such as an open-source tool sets `status: Shipped`. `order` sets its position in the ledger and its CF number.
+A new case study is a Markdown file in `src/content/work/` with the frontmatter fields used by the existing files. `kind` labels the work. Client work leaves out `status`, `statusNote` and `period`, so no case describes what an employer has or has not finished; only public work such as an open-source tool sets `status: Shipped`. `order` sets its position in the list.
 
 A new article is a Markdown file in `src/content/writing/`. Set `draft: true` to keep it out of the build.
 

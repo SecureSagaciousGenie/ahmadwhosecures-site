@@ -5,6 +5,10 @@ evidence: How the load is split between hosts, what to log, the first detection 
 kind: Detection and response
 art: detection
 artAlt: Linocut of an owl on a branch holding a magnifying glass with a red lens
+built:
+  - Log platform
+  - Detection rules
+  - Build manual
 frameworks:
   - SIEM
   - Digital forensics

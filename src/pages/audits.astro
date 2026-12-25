@@ -72,7 +72,7 @@ const questions = [
 
     <section class="split split-top">
       <h2 class="sec-t">What people ask first</h2>
-      <div class="qa">{questions.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
+      <div class="qa">{questions.map(([q, a]) => <details><summary>{q}</summary><p id={q.includes('cost') ? 'cost' : undefined}>{a}</p></details>)}</div>
     </section>
   </div>
   <Call title="Send me the question you got" text="Paste it into a message with the date you've been given, and leave out anything confidential. I'll tell you what it's asking for and what I'd do first." />

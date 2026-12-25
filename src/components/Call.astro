@@ -7,9 +7,12 @@ const { title, text } = Astro.props;
 ---
 
 <section class="call" aria-labelledby="cta-title">
-  <div class="container">
-    <h2 id="cta-title">{title}</h2>
-    <p>{text}</p>
-    <p class="go"><a class="btn" href={site.linkedin} rel="me noopener">Message me on LinkedIn</a></p>
+  <div class="container call-g">
+    <div>
+      <h2 id="cta-title">{title}</h2>
+      <p>{text}</p>
+      <p class="go"><a class="btn" href={site.linkedin} rel="me noopener">Message me on LinkedIn</a></p>
+    </div>
+    <img src="/art/chair.svg" alt="" width="1125" height="1298" loading="lazy" />
   </div>
 </section>

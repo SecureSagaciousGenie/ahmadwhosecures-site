@@ -1,29 +1,24 @@
 ---
 // Author: Ahmad Shaukat
-// Case studies as an illustrated list. The first one can be shown as a lead story.
+// Case studies as an illustrated list, each with what I engineered for it.
 import type { CollectionEntry } from 'astro:content';
+import { inline } from '../lib/text';
 
-interface Props {
-  items: CollectionEntry<'work'>[];
-  layout: 'lead' | 'row' | 'index';
-  level?: 'h2' | 'h3';
-}
-const { items, layout, level = 'h3' } = Astro.props;
-const H = level;
+interface Props { items: CollectionEntry<'work'>[] }
+const { items } = Astro.props;
 ---
 
-<ul class={`cases cases-${layout}`}>
-  {
-    items.map((c) => (
-      <li class="case">
-        <a href={`/work/${c.id}/`}>
-          <img src={`/art/${c.data.art}.svg`} alt="" width="400" height="400" loading={layout === 'lead' ? 'eager' : 'lazy'} />
-          <div>
-            <H class="case-t">{c.data.title}</H>
-            <p>{c.data.claim}</p>
-          </div>
-        </a>
-      </li>
-    ))
-  }
+<ul class="cases">
+  {items.map((c) => (
+    <li class="case">
+      <a href={`/work/${c.id}/`}>
+        <img src={`/art/${c.data.art}.svg`} alt="" width="400" height="400" loading="lazy" />
+        <h2>{c.data.title}</h2>
+        <div>
+          <p>{c.data.claim}</p>
+          <p class="case-b"><b>Engineered</b> {inline(c.data.built, false)}</p>
+        </div>
+      </a>
+    </li>
+  ))}
 </ul>

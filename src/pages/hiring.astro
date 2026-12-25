@@ -3,8 +3,13 @@
 import Base from '../layouts/Base.astro';
 import Call from '../components/Call.astro';
 import Portrait from '../components/Portrait.astro';
+import { getCollection } from 'astro:content';
+
+// A case with a short version for the home page leads the list here as well.
+const real = (await getCollection('work')).find((e) => e.data.home);
 
 const worked = [
+  ...(real ? [[`/work/${real.id}/`, real.data.kind, real.data.claim]] : []),
   ['/work/security-program/', 'Compliance program', 'CMMC, NIST SP 800-171 and ISO/IEC 27001 from one set of evidence.'],
   ['/work/mail-migration/', 'Cloud suite migration', 'Mail, files and identity, with new access policies on the other side.'],
   ['/work/ai-assistant-data-controls/', 'AI assistant controls', 'Data rules on prompts, approved tools and limits on who builds agents.'],
@@ -19,19 +24,19 @@ const plan = [
 ];
 ---
 
-<Base title="I'm hiring" description="Ahmad Shaukat, principal information security engineer: what I've worked on, how I'd spend the first 90 days and my resume.">
+<Base title="I'm hiring" description="Ahmad Shaukat, principal information security engineer: what I've engineered, how I'd spend the first 90 days and my resume.">
   <div class="container">
     <header class="phead phead-case">
       <div>
         <h1>You're hiring</h1>
-        <p class="lede">You want one person who can write the policy and also change the firewall rule. That's close to the job I do now, remotely, for a US team. Here is what I've worked on, how I'd spend the first 90 days and what I'm still working towards.</p>
+        <p class="lede">You want one person who can write the policy and also change the firewall rule. That's close to the job I do now, remotely, for a US team. Here is what I've engineered, and how I'd spend the first 90 days.</p>
         <p class="go"><a class="btn" href="/resume/">Open my resume</a></p>
       </div>
       <img src="/art/keyring.svg" alt="Linocut of a large old key on a ring with paper tags, one of them red" width="400" height="400" />
     </header>
 
     <section class="split split-top">
-      <h2 class="sec-t">What I've worked on</h2>
+      <h2 class="sec-t">What I've engineered</h2>
       <ul class="rows">{worked.map(([h, t, d]) => <li><h3><a href={h}>{t}</a></h3><p>{d}</p></li>)}</ul>
     </section>
 
@@ -45,7 +50,7 @@ const plan = [
       <div class="prose">
         <p>I write things down. For each decision I note why it was made and what the other options were, so the next person doesn't have to guess.</p>
         <p>I prefer changes that can be undone, and I plan the way back before I start.</p>
-        <p>I don't hold the CISSP yet. It's planned for 2027. My degree is in network security, and I came to security through networks, DevOps and a SOC.</p>
+        <p>My degree is in network security, and I came to security through networks, DevOps and a SOC.</p>
       </div>
     </section>
   </div>

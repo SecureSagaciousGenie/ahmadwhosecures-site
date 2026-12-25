@@ -8,7 +8,7 @@ export const site = {
   location: 'Remote, US clients',
   url: 'https://ahmadwhosecures.is-a.dev',
   description:
-    "A customer sent you a security questionnaire and nobody at your company does security. See what they'll ask, what to fix first and samples you can copy. ISO 27001, SOC 2, PCI DSS, CMMC and AI security.",
+    'Ahmad Shaukat is a principal information security engineer. Forensics, compliance programs for CMMC, NIST SP 800-171 and ISO 27001, AI security and detection, with the evidence to back it up.',
   linkedin: 'https://www.linkedin.com/in/ahmadshkt/',
   github: 'https://github.com/SecureSagaciousGenie',
   source: 'https://github.com/SecureSagaciousGenie/ahmadwhosecures-site',
@@ -22,5 +22,5 @@ export const nav = [
   { href: '/check/', label: 'Audit check' },
   { href: '/tools/', label: 'Tools' },
   { href: '/about/', label: 'About' },
-  { href: '/contact/', label: 'Contact' },
 ];
+export const action = { href: '/hiring/', label: 'Hire me' };

@@ -25,7 +25,6 @@ export const experience = [
 
 export const credentials = [
   { name: 'Degree', detail: 'Bachelor of Information Technology (Network Security), TAFE NSW' },
-  { name: 'Working towards', detail: 'Risk Management Framework course, ISC2 Certified in Cybersecurity and, in 2027, CISSP' },
 ];
 
 export const skills = [

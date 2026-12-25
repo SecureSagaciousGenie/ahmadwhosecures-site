@@ -5,6 +5,10 @@ evidence: Software installs, admin rights, USB storage, phone access by tier, ou
 kind: Zero trust workplace
 art: lockdown
 artAlt: Linocut of a guard dog with a red collar sitting in front of a heavy closed door
+built:
+  - Phone access tiers
+  - App control rules
+  - USB block
 frameworks:
   - Application control
   - Access tiers

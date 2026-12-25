@@ -163,7 +163,9 @@ function initCheck() {
   const root = qs('[data-check]');
   const out = root && qs('[data-check-out]', root);
   if (!root || !out) return;
-  const rows = qsa('.chk-list > li', root);
+  // Each audit has its own list of questions. Only the chosen one is counted.
+  const chosen = () => qs<HTMLInputElement>('.chk-audit input:checked', root)?.value ?? 'any';
+  const rows = () => qsa(`[data-set="${chosen()}"] > li`, root);
   const count = qs('[data-n]', out)!;
   const say = qs('[data-say]', out)!;
   const gapsBox = qs('[data-gaps]', out)!;
@@ -173,17 +175,17 @@ function initCheck() {
   const intro = say.textContent ?? '';
 
   const read = () =>
-    rows.map((li) => ({
+    rows().map((li) => ({
       name: li.dataset.name ?? '',
       first: li.dataset.first ?? '',
       file: li.dataset.file ?? '',
       answer: qs<HTMLInputElement>('input:checked', li)?.value ?? '',
     }));
 
-  const verdict = (yes: number, left: number) => {
-    if (left === rows.length) return intro;
+  const verdict = (yes: number, left: number, total: number) => {
+    if (left === total) return intro;
     if (left) return `${left} ${left === 1 ? 'question' : 'questions'} left. "Not sure" counts as a gap, because an auditor will ask you to show it.`;
-    if (yes === rows.length) return 'All eight are covered. Now ask someone to open the evidence for each one. If a file takes more than five minutes to find, treat it as a gap.';
+    if (yes === total) return 'All eight are covered. Now ask someone to open the evidence for each one. If a file takes more than five minutes to find, treat it as a gap.';
     if (yes >= 5) return 'You have most of what they look for first. Close the gaps below before the date.';
     if (yes >= 2) return "That's fixable. The list below is in the order I'd fix it, so you can start at the top and ignore the rest for now.";
     return "Don't book the audit yet. Do the first item this week and leave the rest alone until it's finished.";
@@ -194,8 +196,8 @@ function initCheck() {
     const yes = all.filter((r) => r.answer === 'yes').length;
     const left = all.filter((r) => !r.answer).length;
     const gaps = all.filter((r) => r.answer in words);
-    count.textContent = `${yes} of ${rows.length}`;
-    say.textContent = verdict(yes, left);
+    count.textContent = `${yes} of ${all.length}`;
+    say.textContent = verdict(yes, left, all.length);
     gapsBox.hidden = gaps.length === 0;
     list.replaceChildren(
       ...gaps.map((g) => {
@@ -225,7 +227,18 @@ function initCheck() {
     window.setTimeout(() => (copy.textContent = 'Copy the list'), 1800);
   });
 
-  root.addEventListener('change', update);
+  // On the check page the address names the audit, so /check/#pci opens the PCI DSS questions.
+  const linked = location.pathname.startsWith('/check/');
+  const open = () => {
+    const pick = linked && qsa<HTMLInputElement>('.chk-audit input', root).find((i) => i.value === location.hash.slice(1));
+    if (pick) pick.checked = true;
+  };
+  root.addEventListener('change', (e) => {
+    if (linked && (e.target as HTMLElement).closest('.chk-audit')) history.replaceState(null, '', `#${chosen()}`);
+    update();
+  });
+  window.addEventListener('hashchange', () => (open(), update()));
+  open();
   update();
 }
 

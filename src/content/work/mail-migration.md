@@ -5,6 +5,10 @@ evidence: Phases, mailbox grouping, the migration account, size forecasts, write
 kind: Migration
 art: migration
 artAlt: Linocut of a goose in flight carrying a red envelope in its beak
+built:
+  - Phased cutover
+  - Sign-in policies
+  - Size forecast
 frameworks:
   - Phased cutover
   - Identity baseline

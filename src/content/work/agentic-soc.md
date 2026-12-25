@@ -5,13 +5,16 @@ evidence: How the tasks are split, agent permissions, approval steps, text writt
 kind: Security operations
 art: agentic
 artAlt: Linocut of a human hand and a robot hand holding the same red lever
+built:
+  - Agent permissions
+  - Approval steps
+  - Task split
 frameworks:
   - Alert triage
   - Agent permissions
   - Approval gates
   - Audit logging
 order: 3
-fresh: true
 related:
   - decoys-for-ai-pentest-agents
   - single-node-siem-decisions

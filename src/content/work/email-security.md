@@ -5,13 +5,16 @@ evidence: SPF, DKIM and DMARC, look-alike domains, encryption rules, forwarding 
 kind: Email security
 art: letter
 artAlt: Linocut of a folded letter closed with a large red wax seal
+built:
+  - Sender checks
+  - Encryption rules
+  - Look-alike checks
 frameworks:
   - Sender authentication
   - Anti-phishing
   - Automatic encryption
   - Mail flow rules
 order: 2
-fresh: true
 related:
   - mandatory-mfa-and-the-migration-account
 ---

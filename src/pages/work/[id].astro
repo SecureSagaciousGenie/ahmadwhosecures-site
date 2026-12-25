@@ -27,6 +27,7 @@ const sections = headings.filter((h) => h.depth === 2);
         <p class="back"><a href="/work/">Case studies</a></p>
         <h1>{entry.data.title}</h1>
         <p class="lede">{entry.data.claim}</p>
+        <ul class="built" aria-label="What I engineered">{entry.data.built.map((b) => <li>{b}</li>)}</ul>
       </div>
       <img src={`/art/${entry.data.art}.svg`} alt={entry.data.artAlt} width="400" height="400" />
     </header>
@@ -50,7 +51,6 @@ const sections = headings.filter((h) => h.depth === 2);
         <div class="brief">
           <p>What this covers</p>
           <p>{entry.data.evidence}</p>
-          <p>{entry.data.frameworks.join(', ')}</p>
           {entry.data.statusNote && <p>{entry.data.statusNote}</p>}
         </div>
       </aside>

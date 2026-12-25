@@ -5,6 +5,10 @@ evidence: The search page, view-only documents, the upload form and its approval
 kind: Records and lifecycle
 art: archive
 artAlt: Linocut of an open archive drawer with one red file standing up among the cards
+built:
+  - Agreement search
+  - Approval form
+  - Leaver steps
 frameworks:
   - Document control
   - Approval workflow

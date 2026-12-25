@@ -5,13 +5,16 @@ evidence: The file sharing clean-up, data rules on prompts, approved tools, who 
 kind: AI security
 art: parrot
 artAlt: Linocut of a wind-up parrot with a red key in its back, sitting on a locked chest
+built:
+  - Prompt rules
+  - Sharing review
+  - Approved tool list
 frameworks:
   - Data loss prevention
   - AI usage policy
   - ISO/IEC 42001
   - OWASP Top 10 for LLM applications
 order: 1
-fresh: true
 related:
   - ai-security-standards-sorted
 ---

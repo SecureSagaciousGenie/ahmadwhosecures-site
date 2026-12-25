@@ -5,13 +5,16 @@ evidence: Account separation, guardrails, federated sign-in, the mail and docume
 kind: Cloud and data
 art: landing
 artAlt: Linocut of a closed canal lock with a red narrowboat waiting inside
+built:
+  - Account structure
+  - Federated access
+  - Release approval
 frameworks:
   - Account separation
   - Federated identity
   - Release approval
   - Cost control
 order: 4
-fresh: true
 related: []
 ---
 

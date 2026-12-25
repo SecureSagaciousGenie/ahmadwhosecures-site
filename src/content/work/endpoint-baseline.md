@@ -5,6 +5,10 @@ evidence: Read-only audits, clean-up scripts, upgrade readiness and access tiers
 kind: Endpoint and identity
 art: endpoint
 artAlt: Linocut of an open laptop with a large old key hanging on a red ribbon
+built:
+  - Read-only audit script
+  - Clean-up scripts
+  - Access tiers
 frameworks:
   - Remote management
   - Scripted remediation

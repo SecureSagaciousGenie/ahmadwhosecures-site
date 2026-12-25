@@ -5,6 +5,10 @@ evidence: The enclave decision, Level 1 on the commercial side, the security pla
 kind: Compliance program
 art: program
 artAlt: Linocut of three heavy ledgers tied with string and a red ribbon
+built:
+  - CUI boundary
+  - Security plan
+  - Evidence map
 frameworks:
   - CMMC Level 1 and Level 2
   - NIST SP 800-171

@@ -7,6 +7,10 @@ art: tool
 artAlt: Linocut of a hand turning back the hands of a clock along a red arrow
 status: Shipped
 statusNote: Public on GitHub under the MIT license. Under active development.
+built:
+  - Rollback script
+  - 327 automated tests
+  - Compromise check
 frameworks:
   - Hardening
   - Rollback

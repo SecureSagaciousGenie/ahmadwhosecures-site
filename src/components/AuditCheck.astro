@@ -1,51 +1,47 @@
 ---
 // Author: Ahmad Shaukat
-// Eight questions an auditor is likely to ask. Tips appear with CSS alone; the script adds the count and the list.
-import { questions } from '../lib/check';
-import { audits } from '../lib/crosswalk';
+// Each audit has its own eight questions. CSS shows the chosen set and the tips; the script adds the count and the list.
+import { sets } from '../lib/check';
+import { lower } from '../lib/text';
 import { site } from '../site.config';
-// Lowercase the first letter unless the word is an acronym such as DNS.
-const lower = (s: string) => (/^[A-Z][a-z]/.test(s) ? s[0].toLowerCase() + s.slice(1) : s);
-// People ask for "CMMC" by name. The references underneath are the 800-171 ones.
-const pick = (k: string, n: string) => (k === 'nist' ? `CMMC or ${n}` : n);
 const answers = [['yes', 'Yes'], ['maybe', 'Not sure'], ['no', 'No']];
 ---
 
 <div class="chk" data-check data-source={`${site.url.replace('https://', '')}/check/`}>
   <div>
     <fieldset class="chk-audit">
-      <legend>Which audit is it?</legend>
+      <legend>Who's asking?</legend>
       <div class="seg">
-        <label><input type="radio" name="chk-audit" value="none" checked /><span>Not sure yet</span></label>
-        {audits.map(([k, n]) => <label><input type="radio" name="chk-audit" value={k} /><span>{pick(k, n)}</span></label>)}
+        {sets.map((s, i) => <label><input type="radio" name="chk-audit" value={s.id} checked={i === 0} /><span>{s.label}</span></label>)}
       </div>
     </fieldset>
-    <ol class="chk-list">
-      {questions.map((q, i) => (
-        <li data-name={q.name} data-first={q.first} data-file={q.file}>
-          <fieldset>
-            <legend>{q.question}</legend>
-            <div class="seg">
-              {answers.map(([v, t]) => <label><input type="radio" name={`chk-${i}`} value={v} /><span>{t}</span></label>)}
+    {sets.map((s) => (
+      <ol class="chk-list" data-set={s.id}>
+        {s.questions.map((q, i) => (
+          <li data-name={q.name} data-first={q.first} data-file={q.file}>
+            <fieldset>
+              <legend>{q.question}</legend>
+              <div class="seg">
+                {answers.map(([v, t]) => <label><input type="radio" name={`chk-${s.id}-${i}`} value={v} /><span>{t}</span></label>)}
+              </div>
+            </fieldset>
+            <div class="chk-tip">
+              <p>{q.first}</p>
+              <p>They would ask for: {lower(q.file)}.{q.ref && <> Reference: {q.ref}.</>}</p>
             </div>
-          </fieldset>
-          <div class="chk-tip">
-            <p><b>Where to start.</b> {q.first}</p>
-            <p>An auditor would ask for: {lower(q.file)}.</p>
-            {audits.map(([k, n]) => <p class="chk-ref" data-a={k}>{n}: {q.refs[k]}</p>)}
-          </div>
-        </li>
-      ))}
-    </ol>
+          </li>
+        ))}
+      </ol>
+    ))}
   </div>
-  <aside class="chk-out" aria-live="polite" data-check-out>
-    <p class="chk-n" data-n>0 of {questions.length}</p>
+  <aside class="chk-out" data-check-out aria-live="polite">
+    <p class="chk-n" data-n>0 of 8</p>
     <p data-say>Answer the eight questions. It takes about two minutes, and your answers stay in this browser.</p>
     <div data-gaps hidden>
       <p class="chk-h">Where I'd start</p>
       <ol></ol>
       <p>If nobody in the company has time for this list, that's the work I do.</p>
-      <p class="go"><button type="button" class="btn" data-copy-gaps>Copy the list</button> <a href={site.linkedin} rel="me noopener">Send it to me on LinkedIn</a></p>
+      <p class="go"><button class="btn" type="button" data-copy-gaps>Copy the list</button> <a href={site.linkedin} rel="me noopener">Send it to me on LinkedIn</a></p>
     </div>
     <noscript><p>The count needs JavaScript. The tips under each question work without it.</p></noscript>
   </aside>

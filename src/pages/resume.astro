@@ -37,7 +37,7 @@ const short = (u: string) => u.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/,
       <p class="fine">Employers are described by industry. Names and dates are on LinkedIn.</p>
     </section>
     <section>
-      <h2>Selected work</h2>
+      <h2>What I've engineered</h2>
       <ul>{work.map(([t, d, h]) => <li><h3><a href={h}>{t}</a></h3><p>{d}</p></li>)}</ul>
     </section>
     <section>

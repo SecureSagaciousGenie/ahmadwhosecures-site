@@ -15,10 +15,13 @@ const work = defineCollection({
     kind: z.string(),
     art: z.string(),
     artAlt: z.string(),
-    fresh: z.boolean().default(false),
     status: z.enum(['Shipped']).optional(),
     statusNote: z.string().optional(),
+    // Things I engineered for this piece of work, shown as tags. `frameworks` only feeds the search.
+    built: z.array(z.string()).min(3),
     frameworks: z.array(z.string()),
+    // Optional short version for the home page. The first figure in the text is shown next to it.
+    home: z.object({ title: z.string(), text: z.array(z.string()).min(1), link: z.string() }).optional(),
     order: z.number(),
     related: z.array(z.string()).default([]),
   }),
