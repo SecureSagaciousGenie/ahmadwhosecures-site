@@ -1,9 +1,10 @@
 ---
 // Author: Ahmad Shaukat
-// The closing block: one small thing to send, and what happens after it arrives.
+// The closing block: one small thing to send, what happens after it arrives and who will answer.
 import { site } from '../site.config';
-interface Props { title: string; text: string }
-const { title, text } = Astro.props;
+import { face } from '../lib/face';
+interface Props { title: string; text: string; portrait?: boolean }
+const { title, text, portrait = true } = Astro.props;
 ---
 
 <section class="call" aria-labelledby="cta-title">
@@ -13,6 +14,8 @@ const { title, text } = Astro.props;
       <p>{text}</p>
       <p class="go"><a class="btn" href={site.linkedin} rel="me noopener">Message me on LinkedIn</a></p>
     </div>
-    <img src="/art/chair.svg" alt="" width="1125" height="1298" loading="lazy" />
+    {portrait
+      ? <img class="call-face" src={face.src} alt={`Portrait of ${site.name}`} width={face.width} height={face.height} loading="lazy" />
+      : <img src="/art/chair.svg" alt="" width="1125" height="1298" loading="lazy" />}
   </div>
 </section>

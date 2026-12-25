@@ -13,6 +13,7 @@ import Call from '../components/Call.astro';
 import { getCollection } from 'astro:content';
 import { byNewest } from '../lib/sort';
 import { site } from '../site.config';
+import { faceSmall } from '../lib/face';
 
 const work = await getCollection('work');
 // Cases with a `home` block get their short version under the table, next to a picture.
@@ -39,7 +40,10 @@ const tags = [
     <div class="hero-copy">
       <NameMorph />
       <p class="hero-lead"><span>Ask me if you're secure.</span> <span>I won't say yes until I've checked.</span></p>
-      <p class="hero-role">{site.role} <a href="/resume/">Read my resume</a></p>
+      <div class="hero-id">
+        <img src={faceSmall.src} alt={`Portrait of ${site.name}`} width={faceSmall.width} height={faceSmall.height} />
+        <p class="hero-role">{site.role} <a href="/resume/">Read my resume</a></p>
+      </div>
       <p class="hero-go"><a class="btn" href="#table">See how I'd answer</a></p>
     </div>
     <div class="hero-art" role="img" aria-label="Linocut of a lighthouse built from stacked files and ledgers, its red beam finding a small boat at sea">

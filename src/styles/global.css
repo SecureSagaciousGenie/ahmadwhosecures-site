@@ -67,8 +67,10 @@ kbd { font: 500 0.75em var(--mono); }
 .hero-name { font-weight: 700; font-size: calc(7 * var(--u)); line-height: 1.02; letter-spacing: -0.04em; }
 .hero-lead { margin-top: calc(1.2 * var(--u)); font: 500 clamp(1.3rem, 2.25 * var(--u), 2.7rem)/1.34 var(--slab); letter-spacing: -0.02em; }
 .hero-lead span { display: block; white-space: nowrap; }
-.hero-role { margin-top: calc(1.25 * var(--u)); font: 600 clamp(1rem, 1.15 * var(--u), 1.4rem)/1.3 var(--text); color: var(--soft); }
-.hero-role a { display: inline-block; margin-left: 0.7em; color: var(--ink); }
+.hero-id { display: flex; align-items: center; gap: 0.95rem; margin-top: calc(1.35 * var(--u)); }
+.hero-id img { flex: none; width: clamp(4.1rem, 5.6 * var(--u), 6.4rem); aspect-ratio: 1; background: var(--shade); }
+.hero-role { font: 600 clamp(1rem, 1.15 * var(--u), 1.4rem)/1.3 var(--text); color: var(--soft); }
+.hero-role a { display: block; width: max-content; margin-top: 0.35em; color: var(--ink); }
 .hero-go { margin-top: calc(1.7 * var(--u)); }
 /* When the window is wider than the picture, the sea runs on to both sides. */
 @media (min-aspect-ratio: 16/10) and (min-width: 62rem) {
@@ -261,7 +263,7 @@ kbd { font: 500 0.75em var(--mono); }
 .tries p { color: var(--soft); }
 
 /* Person */
-.portrait { width: min(100%, 26rem); border: var(--rule); }
+.portrait { width: min(100%, 26rem); aspect-ratio: 1; object-fit: cover; object-position: 50% 0; padding-top: 1.6rem; background: var(--shade); }
 .sec-t + .portrait { margin-top: 1.8rem; }
 /* What I can take on */
 .jobs { margin-top: 1.8rem; border-top: var(--rule); }
@@ -410,6 +412,7 @@ kbd { font: 500 0.75em var(--mono); }
 .call h2 { font-size: clamp(2.1rem, 4.6vw, 4.8rem); line-height: 1.1; max-width: 14ch; }
 .call p { margin-top: 1.5rem; max-width: 42rem; font-size: 1.2rem; }
 .call img { width: min(100%, 29rem); justify-self: center; align-self: end; }
+.call .call-face { padding-top: 2.4rem; background: var(--red); }
 .call + .ftr { border-top: 1px solid #2c456b; }
 .ftr { background: var(--ink); color: var(--paper); padding: clamp(2.5rem, 5vw, 5rem) var(--edge) 2rem; display: grid; grid-template-columns: auto 1fr auto auto; gap: 2rem clamp(2rem, 5vw, 6rem); }
 main:not(:has(.call)) + .ftr { margin-top: clamp(5rem, 9vw, 9rem); }
@@ -539,8 +542,7 @@ main:not(:has(.call)) + .ftr { margin-top: clamp(5rem, 9vw, 9rem); }
   .hero-name { font-size: 13.1cqw; }
   .hero-lead { margin-top: 0.9rem; font-size: 5.6cqw; }
   .hero-lead span { white-space: normal; text-wrap: balance; }
-  .hero-role { margin-top: 0.9rem; }
-  .hero-role a { margin: 0.35rem 0 0; }
+  .hero-id { margin-top: 1.1rem; }
   .hero-go { margin-top: 1.1rem; }
   .hero-art { width: 178%; margin-left: -73.3%; margin-top: 0.5rem; margin-bottom: -5%; }
   .call-g, .phead-case, .doors, .tries a, .jobs li, .cv li, .chk-list fieldset { grid-template-columns: minmax(0, 1fr); }

@@ -23,7 +23,7 @@ Source for [ahmadwhosecures.is-a.dev](https://ahmadwhosecures.is-a.dev): vendor-
 | `src/styles/global.css` | All styling and design tokens |
 | `public/_headers` | Security headers for Cloudflare Pages |
 | `public/.well-known/security.txt` | Security contact (RFC 9116); renew `Expires` before April 2027 |
-| `public/me/portrait.webp` | Optional portrait. Pages show it when the file exists |
+| `public/me/` | The portrait without its background, and a small crop for the header. `src/lib/face.ts` names both files |
 | `public/art/` | Two-ink illustrations and the mark, as SVG. `hero-beam` is separate so it can animate, and `hero-wide` carries the sea on to both sides of an ultra-wide window |
 | `public/diagrams/` | Article diagrams |
 | `public/_redirects` | Old article addresses |
