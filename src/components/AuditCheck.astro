@@ -6,6 +6,8 @@ import { audits } from '../lib/crosswalk';
 import { site } from '../site.config';
 // Lowercase the first letter unless the word is an acronym such as DNS.
 const lower = (s: string) => (/^[A-Z][a-z]/.test(s) ? s[0].toLowerCase() + s.slice(1) : s);
+// People ask for "CMMC" by name. The references underneath are the 800-171 ones.
+const pick = (k: string, n: string) => (k === 'nist' ? `CMMC or ${n}` : n);
 const answers = [['yes', 'Yes'], ['maybe', 'Not sure'], ['no', 'No']];
 ---
 
@@ -15,7 +17,7 @@ const answers = [['yes', 'Yes'], ['maybe', 'Not sure'], ['no', 'No']];
       <legend>Which audit is it?</legend>
       <div class="seg">
         <label><input type="radio" name="chk-audit" value="none" checked /><span>Not sure yet</span></label>
-        {audits.map(([k, n]) => <label><input type="radio" name="chk-audit" value={k} /><span>{n}</span></label>)}
+        {audits.map(([k, n]) => <label><input type="radio" name="chk-audit" value={k} /><span>{pick(k, n)}</span></label>)}
       </div>
     </fieldset>
     <ol class="chk-list">

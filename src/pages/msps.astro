@@ -2,6 +2,7 @@
 // Author: Ahmad Shaukat
 import Base from '../layouts/Base.astro';
 import Call from '../components/Call.astro';
+import { site } from '../site.config';
 
 const jobs = [
   ['Someone to watch the alerts', 'Plan the log collection, write the first rules and set up a clear hand-off to your team.', '/work/detection-response/', 'SIEM and forensics'],
@@ -13,7 +14,7 @@ const jobs = [
 ];
 const questions = [
   ['Will you talk to our clients?', 'Only if you want me to. I can also stay behind your team.'],
-  ['Which tools do you work with?', "I keep this site free of product names. Tell me your stack, and I'll tell you what I've used and what I'd have to learn."],
+  ['Which tools do you work with?', "I leave most product names off this site. Tell me your stack, and I'll tell you what I've used and what I'd have to learn."],
   ['How do we start?', 'With one client and one problem. You can see how I work before it touches anyone else.'],
 ];
 ---
@@ -24,6 +25,7 @@ const questions = [
       <div>
         <h1>You run an MSP</h1>
         <p class="lede">Your clients ask for security work that your team has no time for. I can take on the engineering while you keep the client.</p>
+        <p class="go"><a class="btn" href={site.linkedin} rel="me noopener">Message me on LinkedIn</a></p>
       </div>
       <img src="/art/detection.svg" alt="Linocut of an owl on a branch holding a red magnifying glass" width="400" height="400" />
     </header>

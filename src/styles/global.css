@@ -198,9 +198,9 @@ kbd { font: 500 0.75em var(--mono); }
 .jobs-h { font-weight: 700; }
 .qa { border-top: var(--rule); }
 .qa details { border-bottom: 1px solid var(--ink); }
-.qa summary { cursor: pointer; padding-block: 1rem; font: 800 1.25rem/1.25 var(--slab); letter-spacing: -0.02em; }
+.qa summary { cursor: pointer; padding: 1rem 0 1rem 1.35rem; text-indent: -1.35rem; font: 800 1.25rem/1.25 var(--slab); letter-spacing: -0.02em; }
 .qa summary::marker { color: var(--red); }
-.qa p { padding-bottom: 1.2rem; max-width: 42rem; font-size: 1.1rem; }
+.qa p { padding: 0 0 1.2rem 1.35rem; max-width: 42rem; font-size: 1.1rem; }
 
 /* Resume */
 .cv { max-width: 62rem; padding-top: 2.5rem; }
