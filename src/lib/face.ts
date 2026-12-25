@@ -1,4 +1,4 @@
 // Author: Ahmad Shaukat
-// The portrait used across the site. It has no background of its own, so the plate behind it is set in CSS.
-export const face = { src: '/me/portrait.webp', width: 795, height: 984 };
-export const faceSmall = { src: '/me/portrait-small.webp', width: 240, height: 240 };
+// The portrait used across the site, cut in the same two-ink style as the other pictures.
+export const face = { src: '/me/portrait.svg', width: 2385, height: 2952 };
+export const faceSmall = { src: '/me/portrait-small.svg', width: 240, height: 240 };
