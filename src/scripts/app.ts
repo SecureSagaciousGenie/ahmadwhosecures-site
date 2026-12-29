@@ -104,6 +104,37 @@ function initMorph() {
 
 
 
+/* The sky behind the lighthouse moves on its own, so it needs a way to stop. The choice is remembered in this browser.
+   With reduced motion it holds still until someone presses the button. */
+function initSky() {
+  const hero = qs('.hero:has(.sky)');
+  const button = hero && qs<HTMLButtonElement>('[data-sky-btn]', hero);
+  if (!hero || !button) return;
+  let state: string | null = null;
+  try {
+    state = localStorage.getItem('sky');
+  } catch {
+    /* storage can be blocked */
+  }
+  if (state !== 'on' && state !== 'off') state = reducedMotion() ? 'still' : 'on';
+  const show = () => {
+    hero.dataset.sky = state!;
+    button.textContent = state === 'on' ? 'Pause the sky' : 'Move the sky';
+  };
+  button.hidden = false;
+  show();
+  button.addEventListener('click', () => {
+    state = state === 'on' ? 'off' : 'on';
+    try {
+      localStorage.setItem('sky', state);
+    } catch {
+      /* the choice then lasts until the page closes */
+    }
+    show();
+  });
+  new IntersectionObserver(([entry]) => hero.toggleAttribute('data-away', !entry.isIntersecting)).observe(hero);
+}
+
 function initSim() {
   const sim = qs('[data-sim]');
   const out = sim && qs('[data-sim-out]', sim);
@@ -425,6 +456,7 @@ function initCopy() {
 
 initHeader();
 initMorph();
+initSky();
 initSim();
 initAccess();
 initCheck();

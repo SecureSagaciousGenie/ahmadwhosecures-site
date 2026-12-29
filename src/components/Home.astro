@@ -5,6 +5,7 @@
 import NameMorph from '../components/NameMorph.astro';
 import Table from '../components/Table.astro';
 import Tabs from '../components/Tabs.astro';
+import Sky from '../components/Sky.astro';
 import Boxes from '../components/Boxes.astro';
 import Looks from '../components/Looks.astro';
 import DayJob from '../components/DayJob.astro';
@@ -55,10 +56,12 @@ const { look } = Astro.props as { look: 1 | 2 };
       </div>
     </div>
     <div class="hero-art">
+      <Sky />
       <img class="hero-beam" src="/art/hero-beam.svg" alt="" width="4364" height="2456" />
       <img class="hero-ink" src="/art/hero-ink.svg" alt="Linocut of a lighthouse built from audit binders, its red beam finding a small boat at sea" width="4364" height="2456" fetchpriority="high" />
       <Tabs />
     </div>
+    <button class="sky-btn" type="button" data-sky-btn hidden>Pause the sky</button>
   </section>
 ) : (
   <section class="hero hero-2" aria-labelledby="hero-title">

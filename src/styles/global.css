@@ -677,6 +677,56 @@ main:not(:has(.call)) + .ftr { margin-top: clamp(5rem, 9vw, 9rem); }
 .ray { animation: ray 0.7s var(--ease-io) both; pointer-events: none; }
 @keyframes ray { from { clip-path: inset(0 0 0 74%); } to { clip-path: inset(0); } }
 
+/* The sky. Everything is placed in the units of the drawing: --k is one of its 4364 units. */
+.hero-art { --k: calc(100cqw / 4364); }
+.sky { position: absolute; inset: 0; z-index: 0; }
+.hero-art .sky-front { z-index: 1; pointer-events: none; }
+.hero-art .hero-beam { z-index: 2; pointer-events: none; }
+.hero-art .lt label { z-index: 3; }
+.hero-art .hero-ink { z-index: 4; }
+.hero-art::after { z-index: 3; }
+.hero-art .ray, .hero-art .lt legend { z-index: 5; }
+.hero-art .sky .sk { position: absolute; inset: auto; left: 0; top: calc(var(--y) * var(--k)); width: calc(var(--wd) * var(--k)); height: auto; translate: calc(var(--x, 4750) * var(--k)) calc(var(--dy, 0) * var(--k)); animation: var(--a); }
+.hero-art .sky .sk-in { position: relative; display: block; animation: var(--b); }
+.hero-art .sky .sk-in img { position: static; width: 100%; height: auto; }
+.sky svg, .hero-art .sky .sk-in .sk-bolt { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.sky a:hover, .sky a:hover .sk-in { animation-play-state: paused; }
+.sk-air { --x: 2150; --y: 150; --wd: 860; --a: sk-air 120s linear -61.9s infinite; --b: sk-bob 9s ease-in-out infinite alternate; }
+.sk-soc { --x: 3800; --y: 6; --wd: 560; --a: sk-sat 120s linear -9.0s infinite; --b: sk-tilt 11s ease-in-out infinite alternate; }
+.sk-storm { --x: 3740; --y: 60; --dy: 400; --wd: 700; --a: sk-storm 120s linear -24s infinite; }
+.sk-plane { --y: 262; --wd: 1180; opacity: 0; --a: sk-plane 120s linear -2.5s infinite; --b: sk-fly 3.4s ease-in-out infinite alternate; }
+.sk-noc { --y: 6; --wd: 560; opacity: 0; --a: sk-sat 120s linear -95s infinite; --b: sk-tilt 11s ease-in-out infinite alternate; }
+.sk-drone { --x: 2150; --y: 40; --wd: 440; opacity: 0; --a: sk-drone 120s ease-in-out infinite; --b: sk-bob 2.6s ease-in-out infinite alternate; }
+.sk-a { --x: 3560; --y: 560; --wd: 980; --a: sk-drift 420s linear -180s infinite; }
+.sk-b { --x: 2700; --y: 60; --wd: 640; --a: sk-drift 420s linear -285s infinite; }
+.sk-c { --x: 1650; --y: 470; --wd: 900; --a: sk-drift 420s linear -20s infinite; }
+.sky svg path { fill: none; stroke: var(--ink); stroke-width: 7; stroke-linecap: round; animation: sk-signal 2.4s linear infinite; }
+.sky svg path:nth-child(2) { animation-delay: 0.4s; }
+.sky svg path:nth-child(3) { animation-delay: 0.8s; }
+.sk-bolt { animation: sk-bolt 7s linear infinite; }
+@keyframes sk-air { 0% { translate: calc(4750 * var(--k)) 0; opacity: 0; } 1.79%, 52.98% { opacity: 1; } 59.52%, 100% { translate: calc(1750 * var(--k)) 0; opacity: 0; } }
+@keyframes sk-sat { 0% { translate: calc(4750 * var(--k)) 0; opacity: 0; } 0.71%, 21.19% { opacity: 1; } 23.81%, 100% { translate: calc(1750 * var(--k)) 0; opacity: 0; } }
+@keyframes sk-storm { 0.0% { translate: calc(4750 * var(--k)) calc(400 * var(--k)); opacity: 0; } 3.33% { translate: calc(4590 * var(--k)) calc(400 * var(--k)); opacity: 1; } 16.67% { translate: calc(3800 * var(--k)) calc(400 * var(--k)); opacity: 1; } 50.83% { translate: calc(3570 * var(--k)) calc(400 * var(--k)); opacity: 1; } 60.83% { translate: calc(3020 * var(--k)) calc(170 * var(--k)); opacity: 1; } 68.33% { translate: calc(2620 * var(--k)) calc(0 * var(--k)); opacity: 1; } 80.83% { translate: calc(2050 * var(--k)) calc(0 * var(--k)); opacity: 1; } 87.5%, 100% { translate: calc(1750 * var(--k)) 0; opacity: 0; } }
+@keyframes sk-storm-s { 0%, 55.83% { translate: calc(3300 * var(--k)) 0; opacity: 0; } 59.17%, 80.83% { opacity: 1; } 87.5%, 100% { translate: calc(1750 * var(--k)) 0; opacity: 0; } }
+@keyframes sk-plane { 0% { translate: calc(4750 * var(--k)) 0; opacity: 0; } 0.85%, 25.28% { opacity: 1; } 28.41%, 100% { translate: calc(1750 * var(--k)) 0; opacity: 0; } }
+@keyframes sk-drone { 0%, 68.33% { translate: calc(2360 * var(--k)) calc(-320 * var(--k)); opacity: 0; } 70.0% { opacity: 1; } 72.08% { translate: calc(2260 * var(--k)) 0; } 77.08% { translate: calc(2160 * var(--k)) calc(30 * var(--k)); } 77.92% { opacity: 1; } 79.58%, 100% { translate: calc(2000 * var(--k)) calc(-320 * var(--k)); opacity: 0; } }
+@keyframes sk-drift { 0% { translate: calc(4900 * var(--k)) 0; opacity: 0; } 6%, 90% { opacity: 1; } 100% { translate: calc(1450 * var(--k)) 0; opacity: 0; } }
+@keyframes sk-bob { from { translate: 0 -3%; rotate: -0.7deg; } to { translate: 0 3%; rotate: 0.7deg; } }
+@keyframes sk-tilt { from { rotate: -5deg; } to { rotate: 6deg; } }
+@keyframes sk-fly { from { translate: 0 -5%; transform: skewY(-0.7deg); } to { translate: 0 5%; transform: skewY(0.8deg); } }
+@keyframes sk-signal { 0%, 60%, 100% { opacity: 0.12; } 20% { opacity: 1; } }
+@keyframes sk-bolt { 0%, 4% { opacity: 1; } 5% { opacity: 0.2; } 7%, 13% { opacity: 1; } 19%, 88% { opacity: 0; } 90%, 100% { opacity: 1; } }
+.sky-btn { position: absolute; z-index: 6; right: var(--edge); bottom: 1.4rem; font: 600 0.92rem/1.2 var(--text); color: var(--paper); background: var(--ink); border: 1px solid #5d7aa6; padding: 0.45rem 0.8rem; cursor: pointer; }
+.sky-btn:hover { background: var(--paper); color: var(--ink); }
+.hero:is([data-sky='off'], [data-away]) .sky *, .hero:is([data-sky='off'], [data-away]) .sky { animation-play-state: paused; }
+/* With reduced motion the sky holds still until someone asks it to move. */
+@media (prefers-reduced-motion: reduce) {
+  .hero:is([data-sky='on'], [data-sky='off']) .sky .sk { animation: var(--a) !important; }
+  .hero:is([data-sky='on'], [data-sky='off']) .sky .sk-in { animation: var(--b) !important; }
+  .hero[data-sky='on'] .sky svg path { animation: sk-signal 2.4s linear infinite !important; }
+  .hero:is([data-sky='off'], [data-away]) .sky * { animation-play-state: paused !important; }
+}
+
 /* Look 2: navy, one plain typeface and a wall of boxes with a light on the open one */
 [data-look='2'] { --slab: var(--text); }
 [data-look='2'] :is(h1, h2) { font-weight: 800; letter-spacing: -0.035em; line-height: 1.08; }
@@ -741,6 +791,8 @@ main:not(:has(.call)) + .ftr { margin-top: clamp(5rem, 9vw, 9rem); }
   .hero-2 .hero-name { font-size: 13.8cqw; }
   .hero-go .btn { font-size: clamp(0.94rem, 4.2vw, 1.05rem); letter-spacing: -0.01em; padding-inline: clamp(0.7rem, 3vw, 1.2rem); }
   .hero:not(.hero-2) .hero-art { width: 205%; margin-left: -97.2%; margin-top: 0; }
+  .sk-storm { --dy: 0; opacity: 0; --a: sk-storm-s 120s linear -24s infinite; }
+  .sky-btn { bottom: 0.9rem; }
   /* On a phone the tabs come out on the other side, where the screen has room. */
   .lt legend { left: 83.4%; right: auto; top: 19.4%; width: 6.45em; text-align: left; font-size: clamp(0.82rem, 1.8cqw, 1rem); }
   .lt label { left: var(--x); right: auto; }
