@@ -1,0 +1,16 @@
+---
+// Author: Ahmad Shaukat
+// Index tabs on the five layers of the lighthouse. Pick an audit and the beam carries one of the questions it brings.
+import { audits } from '../lib/audits';
+---
+
+<fieldset class="lt">
+  <legend>Which audit is coming?</legend>
+  {audits.map((a, i) => <label class={`lt-${i + 1}`}><input type="radio" name="audit" value={a.id} checked={i === 0} /><span>{a.label}</span></label>)}
+</fieldset>
+{audits.map((a, i) => (
+  <picture class="ray" data-ray={a.id}>
+    <source media="(max-width: 47rem)" srcset={`/art/ray-${a.id}-s.svg`} />
+    <img src={`/art/ray-${a.id}.svg`} alt={`In the light: ${a.ask}`} width="4364" height="2456" loading={i === 0 ? 'eager' : 'lazy'} />
+  </picture>
+))}

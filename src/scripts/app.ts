@@ -240,6 +240,15 @@ function initCheck() {
   window.addEventListener('hashchange', () => (open(), update()));
   open();
   update();
+
+  // The audit picked on the first screen is the one the questions further down open with.
+  qsa<HTMLInputElement>('.hero [name="audit"]').forEach((input) =>
+    input.addEventListener('change', () => {
+      const same = qsa<HTMLInputElement>('.chk-audit input', root).find((i) => i.value === input.value);
+      if (same) same.checked = true;
+      update();
+    }),
+  );
 }
 
 function initPrint() {

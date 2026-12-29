@@ -17,9 +17,10 @@ interface Props {
   description?: string;
   type?: 'website' | 'article';
   published?: Date;
+  look?: string;
 }
 
-const { title, description = site.description, type = 'website', published } = Astro.props;
+const { title, description = site.description, type = 'website', published, look } = Astro.props;
 const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | ${site.role}`;
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const ogImage = new URL('/og.png', site.url).href;
@@ -27,7 +28,7 @@ const built = new Date();
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-look={look}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />

@@ -1,0 +1,10 @@
+---
+// Author: Ahmad Shaukat
+// Preview only: switches between the two first screens.
+const two = Astro.url.pathname.startsWith('/modern');
+---
+
+<nav class="looks" aria-label="Compare the two looks">
+  <a href="/" aria-current={two ? undefined : 'page'}>Look 1: lighthouse</a>
+  <a href="/modern/" aria-current={two ? 'page' : undefined}>Look 2: modern</a>
+</nav>

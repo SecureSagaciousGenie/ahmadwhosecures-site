@@ -84,7 +84,7 @@ kbd { font: 500 0.75em var(--mono); }
 }
 @media (min-width: 47.01rem) {
   /* The text keeps to the page margin, so the picture moves right until the beam clears the button, as long as the lighthouse stays in the window. */
-  .hero-art { margin-left: clamp((100% - var(--w)) / 2 - var(--w) * 0.021, var(--edge) + max(87 * var(--u), 65 * var(--u) + 16.8rem) + 14.8rem - var(--w) * 0.966, 100% - var(--w) * 0.862); }
+  .hero-art { margin-left: clamp((100% - var(--w)) / 2 - var(--w) * 0.021, var(--edge) + max(87 * var(--u), 65 * var(--u) + 18.5rem) + 14.8rem - var(--w) * 0.966, 100% - var(--w) * 0.862); }
   .hero-art::after { content: ''; position: absolute; top: 0; left: -80.2%; width: 260.08%; height: 100%; background: url('/art/hero-wide.svg') 0 0 / 100% 100% no-repeat; }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -650,3 +650,105 @@ main:not(:has(.call)) + .ftr { margin-top: clamp(5rem, 9vw, 9rem); }
 
 /* Tight tracking pulls the last letter past its box, so each clipped slot gets a little room. */
 .hn-who, .fl { box-sizing: content-box; padding-right: 0.06em; margin-right: -0.06em; }
+
+/* Look 1: index tabs on the lighthouse and one question set in the beam.
+   The tabs sit in the open space under the beam and slip behind the tower. */
+.hero-ink { z-index: 1; pointer-events: none; }
+.hero-art::after { pointer-events: none; }
+.hero-art { container-type: inline-size; }
+.lt legend { position: absolute; z-index: 2; right: 40.6%; top: 63.4%; font: 700 clamp(0.88rem, 1.45cqw, 1.6rem)/1.2 var(--text); white-space: nowrap; }
+.lt label { position: absolute; z-index: 0; right: calc(100% - var(--x)); top: var(--y); translate: 0 -50%; cursor: pointer; }
+.lt input, .bx-pick input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.lt span { display: block; padding: 0.42em 1.1em 0.42em 0.8em; border: 2px solid var(--ink); border-right: 0; background: var(--paper); font: 700 clamp(0.76rem, 1.3cqw, 1.5rem)/1.2 var(--text); white-space: nowrap; transition: padding 0.25s var(--ease-io), background 0.2s; }
+.lt label:hover span { padding-left: 1.2em; }
+.lt input:checked + span { background: var(--act); color: #fff; padding-left: 1.5em; }
+.lt input:focus-visible + span, .bx-pick input:focus-visible + span { outline: 3px solid var(--red); outline-offset: 3px; }
+.lt-1 { --x: 72.78%; --y: 41.6%; }
+.lt-2 { --x: 72.14%; --y: 48%; }
+.lt-3 { --x: 71.52%; --y: 54.4%; }
+.lt-4 { --x: 71.17%; --y: 60.8%; }
+.lt-5 { --x: 70.51%; --y: 67.2%; }
+.hero-art .ray { display: none; position: absolute; inset: 0; z-index: 1; }
+.hero-art:has([value='nist']:checked) .ray[data-ray='nist'],
+.hero-art:has([value='iso']:checked) .ray[data-ray='iso'],
+.hero-art:has([value='soc2']:checked) .ray[data-ray='soc2'],
+.hero-art:has([value='pci']:checked) .ray[data-ray='pci'],
+.hero-art:has([value='ai']:checked) .ray[data-ray='ai'] { display: block; }
+.ray { animation: ray 0.7s var(--ease-io) both; pointer-events: none; }
+@keyframes ray { from { clip-path: inset(0 0 0 74%); } to { clip-path: inset(0); } }
+
+/* Look 2: navy, one plain typeface and a wall of boxes with a light on the open one */
+[data-look='2'] { --slab: var(--text); }
+[data-look='2'] :is(h1, h2) { font-weight: 800; letter-spacing: -0.035em; line-height: 1.08; }
+[data-look='2'] h3 { letter-spacing: -0.015em; }
+[data-look='2'] .room { margin-top: clamp(4.5rem, 8vw, 8rem); }
+[data-look='2'] .room::before { display: none; }
+[data-look='2'] body:has(.hero-2) .hdr { background: var(--ink); color: var(--paper); }
+[data-look='2'] body:has(.hero-2) .hdr :is(.act, .find) { border-color: currentColor; color: inherit; }
+[data-look='2'] body:has(.hero-2) .hdr .act:hover { background: var(--paper); color: var(--ink); }
+[data-look='2'] body:has(.hero-2) .hdr .brand:hover { color: inherit; }
+[data-look='2'] body:has(.hero-2) .hdr kbd { color: var(--line); }
+.hero-2 { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2rem clamp(2rem, 5vw, 6rem); align-items: center; background: var(--ink); color: var(--paper); padding: 0.5rem var(--edge) clamp(2.5rem, 5vw, 4rem); min-height: calc(100svh - 5.6rem); overflow: clip; }
+.hero-2 .hero-copy { position: relative; left: 0; top: 0; }
+.hero-2 .hero-name { font-weight: 800; letter-spacing: -0.05em; font-size: min(7 * var(--u), 7.6rem); }
+.hero-2 .hero-lead { font-weight: 600; letter-spacing: -0.025em; }
+.hero-2 .hero-role { color: var(--line); }
+.hero-2 .hero-role a { color: inherit; }
+.hero-2 .btn:hover { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+.bx { --side: clamp(23rem, 40vw, 38rem); width: var(--side); }
+.bx-pick { position: relative; z-index: 1; }
+.bx-pick legend { font: 700 1.1rem/1.2 var(--text); margin-bottom: 0.8rem; }
+.bx-pick > div { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.bx-pick label { position: relative; }
+.bx-pick span { display: block; padding: 0.5rem 0.74rem; border: 2px solid #6d87ad; font: 600 1rem/1.3 var(--text); }
+.bx-pick input:hover + span { border-color: var(--paper); }
+.bx-pick input:checked + span { background: var(--paper); border-color: var(--paper); color: var(--ink); }
+.bx-set { display: none; }
+.bx:has([value='nist']:checked) [data-bx='nist'], .bx:has([value='iso']:checked) [data-bx='iso'], .bx:has([value='soc2']:checked) [data-bx='soc2'], .bx:has([value='pci']:checked) [data-bx='pci'], .bx:has([value='ai']:checked) [data-bx='ai'] { display: block; }
+.bx-wall { --h: clamp(19rem, 100svh - 22.4rem, 34rem); --p: min(var(--side) / var(--cols), var(--h) / var(--rows)); position: relative; display: grid; grid-template-columns: repeat(var(--cols), var(--p)); grid-auto-rows: var(--p); height: var(--h); margin-block: 1.4rem 1.1rem; width: calc(var(--p) * var(--cols)); }
+.bx-wall::before { content: ''; position: absolute; left: calc(var(--p) * var(--lx)); top: calc(var(--p) * var(--ly)); width: calc(var(--h) * 2.1); aspect-ratio: 1; translate: -50% -50%; pointer-events: none; background: radial-gradient(circle closest-side, rgb(214 230 255 / 0.95) 0, rgb(132 176 243 / 0.78) 14%, rgb(74 126 214 / 0.5) 34%, rgb(40 84 164 / 0.22) 62%, transparent); transition: scale 0.8s var(--ease-io); }
+.bx-wall > * { position: relative; margin: calc(var(--p) * 0.075); }
+.bx-wall > i { border: 2px solid rgb(255 255 255 / 0.75); background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><path d='M9 21.5c3 2.3 5.2 5 7 8.500C20 21 25.500 14 32 8.500' fill='none' stroke='%23fff' stroke-width='4.2' stroke-linecap='round' stroke-linejoin='round'/></svg>") 50% 50% / 74% no-repeat; opacity: clamp(0.34, 1.08 - var(--d) * 0.1, 1); transition: opacity 0.6s calc(var(--d) * 60ms); }
+.bx-wall > .bx-1 { background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><path d='M8 19c3.500 2.500 6 6 7.500 10.500C19.500 21 24 15.500 33 9.500' fill='none' stroke='%23fff' stroke-width='4.2' stroke-linecap='round' stroke-linejoin='round'/></svg>"); }
+.bx-wall > .bx-2 { background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><path d='M10 22.500c2.500 1.500 4.500 4 6 7.500C19 22.500 24.500 13 30.500 7' fill='none' stroke='%23fff' stroke-width='4.2' stroke-linecap='round' stroke-linejoin='round'/></svg>"); }
+.bx-open { display: block; background: var(--red); cursor: pointer; transition: background 0.25s, scale 0.25s var(--ease-io); }
+.bx-open:hover { scale: 1.08; }
+.bx-open input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.bx-open svg { display: block; width: 74%; margin: 13%; fill: none; stroke: #fff; stroke-width: 4.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 46; stroke-dashoffset: 46; transition: stroke-dashoffset 0.4s var(--ease-io); }
+.bx-open:has(:checked) { background: var(--ink); outline: 2px solid var(--paper); outline-offset: -2px; }
+.bx-open:has(:checked) svg { stroke-dashoffset: 0; }
+.bx-open:has(:focus-visible) { outline: 3px solid var(--paper); outline-offset: 3px; }
+.bx-wall:has(:checked) > i { opacity: 1; }
+.bx-wall:has(:checked)::before { scale: 1.35; }
+.bx-say { position: relative; min-height: 6.6rem; max-width: 35rem; }
+.bx-say b { display: block; font: 700 1.25rem/1.3 var(--text); letter-spacing: -0.01em; }
+.bx-say span { display: block; margin-top: 0.35rem; line-height: 1.5; }
+.bx-yes, .bx-wall:has(:checked) + .bx-say .bx-no { display: none; }
+.bx-wall:has(:checked) + .bx-say .bx-yes { display: block; }
+
+/* Preview only */
+.looks { position: fixed; z-index: 20; left: 50%; bottom: 1rem; translate: -50% 0; display: flex; border: 2px solid var(--ink); background: var(--paper); color: var(--ink); box-shadow: 0 0 0 2px var(--paper); font: 600 0.95rem/1.2 var(--text); }
+.looks a { padding: 0.6rem 0.95rem; text-decoration: none; white-space: nowrap; }
+.looks a[aria-current] { background: var(--ink); color: var(--paper); }
+
+@media (max-width: 62rem) {
+  .lt legend { top: 59.5%; right: 39.8%; width: 6.6rem; white-space: normal; text-align: right; }
+  .hero-2 { grid-template-columns: minmax(0, 1fr); min-height: 0; align-items: start; }
+  .bx { --side: min(34rem, 100vw - 2 * var(--pad)); }
+}
+@media (max-width: 47rem) {
+  .hero-2 .hero-copy { padding-inline: 0; }
+  .hero-2 .hero-name { font-size: 13.8cqw; }
+  .hero-go .btn { font-size: clamp(0.94rem, 4.2vw, 1.05rem); letter-spacing: -0.01em; padding-inline: clamp(0.7rem, 3vw, 1.2rem); }
+  .hero:not(.hero-2) .hero-art { width: 205%; margin-left: -97.2%; margin-top: 0; }
+  /* On a phone the tabs come out on the other side, where the screen has room. */
+  .lt legend { left: 83.4%; right: auto; top: 19.4%; width: 6.45em; text-align: left; font-size: clamp(0.82rem, 1.8cqw, 1rem); }
+  .lt label { left: var(--x); right: auto; }
+  .lt span { border-right: 2px solid var(--ink); border-left: 0; padding: 0.3rem 0.55rem 0.3rem 1.05rem; font-size: clamp(0.72rem, 1.62cqw, 1rem); }
+  .lt input:checked + span, .lt label:hover span { padding-left: 1.05rem; padding-right: 0.7rem; }
+  .lt-1 { --x: 80%; --y: 31.4%; }
+  .lt-2 { --x: 80.7%; --y: 38.6%; }
+  .lt-3 { --x: 81.1%; --y: 45.7%; }
+  .lt-4 { --x: 81.4%; --y: 52.7%; }
+  .lt-5 { --x: 81.9%; --y: 59.7%; }
+}
