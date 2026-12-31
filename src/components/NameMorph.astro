@@ -3,25 +3,27 @@
 // "Ahmad who Secures" and "Ahmad Shaukat" share the capital S. The six letters after it flip
 // one by one like a split-flap board, and "who" opens and closes. Click to switch by hand.
 // With reduced motion the same letters fade instead.
-// Screen readers get the name only.
+// The moving letters are drawn by CSS from data-l. The page itself holds one plain line, so screen readers,
+// search engines and resume parsers read the name and the job title, not a pile of half-flipped letters.
+import { site } from '../site.config';
 const handle = 'ecures';
 const name = 'haukat';
 const slots = [...handle].map((a, k) => ({ a, b: name[k], k }));
 ---
 
 <h1 class="hero-name" id="hero-title">
-  <span class="sr-only">Ahmad Shaukat</span>
-  <span class="hn" aria-hidden="true" title="Ahmad Shaukat" data-morph data-state="handle">
-    <span class="hn-line">Ahmad<span class="hn-who"><span> who</span></span></span>
+  <span class="sr-only">{site.name}, {site.role}</span>
+  <span class="hn" aria-hidden="true" title={site.name} data-morph data-state="handle">
+    <span class="hn-line"><span data-l="Ahmad" /><span class="hn-who"><span data-l=" who" /></span></span>
     <span class="hn-line hn-line-2"
-      ><span class="hn-s">S</span>{
+      ><span class="hn-s" data-l="S" />{
         slots.map((s) =>
           s.a === s.b ? (
-            <span class="hn-s">{s.a}</span>
+            <span class="hn-s" data-l={s.a} />
           ) : (
             <span class="fl" style={`--k:${s.k}`}>
-              <span class="fl-a">{s.a}</span>
-              <span class="fl-b">{s.b}</span>
+              <span class="fl-a" data-l={s.a} />
+              <span class="fl-b" data-l={s.b} />
             </span>
           ),
         )

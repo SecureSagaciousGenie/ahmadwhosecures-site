@@ -1,32 +1,23 @@
 ---
 // Author: Ahmad Shaukat
-// The sky behind the lighthouse. Each word crosses on the thing it behaves like, one shared round of 150 seconds.
-// It is decoration: every page linked here has its own link further down, so keyboards and screen readers skip it.
-const sat = { viewBox: '0 0 720 310', arcs: ['M236 292a34 34 0 0 1 8-30', 'M212 304a62 62 0 0 1 14-56', 'M188 316a90 90 0 0 1 20-82'] };
+// The sky behind the lighthouse is printed like wallpaper: rows of words from the job. The rows drift, the lamp
+// turns, and each word goes dark while the light is on it. P1 goes red.
+// The words are drawn by CSS from data-w, so search engines and screen readers skip them.
+const rows = [
+  ['Audit', 'SOC', 'Incident response', 'MSP', 'Risk', 'P1', 'Forensics', 'NOC', 'Compliance'],
+  ['MSSP', 'Identity', 'P1', 'Audit', 'AI security', 'NOC', 'Risk', 'Evidence', 'SOC'],
+  ['Compliance', 'NOC', 'Forensics', 'MSSP', 'P1', 'Identity', 'SOC', 'Audit', 'MSP'],
+  ['Risk', 'MSP', 'AI security', 'SOC', 'Audit', 'Incident response', 'NOC', 'P1', 'Evidence'],
+];
 ---
 
-<p class="sr-only">In the sky behind the lighthouse: an airship marked Audit, a thundercloud marked P1, satellites marked SOC and NOC, a plane with a banner that says MSP and MSSP, and a drone carrying a crate marked AI.</p>
 <div class="sky" aria-hidden="true">
-  <img class="sk sk-a" src="/art/sky-cloud-a.svg" alt="" width="1960" height="540" />
-  <img class="sk sk-b" src="/art/sky-cloud-b.svg" alt="" width="1440" height="380" />
-  <img class="sk sk-c" src="/art/sky-cloud-c.svg" alt="" width="2320" height="300" />
-  <a class="sk sk-soc" href="/work/detection-response/" tabindex="-1" title="The log platform I built">
-    <span class="sk-in"><img src="/art/sky-soc.svg" alt="" width="1440" height="620" /><svg viewBox={sat.viewBox}>{sat.arcs.map((d) => <path d={d} />)}</svg></span>
-  </a>
-  <a class="sk sk-noc" href="/work/incident-command/" tabindex="-1" title="The daily health checks I set up">
-    <span class="sk-in"><img src="/art/sky-noc.svg" alt="" width="1440" height="620" /><svg viewBox={sat.viewBox}>{sat.arcs.map((d) => <path d={d} />)}</svg></span>
-  </a>
-  <a class="sk sk-storm" href="/work/incident-command/" tabindex="-1" title="How I ran P1 calls">
-    <span class="sk-in"><img src="/art/sky-storm.svg" alt="" width="1600" height="1400" /><img class="sk-bolt" src="/art/sky-bolt.svg" alt="" width="1600" height="1400" /></span>
-  </a>
-  <a class="sk sk-plane" href="/msps/" tabindex="-1" title="Working behind an MSP or MSSP">
-    <span class="sk-in"><img src="/art/sky-plane.svg" alt="" width="2600" height="472" /></span>
-  </a>
-  <a class="sk sk-drone" href="/work/agentic-soc/" tabindex="-1" title="AI agents that need permission">
-    <span class="sk-in"><img src="/art/sky-drone.svg" alt="" width="940" height="680" /></span>
-  </a>
-  <a class="sk sk-air" href="/audits/" tabindex="-1" title="Getting ready for an audit">
-    <span class="sk-in"><img src="/art/sky-airship.svg" alt="" width="1720" height="700" /></span>
-  </a>
+  {Array.from({ length: 10 }, (_, r) => {
+    const row = rows[r % 4];
+    const from = Math.floor(r / 4) * 4;
+    const words = [...row.slice(from), ...row.slice(0, from)];
+    return <div class="sky-row">{[...words, ...words].map((w) => <i data-w={w} />)}</div>;
+  })}
+  <img class="sky-lamp" src="/art/sky-lamp.webp" alt="" width="1000" height="1000" />
 </div>
 <img class="sky-front" src="/art/sky-front.svg" alt="" width="4364" height="2456" />

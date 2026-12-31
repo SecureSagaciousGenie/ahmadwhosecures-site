@@ -108,30 +108,33 @@ function initMorph() {
    With reduced motion it holds still until someone presses the button. */
 function initSky() {
   const hero = qs('.hero:has(.sky)');
-  const button = hero && qs<HTMLButtonElement>('[data-sky-btn]', hero);
-  if (!hero || !button) return;
+  const box = hero && qs('[data-sky-btns]', hero);
+  if (!hero || !box) return;
+  const buttons = [...box.querySelectorAll<HTMLButtonElement>('[data-sky-do]')];
   let state: string | null = null;
   try {
     state = localStorage.getItem('sky');
   } catch {
     /* storage can be blocked */
   }
-  if (state !== 'on' && state !== 'off') state = reducedMotion() ? 'still' : 'on';
+  if (state !== 'on' && state !== 'off') state = reducedMotion() ? 'gentle' : 'on';
   const show = () => {
     hero.dataset.sky = state!;
-    button.textContent = state === 'on' ? 'Pause the sky' : 'Move the sky';
+    for (const b of buttons) b.hidden = b.dataset.skyDo === state;
   };
-  button.hidden = false;
+  box.hidden = false;
   show();
-  button.addEventListener('click', () => {
-    state = state === 'on' ? 'off' : 'on';
-    try {
-      localStorage.setItem('sky', state);
-    } catch {
-      /* the choice then lasts until the page closes */
-    }
-    show();
-  });
+  for (const b of buttons)
+    b.addEventListener('click', () => {
+      state = b.dataset.skyDo!;
+      try {
+        localStorage.setItem('sky', state);
+      } catch {
+        /* the choice then lasts until the page closes */
+      }
+      show();
+      buttons.find((x) => !x.hidden)?.focus();
+    });
   new IntersectionObserver(([entry]) => hero.toggleAttribute('data-away', !entry.isIntersecting)).observe(hero);
 }
 

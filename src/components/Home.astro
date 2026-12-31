@@ -61,7 +61,10 @@ const { look } = Astro.props as { look: 1 | 2 };
       <img class="hero-ink" src="/art/hero-ink.svg" alt="Linocut of a lighthouse built from audit binders, its red beam finding a small boat at sea" width="4364" height="2456" fetchpriority="high" />
       <Tabs />
     </div>
-    <button class="sky-btn" type="button" data-sky-btn hidden>Pause the sky</button>
+    <div class="sky-btns" data-sky-btns hidden>
+      <button type="button" data-sky-do="off">Pause the sky</button>
+      <button type="button" data-sky-do="on">Move the sky</button>
+    </div>
   </section>
 ) : (
   <section class="hero hero-2" aria-labelledby="hero-title">
