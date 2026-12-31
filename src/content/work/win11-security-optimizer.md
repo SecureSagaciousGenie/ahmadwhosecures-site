@@ -1,6 +1,6 @@
 ---
 title: A Windows tool I'd give to my family
-claim: Win11-Security-Optimizer is an open-source Windows 11 hardening and triage tool that I wrote and maintain. Every change is backed up and can be undone.
+claim: Win11-Security-Optimizer is an open-source Windows 11 hardening and triage tool that I wrote and maintain. Every setting it changes can be put back.
 evidence: Why I built it, what it does, how changes are recorded and undone, and how external tools are checked.
 kind: Open source
 art: tool
@@ -9,7 +9,7 @@ status: Shipped
 statusNote: Public on GitHub under the MIT license. Under active development.
 built:
   - Rollback script
-  - 327 automated tests
+  - Over 500 automated tests
   - Compromise check
 frameworks:
   - Hardening
@@ -31,7 +31,7 @@ It's a single window with six tabs: a dashboard with a full scan, a security aud
 
 ## How changes are handled
 
-Scans only read. Nothing changes until you select an item and confirm it. Before the first change the tool creates a System Restore point. For every change it saves the old value to a JSON backup, adds an undo step to a rollback script and then reads the setting back to confirm it applied.
+Scans only read. Nothing changes until you select an item and confirm it. Before the first change the tool creates a System Restore point. For every setting it saves the old value and writes an undo step to a rollback script, then makes the change and reads the setting back to confirm it applied. If a fix fails halfway, what it changed is put back at once.
 
 The rollback script runs elevated, so where it is stored matters. When the tool runs as administrator it writes backups and the rollback script to a folder under `%ProgramData%` that only Administrators and SYSTEM can write to. If a standard user could edit that script, they could use it to get admin rights.
 
