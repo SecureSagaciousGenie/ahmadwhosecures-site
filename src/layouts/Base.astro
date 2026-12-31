@@ -17,10 +17,9 @@ interface Props {
   description?: string;
   type?: 'website' | 'article';
   published?: Date;
-  look?: string;
 }
 
-const { title, description = site.description, type = 'website', published, look } = Astro.props;
+const { title, description = site.description, type = 'website', published } = Astro.props;
 const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | ${site.role}`;
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const ogImage = new URL('/og.png', site.url).href;
@@ -28,7 +27,7 @@ const built = new Date();
 ---
 
 <!doctype html>
-<html lang="en" data-look={look}>
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -51,7 +50,7 @@ const built = new Date();
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Linocut of a lighthouse built from files, its red beam on a small boat, next to the words: Ask me if you're secure. I won't say yes until I've checked." />
+    <meta property="og:image:alt" content="Linocut of a lighthouse built from files, its red beam on a small boat, next to the words: Ask me if you're secure. I won't say yes until I've checked. In the beam: Where does the CUI go?" />
     <meta name="twitter:card" content="summary_large_image" />
     {published && <meta property="article:published_time" content={published.toISOString()} />}
     <meta name="referrer" content="strict-origin-when-cross-origin" />

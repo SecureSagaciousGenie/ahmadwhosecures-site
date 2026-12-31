@@ -12,8 +12,9 @@ Source for [ahmadwhosecures.is-a.dev](https://ahmadwhosecures.is-a.dev): vendor-
 | `src/content/work/` | Case studies. `built` lists three things I engineered for it, `art` names its illustration and an optional `home` block puts a short version on the home page |
 | `src/content/writing/` | Articles |
 | `src/pages/` | Page templates. `audits`, `msps` and `hiring` are written for one visitor each; `resume` has its own print styles |
-| `src/components/` | Header, footer, case list, evidence trail, sign-in panel, search and the rest. `Table` holds the five leadership questions and my answers, `DayJob` the star fort with its five duties, `Earlier` the places before it, `WorkTags` the tags on the home page |
+| `src/components/` | Header, footer, case list, evidence trail, sign-in panel, search and the rest. `Sky` is the wallpaper of words behind the lighthouse and `Tabs` the audits on it, `Table` holds the five leadership questions and my answers, `DayJob` the star fort with its five duties, `Earlier` the places before it, `WorkTags` the tags on the home page |
 | `src/lib/signin.ts` | The example sign-in policy set and its evaluation |
+| `src/lib/audits.ts` | The audits on the lighthouse tabs and the question the beam carries for each |
 | `src/lib/check.ts` | The audit check: eight questions for each kind of audit, in the order to fix them |
 | `src/lib/profile.ts` | Experience, skills and education for the About and Resume pages |
 | `src/lib/crosswalk.ts` | The control crosswalk; `npm run crosswalk` rebuilds its CSV |
@@ -24,7 +25,7 @@ Source for [ahmadwhosecures.is-a.dev](https://ahmadwhosecures.is-a.dev): vendor-
 | `public/_headers` | Security headers for Cloudflare Pages |
 | `public/.well-known/security.txt` | Security contact (RFC 9116); renew `Expires` before April 2027 |
 | `public/me/` | The portrait in three crops, all without a background. `src/lib/face.ts` names them and `--backlight` in the styles is the light behind them |
-| `public/art/` | Two-ink illustrations and the mark, as SVG. `hero-beam` is separate so it can animate, and `hero-wide` carries the sea on to both sides of an ultra-wide window |
+| `public/art/` | Two-ink illustrations and the mark, as SVG. `hero-beam` is separate so it can animate, `hero-wide` carries the sea on to both sides of an ultra-wide window, `ray-*` are the questions in the beam and `sky-front` hides the words behind the tower. `sky-lamp.webp` is the light that turns |
 | `public/diagrams/` | Article diagrams |
 | `public/_redirects` | Old article addresses |
 | `public/og.png` | Link preview image, 1200 by 630 |
@@ -41,15 +42,16 @@ The pages are complete as static HTML. `src/scripts/app.ts` adds the following, 
 | Audit check counts the answers and copies the list of gaps. `/check/#pci` opens the PCI DSS questions; the other names are `any`, `iso`, `soc2`, `soc1`, `nist` and `ai` | The questions for each audit and the tip under each one |
 | Access grid explains the selected cell | The full grid and one explained example |
 | Search: Ctrl+K, Cmd+K or / | Navigation links only |
+| Buttons that pause and move the sky; the sky also stops when it is off screen | The words drift and the light turns, unless the system asks for reduced motion |
 | Copy buttons on code blocks, reading progress, section highlighting | Plain code blocks and section list |
 
-When the visitor's system asks for reduced motion, nothing slides: the hero name cross-fades and the beam fades in. Page changes use cross-document view transitions in browsers that support them, so there is no client-side router.
+When the visitor's system asks for reduced motion, nothing slides: the hero name cross-fades, the beam fades in and the light in the sky goes from one spot to the next while the words stay put. Page changes use cross-document view transitions in browsers that support them, so there is no client-side router.
 
 ## Design
 
 | Element: | Choice: |
 |---|---|
-| Colour | Navy on white. Red marks the one thing to click or look at, and nothing else. The only blue is the light behind the portrait. One theme |
+| Colour | Navy on white. Red marks the one thing to click or look at, and nothing else. The only blue is light: behind the portrait and in the sky. One theme |
 | Type | Libre Baskerville (headlines), Libre Franklin (text), JetBrains Mono (code and file names) |
 | Layout | The home page answers in this order: who I am, what I'd say in the room, the job I do now and the ones before it, what I've engineered, what an auditor will ask, how to work with me |
 | Illustration | Linocut style. Some are generated from my prompts with an image model, the table, the chair, the star fort and the wide sea are drawn in code; all are traced to vector |
