@@ -97,6 +97,7 @@ kbd { font: 500 0.75em var(--mono); }
 .hn { display: inline-flex; flex-direction: column; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; }
 .hn-line { display: flex; align-items: flex-end; white-space: pre; }
 .hn-who { display: inline-block; overflow: hidden; white-space: pre; vertical-align: bottom; padding-block: 0.08em; margin-block: -0.08em; }
+.hn [data-l]::before { content: attr(data-l); }
 .hn-who > span, .fl-a, .fl-b { display: block; }
 .fl, .hn-s { position: relative; display: inline-grid; height: 1.14em; line-height: 1.14; overflow: hidden; }
 .hn-line-2 { margin-top: -0.1em; }
