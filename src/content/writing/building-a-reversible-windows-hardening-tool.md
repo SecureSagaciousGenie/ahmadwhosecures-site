@@ -2,7 +2,7 @@
 title: Building a reversible Windows hardening tool
 description: "Most hardening scripts change dozens of settings and keep no record of what was there before. How I built a tool that can put its changes back."
 date: 2026-10-12
-updated: 2026-12-31
+updated: 2026-12-22
 order: 5
 topics:
   - Hardening
@@ -24,7 +24,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -STA -File .\src\Optimizer.ps1
 
 System Restore is the obvious safety net, and the tool creates a restore point before the first change in a session. I didn't want to rely on it alone. System Restore can be switched off, and by default Windows will not create more than one restore point a day through `Checkpoint-Computer`.
 
-So the tool keeps its own record as well. Before each change it saves the previous value and writes an undo step to a timestamped rollback script. If a fix fails halfway, the steps it wrote run at once. After each change the tool reads the setting back to confirm the change took effect, because if a fix fails silently, the dashboard shows the machine as protected when it isn't.
+So the tool keeps its own record as well. Before each change it saves the previous value to a JSON backup and appends an undo step to a timestamped rollback script. After each change it reads the setting back to confirm the change took effect, because if a fix fails silently, the dashboard shows the machine as protected when it isn't.
 
 ## Protect the undo path
 
@@ -36,7 +36,7 @@ The rollback script is meant to run elevated, so where it is stored matters. If 
 icacls "%ProgramData%\Win11SecurityOptimizer" /inheritance:r /grant:r "*S-1-5-32-544:(OI)(CI)F" "*S-1-5-18:(OI)(CI)F" "*S-1-5-32-545:(OI)(CI)RX"
 ```
 
-Session logs used to stay under the user's `%LOCALAPPDATA%`, because they are only read. That was a mistake. A program running as the same user could decide where an elevated run writes. Since version 1.3.0 an elevated run keeps its logs in the protected folder too, and nothing in the user's environment decides where its files go.
+Session logs are only read, so they stay under the user's `%LOCALAPPDATA%`.
 
 ## Risk tiers
 
